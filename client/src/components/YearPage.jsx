@@ -199,7 +199,10 @@ export default function YearPage() {
         isAdmin={data.is_admin}
         appUser={data.app_user}
         isPublicUser={!!publicUser}
-        onOpenLogin={() => setLoginOpen(true)}
+        onOpenLogin={() => {
+          // Static (GitHub Pages) builds have no server to log in to.
+          if (import.meta.env.VITE_STATIC_SITE !== "true") setLoginOpen(true);
+        }}
         onOpenStats={() => setStatsOpen(true)}
         onLogout={logout}
       />

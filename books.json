@@ -1,0 +1,36 @@
+{
+  "owner": "joy",
+  "name": "Joy",
+  "goals": {
+    "2026": 12
+  },
+  "books": [
+    {
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "status": "read",
+      "date_finished": "2026-11-20",
+      "rating": 5,
+      "genre": ["Fantasy"]
+    },
+    {
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "status": "read",
+      "date_finished": "2026-10-02",
+      "rating": 4,
+      "genre": ["Self-Help"]
+    },
+    {
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "status": "reading",
+      "date_started": "2026-11-25"
+    },
+    {
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "status": "want"
+    }
+  ]
+}
