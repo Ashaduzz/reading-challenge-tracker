@@ -5,6 +5,7 @@ import AdminPage from "./components/AdminPage";
 import LoginPage from "./components/Auth/LoginPage";
 
 const currentYear = new Date().getFullYear();
+const STATIC_SITE = import.meta.env.VITE_STATIC_SITE === "true";
 
 function PublicUserRedirect() {
   const { username } = useParams();
@@ -25,7 +26,9 @@ export default function App() {
     fetch("/api/app-settings", { credentials: "include" })
       .then((r) => r.json())
       .then(setAppSettings)
-      .catch(() => setAppSettings({ singleUserMode: false, adminUsername: null }));
+      .catch(() =>
+        setAppSettings({ singleUserMode: false, adminUsername: null })
+      );
   }, []);
 
   if (!appSettings) return null;
@@ -42,13 +45,18 @@ export default function App() {
         }
       />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/year/:year" element={<YearPage />} />
+      <Route
+        path="/year/:year"
+        element={STATIC_SITE ? <Navigate to="/" replace /> : <YearPage />}
+      />
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/u/:username" element={<PublicUserRedirect />} />
       <Route path="/u/:username/year/:year" element={<YearPage />} />
       <Route
         path="*"
-        element={<Navigate to={`/year/${currentYear}`} replace />}
+        element={
+          <Navigate to={STATIC_SITE ? "/" : `/year/${currentYear}`} replace />
+        }
       />
     </Routes>
   );

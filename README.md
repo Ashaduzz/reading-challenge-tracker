@@ -86,6 +86,46 @@ Every user has a public, read-only profile at:
 
 Private books are hidden from public views. Copy your public link from the user menu (share icon) in the header.
 
+## Free hosting on GitHub Pages (read-only)
+
+The app can also be published as a free, read-only bookshelf on GitHub Pages, with no server or database.
+In this mode the reading list comes from `books.json` at the root of the repository, and there is no login
+or admin page. Visitors see the same year pages, stats, goal progress, and covers.
+
+**Turn it on (once):** in the repository on GitHub, go to **Settings → Pages** and set **Source** to
+**GitHub Actions**. The workflow in `.github/workflows/pages.yml` then publishes the site on every push to `main`.
+To use your own domain, enter it under **Settings → Pages → Custom domain**, then re-run the workflow
+from the **Actions** tab so links use the new address.
+
+**Add or change books:** edit `books.json` on GitHub (pencil icon) and commit. The site updates in about a minute.
+
+```json
+{
+  "owner": "joy",
+  "name": "Joy",
+  "goals": { "2026": 12 },
+  "books": [
+    { "title": "The Hobbit", "author": "J.R.R. Tolkien", "status": "read",
+      "date_finished": "2026-11-20", "rating": 5, "genre": ["Fantasy"] },
+    { "title": "The Alchemist", "author": "Paulo Coelho", "status": "reading", "date_started": "2026-11-25" },
+    { "title": "Project Hail Mary", "author": "Andy Weir", "status": "want" }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `owner` | Name used in the page address, e.g. `/u/joy/year/2026` |
+| `name` | Shown in the header as "Joy's Reading Challenge" |
+| `goals` | Yearly goal, by year |
+| `status` | `read` (default), `reading`, or `want` |
+| `date_finished`, `date_started` | `YYYY-MM-DD`; also decide which year a book is listed under (or set `year`) |
+| `rating` | 0.5 to 5 |
+| `genre`, `page_count`, `notes`, `cover_url`, `has_audiobook`, `private` | Optional. `private: true` hides a book |
+
+A cover is looked up automatically at build time for any book without `cover_url`.
+To preview locally: `npm run build:static`, then serve `client/dist`.
+
 ## Production
 
 1. Build frontend:

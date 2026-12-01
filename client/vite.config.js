@@ -20,12 +20,14 @@ const buildDate = () => ({
   transformIndexHtml(html) {
     return html.replace(
       "</head>",
-      `  <meta name="build-date" content="${BUILD_DATE}" />\n  </head>`,
+      `  <meta name="build-date" content="${BUILD_DATE}" />\n  </head>`
     );
   },
 });
 
 export default defineConfig({
+  // "/" by default; a github.io project page sets VITE_BASE to "/<repo>/".
+  base: process.env.VITE_BASE || "/",
   plugins: [react(), buildDate()],
   define: {
     __BUILD_DATE__: JSON.stringify(BUILD_DATE),
