@@ -54,6 +54,7 @@ export const ReadSection = ({
                 <strong className="overlay-title">{book.title}</strong>
                 <span className="overlay-author">{book.author}</span>
                 <RatingStars value={book.rating} />
+                {book.reread && <span className="overlay-genre">Reread</span>}
                 {book.genre && book.genre.length > 0 && (
                   <span className="overlay-genre">{book.genre.join(", ")}</span>
                 )}

@@ -75,6 +75,7 @@ export function normalizeData(raw) {
         _order: index,
         wtr_sort_order: wantToRead ? index : null,
         has_audiobook: asBool(b.has_audiobook || b.audiobook),
+        reread: asBool(b.reread),
       };
     });
 
