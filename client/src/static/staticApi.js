@@ -205,11 +205,13 @@ function computePace(year, count, goal) {
 export function buildYearPayload(data, year) {
   const inYear = data.books.filter((b) => b.year === year);
 
+  // Oldest first, so the shelf reads left to right in the order the books were finished
+  // (series appear book 1, 2, 3...). Undated books go last.
   const read = inYear.filter(isRead).sort((a, b) => {
     if (!a.date_finished !== !b.date_finished) return a.date_finished ? -1 : 1;
     if (a.date_finished !== b.date_finished)
-      return a.date_finished < b.date_finished ? 1 : -1;
-    return b._order - a._order;
+      return a.date_finished < b.date_finished ? -1 : 1;
+    return a._order - b._order;
   });
 
   const reading = inYear
