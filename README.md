@@ -134,9 +134,10 @@ and adds books to `books.json`, then republishes the site:
 - Books marked **read** in BookOrbit are added as read, with BookOrbit's start and finish dates and your rating.
 - Books marked **reading** or **rereading** are added as currently reading, with no rating or progress.
 - Nothing else is copied. A book you rated but haven't marked read stays off the site.
-- It only adds. Books already in `books.json` are not changed, except that a currently reading book that
-  BookOrbit says is now read moves to read. A currently reading book the sync added (`"source": "bookorbit"`)
-  is removed if BookOrbit stops listing it as reading.
+- Books you added by hand are not changed, except that a currently reading book that BookOrbit says is now
+  read moves to read.
+- Books the sync added (`"source": "bookorbit"`) keep following BookOrbit's status, dates and rating, so fixing a
+  date in BookOrbit fixes it on the site. A currently reading one is removed if BookOrbit stops listing it as reading.
 
 **Turn it on (once):**
 
