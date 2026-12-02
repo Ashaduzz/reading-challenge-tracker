@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   fetchAllBooks,
+  genresOf,
   mergeBooks,
   sameBook,
   toLocalDate,
@@ -64,7 +65,7 @@ test("a read book carries its dates and rating", () => {
     date_started: "2026-11-20",
     date_finished: "2026-12-01", // 03:00 UTC is still Dec 1 in Edmonton
     rating: 4.5,
-    genre: ["Fantasy", "Fiction"],
+    genre: ["Fantasy"],
     page_count: 272,
     source: "bookorbit",
   });
@@ -228,6 +229,8 @@ test("a currently reading book the sync added is removed when dropped in BookOrb
 
 test("dates: plain dates pass through, bad values become null", () => {
   assert.equal(toLocalDate("2026-05-04"), "2026-05-04");
+  // A date picked in BookOrbit is stored as midnight UTC: keep the same day.
+  assert.equal(toLocalDate("2026-11-30T00:00:00.000Z"), "2026-11-30");
   assert.equal(toLocalDate("not a date"), null);
   assert.equal(toLocalDate(null), null);
 });
@@ -265,4 +268,26 @@ test("fetchAllBooks pages through the library with the API key", async () => {
     fetchAllBooks("https://example.test", "bad", denied),
     /refused the API key/
   );
+});
+
+test("genres come from the site's short list, not BookOrbit's first tag", () => {
+  const g = (genres) => genresOf({ genres });
+  assert.deepEqual(g(["Fantasy", "Fiction", "Short Stories", "Classics"]), [
+    "Classics",
+  ]);
+  assert.deepEqual(g(["Adventure", "Fantasy", "High Fantasy", "Classics"]), [
+    "Fantasy",
+  ]);
+  assert.deepEqual(g(["Fantasy", "Space Opera", "Sci-Fi & Fantasy"]), [
+    "Science Fiction",
+  ]);
+  assert.deepEqual(
+    g(["Fiction & Literature", "Nonfiction", "Memoir", "Classics"]),
+    ["Nonfiction"]
+  );
+  assert.deepEqual(g(["Fantasy", "Historical Fiction", "Medieval", "Saga"]), [
+    "Historical Fiction",
+  ]);
+  assert.deepEqual(g(["Fiction & Literature"]), ["Fiction"]);
+  assert.deepEqual(g([]), []);
 });
