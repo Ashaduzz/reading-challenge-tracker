@@ -99,6 +99,10 @@ export function toLocalDate(value, timeZone = "America/Edmonton") {
   if (!value) return null;
   const text = String(value);
   if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  // BookOrbit stores a date picked in its UI as midnight UTC. That is the
+  // calendar date itself, not a moment to shift into the local time zone.
+  const midnight = text.match(/^(\d{4}-\d{2}-\d{2})T00:00(:00(\.0+)?)?Z$/);
+  if (midnight) return midnight[1];
   const date = new Date(text);
   if (Number.isNaN(date.getTime())) return null;
   // en-CA formats as YYYY-MM-DD.
@@ -118,12 +122,48 @@ function authorsOf(item) {
     .join(", ");
 }
 
-function genresOf(item) {
-  const list = Array.isArray(item.genres) ? item.genres : [];
-  return list
-    .map((g) => (typeof g === "string" ? g : g?.name))
-    .filter(Boolean)
-    .slice(0, 2);
+// BookOrbit's genre lists are long and noisy (A Christmas Carol is tagged
+// "Fantasy" first), so pick one genre from the site's own short list, based
+// on the tags that are specific enough to trust.
+const GENRE_RULES = [
+  [
+    "Nonfiction",
+    ["biography", "memoir", "autobiography", "biographies & memoirs"],
+  ],
+  [
+    "Fantasy",
+    [
+      "high fantasy",
+      "epic fantasy",
+      "urban fantasy",
+      "paranormal fantasy",
+      "magic",
+      "fairy tales, myths & fables",
+    ],
+  ],
+  [
+    "Science Fiction",
+    ["science fiction", "space opera", "dystopia", "time travel"],
+  ],
+  ["Classics", ["classics", "classic literature", "modern classics"]],
+  ["Historical Fiction", ["historical fiction", "medieval"]],
+  ["Literary Fiction", ["literary fiction", "literary"]],
+  ["Fantasy", ["fantasy"]],
+  ["Poetry", ["poetry"]],
+  ["Mystery", ["mystery", "mysteries & thrillers"]],
+];
+
+export function genresOf(item) {
+  const tags = new Set(
+    (Array.isArray(item.genres) ? item.genres : [])
+      .map((g) => (typeof g === "string" ? g : g?.name))
+      .filter(Boolean)
+      .map((g) => g.trim().toLowerCase())
+  );
+  for (const [genre, markers] of GENRE_RULES) {
+    if (markers.some((m) => tags.has(m))) return [genre];
+  }
+  return tags.size ? ["Fiction"] : [];
 }
 
 function ratingOf(item) {

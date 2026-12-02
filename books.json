@@ -824,6 +824,305 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/6307636-L.jpg",
       "page_count": 544
+    },
+    {
+      "title": "11/22/63",
+      "author": "Stephen King",
+      "status": "reading",
+      "date_started": "2026-11-15",
+      "genre": ["Science Fiction"],
+      "page_count": 849,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/10713447-L.jpg"
+    },
+    {
+      "title": "A Christmas Carol",
+      "author": "Charles Dickens",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 4,
+      "genre": ["Classics"],
+      "page_count": 156,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/12875748-L.jpg"
+    },
+    {
+      "title": "A Knight of the Seven Kingdoms",
+      "author": "George R.R. Martin",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Fantasy"],
+      "page_count": 355,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/11445490-L.jpg"
+    },
+    {
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "status": "read",
+      "date_finished": "2026-01-31",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 1302,
+      "source": "bookorbit"
+    },
+    {
+      "title": "Ariel",
+      "author": "Sylvia Plath",
+      "status": "read",
+      "date_finished": "2025-04-29",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 96,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/33279-L.jpg"
+    },
+    {
+      "title": "East of Eden",
+      "author": "John Steinbeck",
+      "status": "read",
+      "date_finished": "2024-10-20",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 602,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/11386937-L.jpg"
+    },
+    {
+      "title": "Golden Son",
+      "author": "Pierce Brown",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Science Fiction"],
+      "page_count": 466,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8454351-L.jpg"
+    },
+    {
+      "title": "Jade City",
+      "author": "Fonda Lee",
+      "status": "reading",
+      "date_started": "2026-11-16",
+      "genre": ["Fantasy"],
+      "page_count": 657,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/10401388-L.jpg"
+    },
+    {
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "status": "read",
+      "date_finished": "2024-11-04",
+      "rating": 4,
+      "genre": ["Classics"],
+      "page_count": 112,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/14319003-L.jpg"
+    },
+    {
+      "title": "Prince Caspian",
+      "author": "C.S. Lewis",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Fantasy"],
+      "page_count": 256,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/11616222-L.jpg"
+    },
+    {
+      "title": "Surely You're Joking, Mr. Feynman!",
+      "author": "Richard P. Feynman",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 4,
+      "genre": ["Nonfiction"],
+      "page_count": 397,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/9274698-L.jpg"
+    },
+    {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath",
+      "status": "read",
+      "date_started": "2026-11-25",
+      "date_finished": "2026-11-30",
+      "rating": 4,
+      "genre": ["Classics"],
+      "page_count": 234,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8477115-L.jpg"
+    },
+    {
+      "title": "The Book Thief",
+      "author": "Markus Zusak",
+      "status": "read",
+      "date_finished": "2026-01-31",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 549,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/15267110-L.jpg"
+    },
+    {
+      "title": "The City of Brass",
+      "author": "S.A. Chakraborty",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Fantasy"],
+      "page_count": 528,
+      "source": "bookorbit"
+    },
+    {
+      "title": "The Grapes of Wrath",
+      "author": "John Steinbeck",
+      "status": "read",
+      "date_finished": "2025-02-23",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 536,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/12715902-L.jpg"
+    },
+    {
+      "title": "The Lion, the Witch and the Wardrobe",
+      "author": "C.S. Lewis",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Fantasy"],
+      "page_count": 198,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/10626869-L.jpg"
+    },
+    {
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Fiction"],
+      "page_count": 288,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/10313767-L.jpg"
+    },
+    {
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss",
+      "status": "reading",
+      "date_started": "2026-11-15",
+      "genre": ["Fantasy"],
+      "page_count": 662,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/11480483-L.jpg"
+    },
+    {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Historical Fiction"],
+      "page_count": 487,
+      "source": "bookorbit"
+    },
+    {
+      "title": "The Silver Chair",
+      "author": "C.S. Lewis",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 3,
+      "genre": ["Fantasy"],
+      "page_count": 217,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/6950992-L.jpg"
+    },
+    {
+      "title": "The Two Towers",
+      "author": "J.R.R. Tolkien",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Fantasy"],
+      "page_count": 352,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/14627564-L.jpg"
+    },
+    {
+      "title": "The Unabridged Journals of Sylvia Plath",
+      "author": "Sylvia Plath",
+      "status": "read",
+      "date_started": "2026-11-28",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Nonfiction"],
+      "page_count": 732,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/12049234-L.jpg"
+    },
+    {
+      "title": "The Voyage of the Dawn Treader",
+      "author": "C.S. Lewis",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Fantasy"],
+      "page_count": 256,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/9184719-L.jpg"
+    },
+    {
+      "title": "This Is How You Lose the Time War",
+      "author": "Amal El-Mohtar",
+      "status": "read",
+      "date_started": "2026-12-01",
+      "date_finished": "2026-12-01",
+      "rating": 4,
+      "genre": ["Science Fiction"],
+      "page_count": 209,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8665647-L.jpg"
+    },
+    {
+      "title": "To Kill A Mockingbird",
+      "author": "Harper Lee",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Classics"],
+      "page_count": 336,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/14351077-L.jpg"
+    },
+    {
+      "title": "Watership Down",
+      "author": "Richard Adams",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Fantasy"],
+      "page_count": 478,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/6450196-L.jpg"
+    },
+    {
+      "title": "White Nights",
+      "author": "Fyodor Dostoevsky",
+      "status": "read",
+      "date_finished": "2026-11-30",
+      "rating": 5,
+      "genre": ["Classics"],
+      "page_count": 82,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg"
+    },
+    {
+      "title": "World Without End",
+      "author": "Ken Follett",
+      "status": "reading",
+      "date_started": "2026-11-25",
+      "genre": ["Historical Fiction"],
+      "page_count": 1530,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/362346-L.jpg"
     }
   ]
 }
