@@ -126,6 +126,31 @@ from the **Actions** tab so links use the new address.
 A cover is looked up automatically at build time for any book without `cover_url`.
 To preview locally: `npm run build:static`, then serve `client/dist`.
 
+### Sync from BookOrbit (optional)
+
+`.github/workflows/bookorbit-sync.yml` checks a [BookOrbit](https://www.dsebastien.net/bookorbit/) library every hour
+and adds books to `books.json`, then republishes the site:
+
+- Books marked **read** in BookOrbit are added as read, with BookOrbit's start and finish dates and your rating.
+- Books marked **reading** or **rereading** are added as currently reading, with no rating or progress.
+- Nothing else is copied. A book you rated but haven't marked read stays off the site.
+- It only adds. Books already in `books.json` are not changed, except that a currently reading book that
+  BookOrbit says is now read moves to read. A currently reading book the sync added (`"source": "bookorbit"`)
+  is removed if BookOrbit stops listing it as reading.
+
+**Turn it on (once):**
+
+1. In BookOrbit, as an admin, allow API keys in the server settings, then create a personal API key under
+   **Settings → API keys**.
+2. On GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**, name it
+   `BOOKORBIT_API_KEY`, and paste the key.
+3. Optional: if your library isn't at `https://books.ashadsbooks.site`, add a repository variable
+   `BOOKORBIT_URL` with its address.
+
+To sync right away, open **Actions → Sync books from BookOrbit → Run workflow**. Tick "Only show what would change"
+for a dry run that prints the books it would add without saving anything.
+To run it locally: `BOOKORBIT_API_KEY=... node scripts/bookorbit-sync.mjs --dry-run`.
+
 ## Production
 
 1. Build frontend:
