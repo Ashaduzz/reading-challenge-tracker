@@ -5,7 +5,9 @@ name: Sync books from BookOrbit
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    # GitHub runs schedules on a best-effort basis and only from the default
+    # branch; a run can start late or occasionally be skipped.
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
