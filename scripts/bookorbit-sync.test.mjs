@@ -291,3 +291,71 @@ test("genres come from the site's short list, not BookOrbit's first tag", () => 
   assert.deepEqual(g(["Fiction & Literature"]), ["Fiction"]);
   assert.deepEqual(g([]), []);
 });
+
+test("books the sync added follow later changes in BookOrbit", () => {
+  const site = [
+    {
+      title: "Prince Caspian",
+      author: "C.S. Lewis",
+      status: "read",
+      date_finished: "2026-11-30",
+      rating: 5,
+      genre: ["Fantasy"],
+      source: "bookorbit",
+    },
+    {
+      title: "Golden Son",
+      author: "Pierce Brown",
+      status: "reading",
+      date_started: "2026-11-25",
+      source: "bookorbit",
+    },
+    {
+      title: "Dune",
+      author: "Frank Herbert",
+      status: "read",
+      date_finished: "2026-02-01",
+      rating: 5,
+    },
+  ];
+  const orbitBooks = [
+    {
+      title: "Prince Caspian",
+      author: "C.S. Lewis",
+      status: "read",
+      date_started: "2025-05-22",
+      date_finished: "2025-05-28",
+      rating: 5,
+      source: "bookorbit",
+    },
+    {
+      title: "Golden Son",
+      author: "Pierce Brown",
+      status: "read",
+      date_started: "2026-11-25",
+      date_finished: "2026-12-03",
+      rating: 4,
+      source: "bookorbit",
+    },
+    {
+      title: "Dune",
+      author: "Frank Herbert",
+      status: "read",
+      date_finished: "2025-06-01",
+      rating: 3,
+      source: "bookorbit",
+    },
+  ];
+  const result = mergeBooks(site, orbitBooks);
+  assert.deepEqual(
+    result.updated.map((b) => b.title),
+    ["Prince Caspian", "Golden Son"]
+  );
+  assert.equal(result.books[0].date_started, "2025-05-22");
+  assert.equal(result.books[0].date_finished, "2025-05-28");
+  assert.deepEqual(result.books[0].genre, ["Fantasy"], "genre kept");
+  assert.equal(result.books[1].status, "read");
+  assert.equal(result.books[1].rating, 4);
+  assert.deepEqual(result.books[2], site[2], "hand-added book untouched");
+  assert.equal(mergeBooks(result.books, orbitBooks).updated.length, 0);
+});

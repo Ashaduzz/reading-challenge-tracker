@@ -11,6 +11,8 @@
 // two exceptions:
 //   - a "currently reading" book that BookOrbit now says is read is moved to
 //     read, with BookOrbit's finish date and your rating
+//   - a book this sync added earlier follows BookOrbit's status, dates and
+//     rating, so a date fixed in BookOrbit is fixed on the site too
 //   - a "currently reading" book that this sync added earlier is removed if
 //     BookOrbit no longer has it as reading or read (you stopped or reset it)
 //
@@ -206,11 +208,25 @@ export function toSiteBook(item, { today, timeZone } = {}) {
 
 // ------------------------------------------------------------------ merge
 
-// Returns { books, added, finished, removed } without changing the input.
+// Copies BookOrbit's status, dates and rating onto a book this sync added
+// earlier, so fixing a date in BookOrbit fixes it on the site too. Returns
+// true when something changed. Genre, cover and page count are kept.
+function refreshSynced(book, orbit) {
+  const before = JSON.stringify(book);
+  for (const key of ["status", "date_started", "date_finished", "rating"]) {
+    if (orbit[key] == null) delete book[key];
+    else book[key] = orbit[key];
+  }
+  return JSON.stringify(book) !== before;
+}
+
+// Returns { books, added, finished, updated, removed } without changing the
+// input. Books you added by hand are only ever moved from reading to read.
 export function mergeBooks(siteBooks, orbitBooks) {
   const books = siteBooks.map((b) => ({ ...b }));
   const added = [];
   const finished = [];
+  const updated = [];
   const removed = [];
 
   const isSiteReading = (b) =>
@@ -220,6 +236,11 @@ export function mergeBooks(siteBooks, orbitBooks) {
 
   for (const orbit of orbitBooks) {
     const matches = books.filter((b) => sameBook(b, orbit));
+    const synced = matches.find((b) => b.source === SOURCE_TAG);
+    if (synced) {
+      if (refreshSynced(synced, orbit)) updated.push(synced);
+      continue;
+    }
     if (orbit.status === "read") {
       if (matches.some((b) => !isSiteReading(b))) continue; // already read
       const reading = matches.find(isSiteReading);
@@ -249,7 +270,7 @@ export function mergeBooks(siteBooks, orbitBooks) {
     return stillThere;
   });
 
-  return { books: kept, added, finished, removed };
+  return { books: kept, added, finished, updated, removed };
 }
 
 // Same layout as Prettier: short lists of strings stay on one line.
@@ -366,13 +387,21 @@ async function main() {
     console.log(`Added:\n${result.added.map(line).join("\n")}`);
   if (result.finished.length)
     console.log(`Moved to read:\n${result.finished.map(line).join("\n")}`);
+  if (result.updated.length)
+    console.log(
+      `Updated from BookOrbit:\n${result.updated.map(line).join("\n")}`
+    );
   if (result.removed.length)
     console.log(
       `Removed from currently reading:\n${result.removed.map(line).join("\n")}`
     );
 
   const changed =
-    result.added.length + result.finished.length + result.removed.length > 0;
+    result.added.length +
+      result.finished.length +
+      result.updated.length +
+      result.removed.length >
+    0;
   if (!changed) console.log("books.json is already up to date.");
   if (changed && !dryRun) {
     raw.books = result.books;

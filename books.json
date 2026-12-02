@@ -839,23 +839,25 @@
       "title": "A Christmas Carol",
       "author": "Charles Dickens",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-09-25",
       "rating": 4,
       "genre": ["Classics"],
       "page_count": 156,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/12875748-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/12875748-L.jpg",
+      "date_started": "2025-09-21"
     },
     {
       "title": "A Knight of the Seven Kingdoms",
       "author": "George R.R. Martin",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-09-14",
       "rating": 5,
       "genre": ["Fantasy"],
       "page_count": 355,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/11445490-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/11445490-L.jpg",
+      "date_started": "2025-09-07"
     },
     {
       "title": "Anna Karenina",
@@ -924,23 +926,25 @@
       "title": "Prince Caspian",
       "author": "C.S. Lewis",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-05-28",
       "rating": 5,
       "genre": ["Fantasy"],
       "page_count": 256,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/11616222-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/11616222-L.jpg",
+      "date_started": "2025-05-22"
     },
     {
       "title": "Surely You're Joking, Mr. Feynman!",
       "author": "Richard P. Feynman",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-09-07",
       "rating": 4,
       "genre": ["Nonfiction"],
       "page_count": 397,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/9274698-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/9274698-L.jpg",
+      "date_started": "2025-08-27"
     },
     {
       "title": "The Bell Jar",
@@ -989,12 +993,13 @@
       "title": "The Lion, the Witch and the Wardrobe",
       "author": "C.S. Lewis",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-05-07",
       "rating": 5,
       "genre": ["Fantasy"],
       "page_count": 198,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10626869-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/10626869-L.jpg",
+      "date_started": "2025-05-02"
     },
     {
       "title": "The Midnight Library",
@@ -1020,33 +1025,36 @@
       "title": "The Shadow of the Wind",
       "author": "Carlos Ruiz Zafón",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-11-22",
       "rating": 5,
       "genre": ["Historical Fiction"],
       "page_count": 487,
-      "source": "bookorbit"
+      "source": "bookorbit",
+      "date_started": "2025-11-06"
     },
     {
       "title": "The Silver Chair",
       "author": "C.S. Lewis",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-08-27",
       "rating": 3,
       "genre": ["Fantasy"],
       "page_count": 217,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/6950992-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/6950992-L.jpg",
+      "date_started": "2025-08-21"
     },
     {
       "title": "The Two Towers",
       "author": "J.R.R. Tolkien",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-11-02",
       "rating": 5,
       "genre": ["Fantasy"],
       "page_count": 352,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/14627564-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/14627564-L.jpg",
+      "date_started": "2025-10-25"
     },
     {
       "title": "The Unabridged Journals of Sylvia Plath",
@@ -1064,12 +1072,13 @@
       "title": "The Voyage of the Dawn Treader",
       "author": "C.S. Lewis",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-10-30",
       "rating": 5,
       "genre": ["Fantasy"],
       "page_count": 256,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/9184719-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/9184719-L.jpg",
+      "date_started": "2025-10-25"
     },
     {
       "title": "This Is How You Lose the Time War",
@@ -1107,12 +1116,13 @@
       "title": "White Nights",
       "author": "Fyodor Dostoevsky",
       "status": "read",
-      "date_finished": "2026-11-30",
+      "date_finished": "2025-12-19",
       "rating": 5,
       "genre": ["Classics"],
       "page_count": 82,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg",
+      "date_started": "2025-12-17"
     },
     {
       "title": "World Without End",
