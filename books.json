@@ -828,12 +828,14 @@
     {
       "title": "11/22/63",
       "author": "Stephen King",
-      "status": "reading",
+      "status": "read",
       "date_started": "2026-11-15",
       "genre": ["Science Fiction"],
       "page_count": 849,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10713447-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/10713447-L.jpg",
+      "date_finished": "2026-12-01",
+      "rating": 4.5
     },
     {
       "title": "A Christmas Carol",
