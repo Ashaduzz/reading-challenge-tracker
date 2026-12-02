@@ -43,7 +43,7 @@
       "status": "read",
       "date_started": "2025-02-28",
       "date_finished": "2025-03-08",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780553213690-L.jpg",
       "page_count": 96
@@ -89,7 +89,7 @@
       "status": "read",
       "date_started": "2025-04-29",
       "date_finished": "2025-05-10",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805209990-L.jpg",
       "page_count": 231
@@ -100,7 +100,7 @@
       "status": "read",
       "date_started": "2025-05-10",
       "date_finished": "2025-05-26",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780765382030-L.jpg",
       "page_count": 400
@@ -158,7 +158,7 @@
       "status": "read",
       "date_started": "2025-07-24",
       "date_finished": "2025-08-13",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805211061-L.jpg",
       "page_count": 328
@@ -169,7 +169,7 @@
       "status": "read",
       "date_started": "2025-07-29",
       "date_finished": "2025-08-28",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Literary Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/12727864-L.jpg",
       "page_count": 771
@@ -318,7 +318,7 @@
       "status": "read",
       "date_started": "2026-02-08",
       "date_finished": "2026-03-06",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/12063529-L.jpg",
       "page_count": 840
@@ -329,7 +329,7 @@
       "status": "read",
       "date_started": "2026-03-01",
       "date_finished": "2026-03-18",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780593098233-L.jpg",
       "page_count": 279,
@@ -364,7 +364,7 @@
       "status": "read",
       "date_started": "2026-04-01",
       "date_finished": "2026-04-20",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658369-L.jpg",
       "page_count": 432
@@ -605,7 +605,7 @@
       "status": "read",
       "date_started": "2026-09-05",
       "date_finished": "2026-09-08",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/8113171-L.jpg",
       "page_count": 560
@@ -616,7 +616,7 @@
       "status": "read",
       "date_started": "2026-09-08",
       "date_finished": "2026-09-12",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/6298448-L.jpg",
       "page_count": 570
@@ -627,7 +627,7 @@
       "status": "read",
       "date_started": "2026-09-12",
       "date_finished": "2026-09-14",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/7254797-L.jpg",
       "page_count": 375
@@ -748,7 +748,7 @@
       "status": "read",
       "date_started": "2026-10-07",
       "date_finished": "2026-11-05",
-      "rating": 4.0,
+      "rating": 4,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/6976407-L.jpg",
       "page_count": 504,

@@ -1,0 +1,66 @@
+# Every hour, adds books marked "read" or "currently reading" in BookOrbit to
+# books.json, then republishes the site if anything changed.
+# Needs the BOOKORBIT_API_KEY repository secret; without it, runs do nothing.
+name: Sync books from BookOrbit
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: bookorbit-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      BOOKORBIT_API_KEY: ${{ secrets.BOOKORBIT_API_KEY }}
+      BOOKORBIT_URL: ${{ vars.BOOKORBIT_URL || 'https://books.ashadsbooks.site' }}
+    steps:
+      - name: Skip when no API key is set
+        if: env.BOOKORBIT_API_KEY == ''
+        run: echo "::notice::BOOKORBIT_API_KEY secret is not set yet, so there is nothing to sync."
+
+      - uses: actions/checkout@v4
+        if: env.BOOKORBIT_API_KEY != ''
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: env.BOOKORBIT_API_KEY != ''
+        with:
+          node-version: 22
+
+      - name: Pull books from BookOrbit
+        id: sync
+        if: env.BOOKORBIT_API_KEY != ''
+        run: node scripts/bookorbit-sync.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Commit books.json
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books.json
+          git commit -m "Sync books from BookOrbit"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      # A push made by this workflow does not start other workflows, so start
+      # the Pages deploy directly.
+      - name: Republish the site
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"

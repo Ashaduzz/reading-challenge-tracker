@@ -1,0 +1,268 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {
+  fetchAllBooks,
+  mergeBooks,
+  sameBook,
+  toLocalDate,
+  toSiteBook,
+} from "./bookorbit-sync.mjs";
+
+const opts = { today: "2026-12-01", timeZone: "America/Edmonton" };
+
+function orbit(title, authors, readStatus, extra = {}) {
+  return { title, authors, readStatus, ...extra };
+}
+
+test("rated but unread books are never added", () => {
+  for (const status of [
+    "unread",
+    "want_to_read",
+    "on_hold",
+    "abandoned",
+    "skimmed",
+    null,
+  ]) {
+    const item = orbit("Piranesi", ["Susanna Clarke"], status && { status }, {
+      rating: 4.5,
+    });
+    assert.equal(toSiteBook(item, opts), null, String(status));
+  }
+  assert.equal(
+    toSiteBook(
+      orbit("Piranesi", ["Susanna Clarke"], undefined, { rating: 5 }),
+      opts
+    ),
+    null
+  );
+});
+
+test("a read book carries its dates and rating", () => {
+  const book = toSiteBook(
+    orbit(
+      "Piranesi",
+      [{ name: "Susanna Clarke" }],
+      {
+        status: "read",
+        startedAt: "2026-11-20T15:00:00.000Z",
+        finishedAt: "2026-12-02T03:00:00.000Z",
+      },
+      {
+        ratingExact: 4.5,
+        rating: 5,
+        genres: ["Fantasy", "Fiction", "Mystery"],
+        pageCount: 272,
+      }
+    ),
+    opts
+  );
+  assert.deepEqual(book, {
+    title: "Piranesi",
+    author: "Susanna Clarke",
+    status: "read",
+    date_started: "2026-11-20",
+    date_finished: "2026-12-01", // 03:00 UTC is still Dec 1 in Edmonton
+    rating: 4.5,
+    genre: ["Fantasy", "Fiction"],
+    page_count: 272,
+    source: "bookorbit",
+  });
+});
+
+test("a currently reading book has no rating and no progress", () => {
+  const book = toSiteBook(
+    orbit(
+      "Piranesi",
+      ["Susanna Clarke"],
+      { status: "reading", startedAt: "2026-11-28" },
+      {
+        rating: 4,
+        progress: 0.4,
+      }
+    ),
+    opts
+  );
+  assert.equal(book.status, "reading");
+  assert.equal(book.date_started, "2026-11-28");
+  assert.equal(book.rating, undefined);
+  assert.equal(book.progress, undefined);
+  assert.equal(book.date_finished, undefined);
+});
+
+test("a read book with no finish date uses today", () => {
+  const book = toSiteBook(
+    orbit("Piranesi", ["Susanna Clarke"], { status: "read" }),
+    opts
+  );
+  assert.equal(book.date_finished, "2026-12-01");
+});
+
+test("matching ignores punctuation, subtitles and initials", () => {
+  assert.ok(
+    sameBook(
+      { title: "A Game of Thrones", author: "George R.R. Martin" },
+      {
+        title: "A Game of Thrones: A Song of Ice and Fire",
+        author: "George R. R. Martin",
+      }
+    )
+  );
+  assert.ok(
+    sameBook(
+      { title: "The Final Empire", author: "Brandon Sanderson" },
+      { title: "Mistborn: The Final Empire", author: "Brandon Sanderson" }
+    )
+  );
+  assert.ok(
+    !sameBook(
+      { title: "The Final Empire", author: "Brandon Sanderson" },
+      { title: "The Well of Ascension", author: "Brandon Sanderson" }
+    )
+  );
+  assert.ok(
+    !sameBook(
+      { title: "Mistborn: Secret History", author: "Brandon Sanderson" },
+      { title: "Mistborn: The Hero of Ages", author: "Brandon Sanderson" }
+    )
+  );
+  assert.ok(
+    !sameBook(
+      { title: "Emma", author: "Jane Austen" },
+      { title: "Persuasion", author: "Jane Austen" }
+    )
+  );
+});
+
+test("merge only adds, and never touches books already read", () => {
+  const site = [
+    {
+      title: "The Way of Kings",
+      author: "Brandon Sanderson",
+      status: "read",
+      date_finished: "2025-01-23",
+      rating: 5,
+    },
+    {
+      title: "The Lies of Locke Lamora",
+      author: "Scott Lynch",
+      status: "reading",
+      date_started: "2026-11-26",
+    },
+  ];
+  const orbitBooks = [
+    {
+      title: "The Way of Kings",
+      author: "Brandon Sanderson",
+      status: "read",
+      date_finished: "2026-03-01",
+      rating: 3,
+      source: "bookorbit",
+    },
+    {
+      title: "The Lies of Locke Lamora",
+      author: "Scott Lynch",
+      status: "read",
+      date_finished: "2026-11-30",
+      rating: 4.5,
+      source: "bookorbit",
+    },
+    {
+      title: "Piranesi",
+      author: "Susanna Clarke",
+      status: "read",
+      date_finished: "2026-11-29",
+      rating: 4,
+      source: "bookorbit",
+    },
+    {
+      title: "Circe",
+      author: "Madeline Miller",
+      status: "reading",
+      date_started: "2026-11-30",
+      source: "bookorbit",
+    },
+  ];
+  const result = mergeBooks(site, orbitBooks);
+
+  assert.deepEqual(result.books[0], site[0], "already-read book unchanged");
+  assert.equal(result.books[1].status, "read");
+  assert.equal(result.books[1].date_finished, "2026-11-30");
+  assert.equal(result.books[1].date_started, "2026-11-26");
+  assert.equal(result.books[1].rating, 4.5);
+  assert.deepEqual(
+    result.added.map((b) => b.title),
+    ["Piranesi", "Circe"]
+  );
+  assert.equal(result.books.length, 4);
+  assert.equal(site[1].status, "reading", "input not mutated");
+
+  const again = mergeBooks(result.books, orbitBooks);
+  assert.equal(
+    again.added.length + again.finished.length + again.removed.length,
+    0,
+    "second run changes nothing"
+  );
+});
+
+test("a currently reading book the sync added is removed when dropped in BookOrbit", () => {
+  const site = [
+    {
+      title: "Circe",
+      author: "Madeline Miller",
+      status: "reading",
+      source: "bookorbit",
+    },
+    { title: "Pillars of the Earth", author: "Ken Follett", status: "reading" },
+  ];
+  const result = mergeBooks(site, []);
+  assert.deepEqual(
+    result.removed.map((b) => b.title),
+    ["Circe"]
+  );
+  assert.deepEqual(
+    result.books.map((b) => b.title),
+    ["Pillars of the Earth"]
+  );
+});
+
+test("dates: plain dates pass through, bad values become null", () => {
+  assert.equal(toLocalDate("2026-05-04"), "2026-05-04");
+  assert.equal(toLocalDate("not a date"), null);
+  assert.equal(toLocalDate(null), null);
+});
+
+test("fetchAllBooks pages through the library with the API key", async () => {
+  const calls = [];
+  const pages = [
+    {
+      items: Array.from({ length: 100 }, (_, i) => ({ title: `B${i}` })),
+      totalPages: 2,
+    },
+    { items: [{ title: "Last" }], totalPages: 2 },
+  ];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, init });
+    const body = JSON.parse(init.body);
+    return {
+      ok: true,
+      status: 200,
+      json: async () => pages[body.pagination.page],
+    };
+  };
+  const items = await fetchAllBooks("https://example.test", "k123", fakeFetch);
+  assert.equal(items.length, 101);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, "https://example.test/api/v1/books/query");
+  assert.equal(calls[0].init.headers["X-Api-Key"], "k123");
+
+  const denied = async () => ({
+    ok: false,
+    status: 401,
+    json: async () => ({}),
+  });
+  await assert.rejects(
+    fetchAllBooks("https://example.test", "bad", denied),
+    /refused the API key/
+  );
+});
