@@ -892,26 +892,6 @@
       "cover_url": "https://covers.openlibrary.org/b/id/11386937-L.jpg"
     },
     {
-      "title": "Golden Son",
-      "author": "Pierce Brown",
-      "status": "reading",
-      "date_started": "2026-11-25",
-      "genre": ["Science Fiction"],
-      "page_count": 466,
-      "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/8454351-L.jpg"
-    },
-    {
-      "title": "Jade City",
-      "author": "Fonda Lee",
-      "status": "reading",
-      "date_started": "2026-11-16",
-      "genre": ["Fantasy"],
-      "page_count": 657,
-      "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10401388-L.jpg"
-    },
-    {
       "title": "Of Mice and Men",
       "author": "John Steinbeck",
       "status": "read",
@@ -968,15 +948,6 @@
       "page_count": 549,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/15267110-L.jpg"
-    },
-    {
-      "title": "The City of Brass",
-      "author": "S.A. Chakraborty",
-      "status": "reading",
-      "date_started": "2026-11-25",
-      "genre": ["Fantasy"],
-      "page_count": 528,
-      "source": "bookorbit"
     },
     {
       "title": "The Grapes of Wrath",
@@ -1093,26 +1064,6 @@
       "cover_url": "https://covers.openlibrary.org/b/id/8665647-L.jpg"
     },
     {
-      "title": "To Kill A Mockingbird",
-      "author": "Harper Lee",
-      "status": "reading",
-      "date_started": "2026-11-25",
-      "genre": ["Classics"],
-      "page_count": 336,
-      "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/14351077-L.jpg"
-    },
-    {
-      "title": "Watership Down",
-      "author": "Richard Adams",
-      "status": "reading",
-      "date_started": "2026-11-25",
-      "genre": ["Fantasy"],
-      "page_count": 478,
-      "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/6450196-L.jpg"
-    },
-    {
       "title": "White Nights",
       "author": "Fyodor Dostoevsky",
       "status": "read",
@@ -1123,16 +1074,6 @@
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg",
       "date_started": "2025-12-17"
-    },
-    {
-      "title": "World Without End",
-      "author": "Ken Follett",
-      "status": "reading",
-      "date_started": "2026-11-25",
-      "genre": ["Historical Fiction"],
-      "page_count": 1530,
-      "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/362346-L.jpg"
     }
   ]
 }
