@@ -7,7 +7,7 @@ on:
   schedule:
     # GitHub runs schedules on a best-effort basis and only from the default
     # branch; a run can start late or occasionally be skipped.
-    - cron: "33 * * * *"
+    - cron: "55 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
