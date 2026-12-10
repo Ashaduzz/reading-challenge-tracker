@@ -7,8 +7,11 @@
 // A book's rating alone never adds it, so books you rated but never started
 // stay off the site.
 //
+// A book listed in covers.json always gets the cover chosen there (see
+// cover-overrides.mjs); otherwise a new book gets a cover looked up online.
+//
 // The sync only adds. Books already in books.json are left as they are, with
-// two exceptions:
+// these exceptions:
 //   - a "currently reading" book that BookOrbit now says is read is moved to
 //     read, with BookOrbit's finish date and your rating
 //   - a book this sync added earlier follows BookOrbit's status, dates and
@@ -28,6 +31,8 @@ import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
 
 export const SOURCE_TAG = "bookorbit";
 const READ_STATUSES = new Set(["read"]);
@@ -368,6 +373,11 @@ async function main() {
   );
 
   const result = mergeBooks(siteBooks, orbitBooks);
+  // Covers chosen in covers.json win, for new and existing books alike.
+  const covered = applyCoverOverrides(
+    result.books,
+    await loadCoverOverrides(root)
+  );
   for (const book of result.added) {
     if (book.cover_url) continue;
     const cover = await findCover(book);
@@ -395,12 +405,15 @@ async function main() {
     console.log(
       `Removed from currently reading:\n${result.removed.map(line).join("\n")}`
     );
+  if (covered.length)
+    console.log(`Cover set from covers.json:\n${covered.map(line).join("\n")}`);
 
   const changed =
     result.added.length +
       result.finished.length +
       result.updated.length +
-      result.removed.length >
+      result.removed.length +
+      covered.length >
     0;
   if (!changed) console.log("books.json is already up to date.");
   if (changed && !dryRun) {

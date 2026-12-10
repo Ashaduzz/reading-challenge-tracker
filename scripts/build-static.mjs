@@ -1,6 +1,7 @@
 // Finishes the static (GitHub Pages) build after `vite build`:
-//   1. Copies books.json into client/dist, looking up a cover image for any
-//      book that has no cover_url (Google Books, then Open Library).
+//   1. Copies books.json into client/dist. A book listed in covers.json gets
+//      the cover chosen there; any other book with no cover_url gets one
+//      looked up online (Google Books, then Open Library).
 //   2. Copies index.html to 404.html so links like /u/joy/year/2026 work on
 //      GitHub Pages, which has no server to route them.
 //
@@ -9,6 +10,8 @@
 import { copyFile, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
+
+import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
 
 const require = createRequire(import.meta.url);
 const { fetchCoverUrl } = require("../server/scraper.js");
@@ -35,6 +38,8 @@ async function findCover(book) {
 const raw = JSON.parse(await readFile(path.join(root, "books.json"), "utf8"));
 const books = Array.isArray(raw.books) ? raw.books : [];
 
+const chosen = applyCoverOverrides(books, await loadCoverOverrides(root));
+
 let found = 0;
 for (const book of books) {
   if (!book || !book.title || book.cover_url || book.cover) continue;
@@ -54,5 +59,5 @@ await writeFile(
 await copyFile(path.join(dist, "index.html"), path.join(dist, "404.html"));
 
 console.log(
-  `Static site ready in client/dist (${books.length} books, ${found} covers looked up).`
+  `Static site ready in client/dist (${books.length} books, ${chosen.length} covers from covers.json, ${found} looked up).`
 );

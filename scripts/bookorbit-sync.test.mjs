@@ -359,3 +359,38 @@ test("books the sync added follow later changes in BookOrbit", () => {
   assert.deepEqual(result.books[2], site[2], "hand-added book untouched");
   assert.equal(mergeBooks(result.books, orbitBooks).updated.length, 0);
 });
+
+test("a cover chosen in covers.json wins over the one in books.json", async () => {
+  const { applyCoverOverrides } = await import("./cover-overrides.mjs");
+  const overrides = [
+    {
+      title: "Anna Karenina",
+      author: "Leo Tolstoy",
+      cover_url: "https://example.com/anna.jpg",
+    },
+    {
+      title: "The Secret History",
+      author: "Donna Tartt",
+      cover_url: "https://example.com/tartt.jpg",
+    },
+  ];
+  const books = [
+    { title: "Anna Karenina", author: "Leo Tolstoy" },
+    {
+      title: "Mistborn: Secret History",
+      author: "Brandon Sanderson",
+      cover_url: "https://example.com/old.jpg",
+    },
+    {
+      title: "The Secret History",
+      author: "Donna Tartt",
+      cover_url: "https://example.com/tartt.jpg",
+    },
+  ];
+  const changed = applyCoverOverrides(books, overrides);
+  assert.equal(books[0].cover_url, "https://example.com/anna.jpg");
+  // A different author's "Secret History" keeps its own cover.
+  assert.equal(books[1].cover_url, "https://example.com/old.jpg");
+  // Already right, so not reported as a change.
+  assert.deepEqual(changed, [books[0]]);
+});
