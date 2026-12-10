@@ -810,11 +810,13 @@
     {
       "title": "The Pillars of the Earth",
       "author": "Ken Follett",
-      "status": "reading",
+      "status": "read",
       "date_started": "2026-11-18",
       "genre": ["Historical Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/9269909-L.jpg",
-      "page_count": 1040
+      "page_count": 1040,
+      "date_finished": "2026-12-09",
+      "rating": 4.5
     },
     {
       "title": "The Lies of Locke Lamora",
