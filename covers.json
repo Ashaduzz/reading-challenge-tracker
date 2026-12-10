@@ -1,0 +1,185 @@
+{
+  "_about": "Chosen cover for a book. It wins over books.json and over any cover the BookOrbit sync or the site build looks up, so a cover picked here stays. Match is by title and author, like the sync.",
+  "covers": [
+    {
+      "title": "Notes from Underground",
+      "author": "Fyodor Dostoevsky",
+      "cover_url": "https://covers.openlibrary.org/b/id/9415140-L.jpg"
+    },
+    {
+      "title": "The Metamorphosis",
+      "author": "Franz Kafka",
+      "cover_url": "https://covers.openlibrary.org/b/id/368538-L.jpg"
+    },
+    {
+      "title": "Edgedancer",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15206422-L.jpg"
+    },
+    {
+      "title": "Oathbringer",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/12819578-L.jpg"
+    },
+    {
+      "title": "Elantris",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15246320-L.jpg"
+    },
+    {
+      "title": "A Feast for Crows",
+      "author": "George R.R. Martin",
+      "cover_url": "https://covers.openlibrary.org/b/id/15266946-L.jpg"
+    },
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "cover_url": "https://covers.openlibrary.org/b/id/15286125-L.jpg"
+    },
+    {
+      "title": "The Emperor's Soul",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15233574-L.jpg"
+    },
+    {
+      "title": "Skyward",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/8350457-L.jpg"
+    },
+    {
+      "title": "Starsight",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/10461934-L.jpg"
+    },
+    {
+      "title": "Steelheart",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/13592765-L.jpg"
+    },
+    {
+      "title": "Firefight",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/14658422-L.jpg"
+    },
+    {
+      "title": "The Final Empire",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15158368-L.jpg"
+    },
+    {
+      "title": "Mistborn: Secret History",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15244611-L.jpg"
+    },
+    {
+      "title": "The Alloy of Law",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/9398126-L.jpg"
+    },
+    {
+      "title": "Shadows of Self",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/15476215-L.jpg"
+    },
+    {
+      "title": "The Bands of Mourning",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/9138812-L.jpg"
+    },
+    {
+      "title": "The Mad Ship",
+      "author": "Robin Hobb",
+      "cover_url": "https://covers.openlibrary.org/b/id/6440698-L.jpg"
+    },
+    {
+      "title": "Dragon Keeper",
+      "author": "Robin Hobb",
+      "cover_url": "https://covers.openlibrary.org/b/id/6403592-L.jpg"
+    },
+    {
+      "title": "Calamity",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/8736810-L.jpg"
+    },
+    {
+      "title": "Legion: The Many Lives of Stephen Leeds",
+      "author": "Brandon Sanderson",
+      "cover_url": "https://covers.openlibrary.org/b/id/8742976-L.jpg"
+    },
+    {
+      "title": "Children of Dune",
+      "author": "Frank Herbert",
+      "cover_url": "https://covers.openlibrary.org/b/id/8765428-L.jpg"
+    },
+    {
+      "title": "The Lies of Locke Lamora",
+      "author": "Scott Lynch",
+      "cover_url": "https://covers.openlibrary.org/b/id/373479-L.jpg"
+    },
+    {
+      "title": "A Christmas Carol",
+      "author": "Charles Dickens",
+      "cover_url": "https://covers.openlibrary.org/b/id/14826338-L.jpg"
+    },
+    {
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "cover_url": "https://covers.openlibrary.org/b/id/111128-L.jpg"
+    },
+    {
+      "title": "East of Eden",
+      "author": "John Steinbeck",
+      "cover_url": "https://covers.openlibrary.org/b/id/9255321-L.jpg"
+    },
+    {
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "cover_url": "https://covers.openlibrary.org/b/id/15153601-L.jpg"
+    },
+    {
+      "title": "Prince Caspian",
+      "author": "C.S. Lewis",
+      "cover_url": "https://covers.openlibrary.org/b/id/15244870-L.jpg"
+    },
+    {
+      "title": "Surely You're Joking, Mr. Feynman!",
+      "author": "Richard P. Feynman",
+      "cover_url": "https://covers.openlibrary.org/b/id/249301-L.jpg"
+    },
+    {
+      "title": "The Grapes of Wrath",
+      "author": "John Steinbeck",
+      "cover_url": "https://covers.openlibrary.org/b/id/14813527-L.jpg"
+    },
+    {
+      "title": "The Lion, the Witch and the Wardrobe",
+      "author": "C.S. Lewis",
+      "cover_url": "https://covers.openlibrary.org/b/id/15244869-L.jpg"
+    },
+    {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón",
+      "cover_url": "https://covers.openlibrary.org/b/id/10107706-L.jpg"
+    },
+    {
+      "title": "The Silver Chair",
+      "author": "C.S. Lewis",
+      "cover_url": "https://covers.openlibrary.org/b/id/50175-L.jpg"
+    },
+    {
+      "title": "The Two Towers",
+      "author": "J.R.R. Tolkien",
+      "cover_url": "https://covers.openlibrary.org/b/id/15357045-L.jpg"
+    },
+    {
+      "title": "The Unabridged Journals of Sylvia Plath",
+      "author": "Sylvia Plath",
+      "cover_url": "https://covers.openlibrary.org/b/id/12373710-L.jpg"
+    },
+    {
+      "title": "The Voyage of the Dawn Treader",
+      "author": "C.S. Lewis",
+      "cover_url": "https://covers.openlibrary.org/b/id/15244871-L.jpg"
+    }
+  ]
+}
