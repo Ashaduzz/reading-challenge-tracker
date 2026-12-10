@@ -1080,6 +1080,16 @@
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg",
       "date_started": "2025-12-17"
+    },
+    {
+      "title": "Hyperion",
+      "author": "Dan Simmons",
+      "status": "reading",
+      "date_started": "2026-12-09",
+      "genre": ["Science Fiction"],
+      "page_count": 480,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/380332-L.jpg"
     }
   ]
 }
