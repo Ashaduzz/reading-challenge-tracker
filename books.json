@@ -1090,6 +1090,26 @@
       "page_count": 480,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/380332-L.jpg"
+    },
+    {
+      "title": "If We Were Villains",
+      "author": "M.L. Rio",
+      "status": "reading",
+      "date_started": "2026-12-10",
+      "genre": ["Literary Fiction"],
+      "page_count": 368,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8835640-L.jpg"
+    },
+    {
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas",
+      "status": "reading",
+      "date_started": "2026-12-11",
+      "genre": ["Classics"],
+      "page_count": 1237,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8851690-L.jpg"
     }
   ]
 }
