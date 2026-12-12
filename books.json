@@ -1110,6 +1110,16 @@
       "page_count": 1237,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/8851690-L.jpg"
+    },
+    {
+      "title": "Strange the Dreamer",
+      "author": "Laini Taylor",
+      "status": "reading",
+      "date_started": "2026-12-11",
+      "genre": ["Fiction"],
+      "page_count": 544,
+      "source": "bookorbit",
+      "cover_url": "https://covers.openlibrary.org/b/id/8597976-L.jpg"
     }
   ]
 }
