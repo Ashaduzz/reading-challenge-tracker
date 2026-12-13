@@ -18,6 +18,7 @@
 //     rating, so a date fixed in BookOrbit is fixed on the site too
 //   - a "currently reading" book that this sync added earlier is removed if
 //     BookOrbit no longer has it as reading or read (you stopped or reset it)
+// Books listed under "hidden" in books.json are never added.
 //
 // Usage (from the repository root):
 //   BOOKORBIT_API_KEY=... node scripts/bookorbit-sync.mjs [--dry-run]
@@ -87,6 +88,18 @@ export function sameBook(a, b) {
     [...formsA.strong].some((t) => formsB.all.has(t)) ||
     [...formsB.strong].some((t) => formsA.all.has(t))
   );
+}
+
+// Books listed under "hidden" in books.json never appear on the site, even
+// if BookOrbit has them as read or reading.
+export function hiddenList(raw) {
+  return (Array.isArray(raw?.hidden) ? raw.hidden : []).filter(
+    (h) => h && typeof h.title === "string" && h.title.trim()
+  );
+}
+
+export function isHidden(book, hidden) {
+  return hidden.some((h) => sameBook(h, book));
 }
 
 // ----------------------------------------------------- BookOrbit -> site
@@ -357,7 +370,11 @@ async function main() {
     `BookOrbit: ${items.length} books, ${orbitBooks.filter((b) => b.status === "read").length} read, ${orbitBooks.filter((b) => b.status === "reading").length} currently reading.`
   );
 
-  const result = mergeBooks(siteBooks, orbitBooks);
+  const hidden = hiddenList(raw);
+  const result = mergeBooks(
+    siteBooks,
+    orbitBooks.filter((b) => !isHidden(b, hidden))
+  );
   // Covers chosen in covers.json win, for new and existing books alike.
   const covered = applyCoverOverrides(
     result.books,

@@ -131,3 +131,12 @@ test("the BookOrbit sync keeps reviews on books it updates", async () => {
   assert.equal(books.find((b) => b.title === "Emma").review, "Hand-added.");
   assert.equal(books.find((b) => b.title === "Emma").status, "read");
 });
+
+test("books listed as hidden are never synced in", async () => {
+  const { hiddenList, isHidden } = await import("./bookorbit-sync.mjs");
+  const raw = JSON.parse(await readFile(new URL("../books.json", import.meta.url), "utf8"));
+  const hidden = hiddenList(raw);
+  assert.ok(isHidden({ title: "The Count of Monte Cristo", author: "Alexandre Dumas" }, hidden));
+  assert.ok(!isHidden({ title: "The Shadow of the Wind", author: "Carlos Ruiz Zafón" }, hidden));
+  assert.ok(!raw.books.some((b) => isHidden(b, hidden)));
+});

@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
+import { hiddenList, isHidden } from "./bookorbit-sync.mjs";
 import { normalizeLibrary } from "./site-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -137,8 +138,11 @@ async function main() {
   if (!/^\/[A-Za-z0-9._~/-]*$/.test(base)) throw new Error(`SITE_BASE "${base}" is not a plain path.`);
 
   const raw = JSON.parse(await readFile(path.join(root, "books.json"), "utf8"));
-  if (Array.isArray(raw.books))
+  if (Array.isArray(raw.books)) {
+    const hidden = hiddenList(raw);
+    raw.books = raw.books.filter((b) => !b || !isHidden(b, hidden));
     applyCoverOverrides(raw.books, await loadCoverOverrides(root));
+  }
   const { books, goals, warnings } = normalizeLibrary(raw);
   for (const w of warnings) console.warn(`warning: ${w}`);
 

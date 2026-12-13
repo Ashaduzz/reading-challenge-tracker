@@ -35,7 +35,9 @@ Each book in `books.json` looks like this:
 - `rating` is 0.25 to 5 in quarter steps.
 - `review` is optional plain text (up to 4,000 characters). It shows on the
   book and in the “What I thought” section.
-- Yearly goals live at the top: `"goals": { "2026": 52, "2027": 52 }`.
+- Yearly goals live at the top: `"goals": { "2026": 50, "2027": 54 }`.
+- To keep a book off the site for good (even if BookOrbit has it as read or
+  reading), list it under `"hidden"` at the top with its title and author.
 
 Pushing to `main` rebuilds and republishes the site.
 
