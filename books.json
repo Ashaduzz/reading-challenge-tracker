@@ -1,6 +1,12 @@
 {
   "owner": "joy",
   "name": "Joy",
+  "goals": {
+    "_about": "Books I want to finish each year. Change a number or add a year.",
+    "2025": 30,
+    "2026": 52,
+    "2027": 52
+  },
   "books": [
     {
       "title": "The Way of Kings",
