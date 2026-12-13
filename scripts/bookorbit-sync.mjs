@@ -18,6 +18,7 @@
 //     rating, so a date fixed in BookOrbit is fixed on the site too
 //   - a "currently reading" book that this sync added earlier is removed if
 //     BookOrbit no longer has it as reading or read (you stopped or reset it)
+// Books listed under "hidden" in books.json are never added.
 //
 // Usage (from the repository root):
 //   BOOKORBIT_API_KEY=... node scripts/bookorbit-sync.mjs [--dry-run]
@@ -28,11 +29,11 @@
 //   BOOKORBIT_TIMEZONE  time zone for finish dates, defaults to America/Edmonton
 
 import { appendFile, readFile, writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
+import { findCover } from "./cover-lookup.mjs";
 
 export const SOURCE_TAG = "bookorbit";
 const READ_STATUSES = new Set(["read"]);
@@ -87,6 +88,18 @@ export function sameBook(a, b) {
     [...formsA.strong].some((t) => formsB.all.has(t)) ||
     [...formsB.strong].some((t) => formsA.all.has(t))
   );
+}
+
+// Books listed under "hidden" in books.json never appear on the site, even
+// if BookOrbit has them as read or reading.
+export function hiddenList(raw) {
+  return (Array.isArray(raw?.hidden) ? raw.hidden : []).filter(
+    (h) => h && typeof h.title === "string" && h.title.trim()
+  );
+}
+
+export function isHidden(book, hidden) {
+  return hidden.some((h) => sameBook(h, book));
 }
 
 // ----------------------------------------------------- BookOrbit -> site
@@ -324,21 +337,6 @@ export async function fetchAllBooks(baseUrl, apiKey, fetchImpl = fetch) {
   return items;
 }
 
-async function findCover(book) {
-  try {
-    const require = createRequire(import.meta.url);
-    const { fetchCoverUrl } = require("../server/scraper.js");
-    const result = await Promise.race([
-      fetchCoverUrl(book.title, book.author || ""),
-      new Promise((resolve) => setTimeout(() => resolve(null), 15000)),
-    ]);
-    if (!result) return null;
-    return result.google_covers[0] || result.openlibrary_covers[0] || null;
-  } catch {
-    return null;
-  }
-}
-
 // ------------------------------------------------------------------- main
 
 async function main() {
@@ -372,7 +370,11 @@ async function main() {
     `BookOrbit: ${items.length} books, ${orbitBooks.filter((b) => b.status === "read").length} read, ${orbitBooks.filter((b) => b.status === "reading").length} currently reading.`
   );
 
-  const result = mergeBooks(siteBooks, orbitBooks);
+  const hidden = hiddenList(raw);
+  const result = mergeBooks(
+    siteBooks,
+    orbitBooks.filter((b) => !isHidden(b, hidden))
+  );
   // Covers chosen in covers.json win, for new and existing books alike.
   const covered = applyCoverOverrides(
     result.books,
@@ -382,11 +384,7 @@ async function main() {
     if (book.cover_url) continue;
     const cover = await findCover(book);
     if (cover?.url) {
-      // Open Library's large size matches the rest of the list.
-      book.cover_url = cover.url.replace(
-        /(covers\.openlibrary\.org\/.*)-M\.jpg$/,
-        "$1-L.jpg"
-      );
+      book.cover_url = cover.url;
       if (book.page_count == null && cover.page_count)
         book.page_count = cover.page_count;
     }

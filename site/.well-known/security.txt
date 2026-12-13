@@ -1,0 +1,3 @@
+Contact: https://github.com/ashaduzz/reading-challenge-tracker/security/advisories/new
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en

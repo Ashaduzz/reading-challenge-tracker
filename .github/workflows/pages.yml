@@ -1,16 +1,15 @@
-# Publishes the read-only static bookshelf (books.json) to GitHub Pages.
+# Builds the site from books.json and publishes it to GitHub Pages.
 # Runs on every push to main, so editing books.json updates the site.
-name: Publish bookshelf to GitHub Pages
+# Third-party actions are pinned to full commit SHAs (Dependabot keeps them
+# current), and each job gets only the permissions it needs.
+name: Publish site to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -19,36 +18,54 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-          cache: npm
 
       - name: Read GitHub Pages settings
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static site
-        # base_path is "" with a custom domain, or "/<repo>" on <user>.github.io
-        run: VITE_BASE="${{ steps.pages.outputs.base_path }}/" npm run build:static
-
-      - uses: actions/upload-pages-artifact@v3
+      # Covers are downloaded once and kept between runs.
+      - name: Restore cover cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: client/dist
+          path: .cache/covers
+          key: covers-${{ hashFiles('books.json', 'covers.json') }}
+          restore-keys: covers-
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        # base_path is "" with a custom domain, or "/<repo>" on <user>.github.io
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+        run: node scripts/build.mjs
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          include-hidden-files: true
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
