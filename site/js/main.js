@@ -694,7 +694,7 @@ function renderFooter() {
 async function start() {
   let res;
   try {
-    res = await fetch("data.json", { cache: "no-cache", credentials: "omit" });
+    res = await fetch("data.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(String(res.status));
     data = await res.json();
     if (!data || !Array.isArray(data.books)) throw new Error("bad data");
