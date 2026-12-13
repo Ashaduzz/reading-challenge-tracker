@@ -108,22 +108,22 @@ export function yearNumbers(books) {
   return out;
 }
 
-// Bookcloth colours. Authors are given colours in order of how many of their
+// Jewel-toned bookcloth. Authors are given colours in order of how many of their
 // books are on the shelf, so the biggest sets never share a colour; each
 // title then shifts the shade a little, like a matched set from one binder.
 const CLOTH = [
-  [352, 52, 30], // oxblood
-  [214, 42, 30], // navy
-  [36, 58, 36], // ochre
-  [183, 44, 26], // teal
-  [310, 26, 29], // plum
-  [16, 52, 35], // rust
-  [55, 32, 30], // olive
-  [238, 30, 35], // indigo
-  [205, 16, 36], // slate
-  [95, 24, 29], // moss
-  [26, 34, 26], // umber
-  [330, 34, 34], // mulberry
+  [222, 52, 33], // sapphire
+  [350, 56, 31], // garnet
+  [158, 42, 24], // emerald
+  [276, 34, 33], // amethyst
+  [32, 56, 35], // bronze
+  [188, 48, 26], // deep teal
+  [330, 40, 29], // wine
+  [236, 38, 30], // midnight blue
+  [46, 44, 31], // old gold
+  [14, 54, 33], // rust
+  [252, 20, 37], // dusk violet
+  [122, 28, 25], // forest
 ];
 
 function hash(text) {

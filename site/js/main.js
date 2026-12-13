@@ -676,6 +676,27 @@ function route() {
   }
 }
 
+// Fireflies over the shelf, at random spots and speeds.
+function addMotes() {
+  if (!moving()) return;
+  const layer = h("div", { class: "motes", "aria-hidden": "true" });
+  for (let i = 0; i < 14; i += 1) {
+    layer.append(
+      h("span", {
+        class: "mote",
+        style: {
+          "--x": `${Math.round(Math.random() * 100)}%`,
+          "--s": `${(2 + Math.random() * 2.5).toFixed(1)}px`,
+          "--t": `${(9 + Math.random() * 9).toFixed(1)}s`,
+          "--d": `${(-Math.random() * 14).toFixed(1)}s`,
+          "--sway": `${Math.round((Math.random() - 0.5) * 120)}px`,
+        },
+      })
+    );
+  }
+  $("#shelf").prepend(layer);
+}
+
 // ------------------------------------------------------------------ start
 
 function renderFooter() {
@@ -709,6 +730,7 @@ async function start() {
 
   setupDialog();
   setupLibrary();
+  addMotes();
   renderNow();
   renderReviews();
   renderLibrary();

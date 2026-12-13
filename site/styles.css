@@ -1,7 +1,23 @@
 /* Ashad's Books
-   A clothbound library under a reading lamp: bottle-green bookcloth, page
-   cream for text, gilt for the stamping and a red ribbon for the goal. One
-   typeface, Literata, the face designed for reading books on screens. */
+   A wizard's library at night: a midnight sky with a few stars, candlelight
+   gold for the stamping, jewel-toned bookcloth and a crimson ribbon for the
+   goal. IM Fell English, cut from 17th-century type, sets the titles like an
+   old storybook; Literata, made for reading books on screens, sets the rest. */
+
+@font-face {
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2");
+}
 
 @font-face {
   font-family: "Literata";
@@ -37,18 +53,19 @@
 }
 
 :root {
-  --cloth: #1c2b27;
-  --cloth-raised: #233630;
-  --wall: #15211d;
-  --paper: #ede3cc;
-  --paper-dim: #b8b29e;
-  --paper-faint: rgb(237 227 204 / 0.16);
-  --gilt: #d9b464;
-  --gilt-soft: rgb(217 180 100 / 0.35);
-  --ribbon: #b8424f;
-  --walnut: #5a3e29;
-  --walnut-light: #8a6443;
-  --walnut-dark: #36251a;
+  --cloth: #15163a;
+  --cloth-raised: #1f1f48;
+  --wall: #0c0d26;
+  --paper: #f0e5c8;
+  --paper-dim: #bab3cc;
+  --paper-faint: rgb(240 229 200 / 0.16);
+  --gilt: #e6ba5e;
+  --gilt-soft: rgb(230 186 94 / 0.38);
+  --ribbon: #b3364a;
+  --walnut: #3f2c22;
+  --walnut-light: #7a5838;
+  --walnut-dark: #22170f;
+  --display: "IM Fell English", "Literata", Georgia, serif;
 
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
@@ -80,17 +97,61 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 90% 55% at 50% -8%, rgb(217 180 100 / 0.11), transparent 70%),
-    var(--cloth);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(230 186 94 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgb(120 80 190 / 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 10% 75%, rgb(60 110 180 / 0.12), transparent 70%),
+    linear-gradient(to bottom, #15163a, #120f2e 60%, #0f0c26);
   color: var(--paper);
   font-family: "Literata", Georgia, "Times New Roman", serif;
   font-size: var(--step-0);
   line-height: 1.6;
   font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+/* A sparse field of stars behind everything, two layers so they never tile
+   visibly; the second layer twinkles slowly. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgb(255 248 225 / 0.7), transparent),
+    radial-gradient(1px 1px at 140px 90px, rgb(255 248 225 / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 80px 160px, rgb(255 236 190 / 0.6), transparent),
+    radial-gradient(1px 1px at 200px 210px, rgb(220 225 255 / 0.5), transparent);
+  background-size: 230px 250px;
+}
+
+body::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 50px, rgb(255 240 200 / 0.8), transparent),
+    radial-gradient(1px 1px at 250px 140px, rgb(210 220 255 / 0.7), transparent),
+    radial-gradient(2px 2px at 330px 300px, rgb(255 230 170 / 0.55), transparent);
+  background-size: 370px 410px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+  }
 }
 
 h1,
@@ -217,8 +278,9 @@ img {
 }
 
 .wordmark {
-  font-size: var(--step-1);
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 400;
   letter-spacing: 0.01em;
   text-decoration: none;
 }
@@ -278,10 +340,11 @@ img {
 
 .year-line {
   max-width: 19ch;
-  font-size: var(--step-hero);
-  font-weight: 340;
-  line-height: 1.08;
-  letter-spacing: -0.012em;
+  font-family: var(--display);
+  font-size: calc(var(--step-hero) * 1.08);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
@@ -337,6 +400,7 @@ img {
       var(--walnut-dark) calc(var(--row) - 4px) var(--row)
     ),
     repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.42) 0, transparent 34px var(--row)),
+    radial-gradient(ellipse 60% 80% at 50% 100%, rgb(230 186 94 / 0.09), transparent 70%),
     var(--wall);
   box-shadow: inset 0 0 60px rgb(0 0 0 / 0.35);
 }
@@ -399,7 +463,9 @@ img {
 .spine:hover,
 .spine:focus-visible {
   transform: translateY(-14px) rotate(-1.5deg);
-  box-shadow: 6px 10px 18px rgb(0 0 0 / 0.45);
+  box-shadow:
+    6px 10px 18px rgb(0 0 0 / 0.45),
+    0 0 22px rgb(230 186 94 / 0.35);
   z-index: 1;
 }
 
@@ -487,7 +553,8 @@ img {
 
 .caption-title {
   color: var(--paper);
-  font-size: var(--step-1);
+  font-family: var(--display);
+  font-size: var(--step-2);
 }
 
 .caption-hint {
@@ -518,11 +585,37 @@ img {
 }
 
 .section-title {
-  margin-bottom: 36px;
-  font-size: var(--step-3);
-  font-weight: 380;
+  margin-bottom: 40px;
+  font-family: var(--display);
+  font-size: calc(var(--step-3) * 1.12);
+  font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.005em;
+}
+
+/* A small gilt rule with a diamond at its centre under each heading. */
+.section-title {
+  position: relative;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 62px;
+  bottom: 2.5px;
+  width: 7px;
+  height: 7px;
+  background: var(--gilt);
+  transform: rotate(45deg);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 12px;
+  margin-top: 10px;
+  background:
+    linear-gradient(90deg, transparent, var(--gilt-soft) 25%, var(--gilt-soft) 40%, transparent 46%, transparent 54%, var(--gilt-soft) 60%, var(--gilt-soft) 75%, transparent) center / 100% 1px no-repeat;
 }
 
 /* ---------------------------------------------------------- stars */
@@ -710,7 +803,8 @@ img {
 }
 
 .now-title {
-  font-size: var(--step-1);
+  font-family: var(--display);
+  font-size: var(--step-2);
   line-height: 1.25;
 }
 
@@ -917,6 +1011,7 @@ img {
 }
 
 .review-title {
+  font-family: var(--display);
   font-size: var(--step-2);
   font-weight: 400;
   line-height: 1.2;
@@ -1084,10 +1179,11 @@ img {
   width: min(940px, 100% - 24px);
   max-height: min(92vh, 900px);
   padding: clamp(24px, 4vw, 48px);
-  border: 1px solid rgb(217 180 100 / 0.22);
+  border: 1px solid rgb(230 186 94 / 0.28);
   border-radius: 6px;
   background:
-    radial-gradient(ellipse 70% 50% at 20% 0%, rgb(217 180 100 / 0.08), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgb(230 186 94 / 0.1), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgb(120 80 190 / 0.12), transparent 70%),
     var(--cloth-raised);
   color: var(--paper);
   box-shadow: 0 40px 80px rgb(0 0 0 / 0.55);
@@ -1095,7 +1191,7 @@ img {
 }
 
 .book-dialog::backdrop {
-  background: rgb(8 14 12 / 0.72);
+  background: rgb(6 6 20 / 0.74);
   backdrop-filter: blur(3px);
 }
 
@@ -1175,8 +1271,9 @@ img {
 
 .dialog-title {
   padding-right: 40px;
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem);
-  font-weight: 380;
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem);
+  font-weight: 400;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -1408,4 +1505,56 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Fireflies drifting up past the shelves. Placed by main.js; none at all for
+   anyone who asks for reduced motion. */
+.shelf-section {
+  position: relative;
+}
+
+.motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  left: var(--x);
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffe7a3;
+  box-shadow: 0 0 8px 2px rgb(255 214 120 / 0.55);
+  opacity: 0;
+  animation: drift var(--t) linear var(--d) infinite;
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(var(--sway), -45vh);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--sway) * -0.5), -85vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motes {
+    display: none;
+  }
 }
