@@ -1,13 +1,14 @@
-# Every hour, adds books marked "read" or "currently reading" in BookOrbit to
-# books.json, then republishes the site if anything changed.
+# Every hour at minute 47, adds books marked "read" or "currently reading" in
+# BookOrbit to books.json, then republishes the site if anything changed.
 # Needs the BOOKORBIT_API_KEY repository secret; without it, runs do nothing.
 name: Sync books from BookOrbit
 
 on:
   schedule:
-    # GitHub runs schedules on a best-effort basis and only from the default
-    # branch; a run can start late or occasionally be skipped.
-    - cron: "55 * * * *"
+    # GitHub runs schedules on a best-effort basis (on this repo only a few
+    # times a day), so the "next-run" job below is what keeps it hourly. The
+    # schedule stays as a backup that restarts the hourly chain if it stops.
+    - cron: "47 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,13 +20,12 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: bookorbit-sync
-  cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
+    concurrency:
+      group: bookorbit-sync
+      cancel-in-progress: false
     env:
       BOOKORBIT_API_KEY: ${{ secrets.BOOKORBIT_API_KEY }}
       BOOKORBIT_URL: ${{ vars.BOOKORBIT_URL || 'https://books.ashadsbooks.site' }}
@@ -68,3 +68,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
+
+  # Waits until the next :47 and starts the next sync. Only one timer is ever
+  # waiting: a newer run (manual or scheduled) cancels the older timer.
+  next-run:
+    needs: sync
+    if: ${{ !cancelled() && !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    concurrency:
+      group: bookorbit-sync-timer
+      cancel-in-progress: true
+    steps:
+      - name: Wait for the next run time
+        run: |
+          now=$(date -u +%s)
+          next=$(( now - now % 3600 + 47 * 60 ))
+          if [ "$next" -le $(( now + 60 )) ]; then next=$(( next + 3600 )); fi
+          echo "Next sync at $(date -u -d "@$next" +%H:%M) UTC"
+          sleep $(( next - now ))
+
+      - name: Start the next sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run bookorbit-sync.yml --ref main --repo "${{ github.repository }}"
