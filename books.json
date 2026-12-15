@@ -996,12 +996,14 @@
     {
       "title": "The Midnight Library",
       "author": "Matt Haig",
-      "status": "reading",
+      "status": "read",
       "date_started": "2026-11-25",
       "genre": ["Fiction"],
       "page_count": 288,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10313767-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/10313767-L.jpg",
+      "date_finished": "2026-12-15",
+      "rating": 4
     },
     {
       "title": "The Shadow of the Wind",
