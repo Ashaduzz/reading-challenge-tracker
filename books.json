@@ -17,6 +17,7 @@
       "author": "Patrick Rothfuss"
     }
   ],
+  "publish_bookorbit_reviews": true,
   "books": [
     {
       "title": "The Way of Kings",

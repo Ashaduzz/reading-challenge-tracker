@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
+import { imageInfo } from "./image-info.mjs";
 import { hiddenList, isHidden } from "./bookorbit-sync.mjs";
 import { normalizeLibrary } from "./site-data.mjs";
 
@@ -28,44 +29,7 @@ const MAX_COVER_BYTES = 4 * 1024 * 1024;
 const TIMEOUT_MS = 20000;
 const CONCURRENCY = 6;
 
-// Reads width and height from a JPEG, PNG or WebP header; null otherwise.
-export function imageInfo(buf) {
-  if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) {
-    return { type: "png", width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
-  }
-  if (buf.length > 30 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
-    const chunk = buf.toString("ascii", 12, 16);
-    if (chunk === "VP8X")
-      return { type: "webp", width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
-    if (chunk === "VP8 ")
-      return { type: "webp", width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
-    if (chunk === "VP8L") {
-      const bits = buf.readUInt32LE(21);
-      return { type: "webp", width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
-    }
-    return null;
-  }
-  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
-    let i = 2;
-    while (i + 9 < buf.length) {
-      if (buf[i] !== 0xff) {
-        i += 1;
-        continue;
-      }
-      const marker = buf[i + 1];
-      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
-        i += 2;
-        continue;
-      }
-      const len = buf.readUInt16BE(i + 2);
-      const isSof = marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
-      if (isSof)
-        return { type: "jpg", width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
-      i += 2 + len;
-    }
-  }
-  return null;
-}
+export { imageInfo };
 
 async function download(url) {
   const fetchUrl = new URL(url);
@@ -108,17 +72,31 @@ async function exists(file) {
 // Gives the book a local cover, or none. Never lets a non-image through.
 async function localCover(book, offline) {
   const source = book.coverSource;
+  const file = book.coverFile;
   delete book.coverSource;
-  if (!source) return "none";
-  const key = createHash("sha256").update(source).digest("hex").slice(0, 16);
-  const cached = path.join(cacheDir, key);
+  delete book.coverFile;
+  if (!source && !file) return "none";
   let buf = null;
   let from = "cache";
-  if (await exists(cached)) buf = await readFile(cached);
-  else if (!offline) {
-    buf = await download(source);
-    from = "download";
-    if (buf) await writeFile(cached, buf);
+  let key;
+  if (file) {
+    // Saved in the repository by the BookOrbit sync.
+    key = createHash("sha256").update(file).digest("hex").slice(0, 16);
+    from = "repo";
+    try {
+      buf = await readFile(path.join(root, file));
+    } catch {
+      buf = null;
+    }
+  } else {
+    key = createHash("sha256").update(source).digest("hex").slice(0, 16);
+    const cached = path.join(cacheDir, key);
+    if (await exists(cached)) buf = await readFile(cached);
+    else if (!offline) {
+      buf = await download(source);
+      from = "download";
+      if (buf) await writeFile(cached, buf);
+    }
   }
   if (!buf) return "missing";
   const info = imageInfo(buf);

@@ -1,5 +1,7 @@
 # Every hour at minute 47, adds books marked "read" or "currently reading" in
-# BookOrbit to books.json, then republishes the site if anything changed.
+# BookOrbit to books.json, copies over what you changed in BookOrbit (dates,
+# ratings, personal reviews, covers), gives every book its best cover and a
+# Goodreads link, then republishes the site if anything changed.
 # Needs the BOOKORBIT_API_KEY repository secret; without it, runs do nothing.
 name: Sync books from BookOrbit
 
@@ -15,8 +17,8 @@ on:
         description: "Only show what would change"
         type: boolean
         default: false
-      inspect:
-        description: "TEMPORARY: print API shape only"
+      preview:
+        description: "TEMPORARY: run on this branch and commit the result to it"
         type: boolean
         default: false
 
@@ -41,30 +43,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.BOOKORBIT_API_KEY != ''
         with:
-          ref: ${{ inputs.inspect && github.ref || 'main' }}
+          ref: ${{ inputs.preview && github.ref || 'main' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.BOOKORBIT_API_KEY != ''
         with:
           node-version: 22
 
-      - name: Inspect API shape
-        if: inputs.inspect
-        run: node scripts/bookorbit-inspect.mjs
-
       - name: Pull books from BookOrbit
         id: sync
-        if: env.BOOKORBIT_API_KEY != '' && !inputs.inspect
+        if: env.BOOKORBIT_API_KEY != ''
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/bookorbit-sync.mjs $DRY_RUN
 
-      - name: Commit books.json
-        if: steps.sync.outputs.changed == 'true'
+      # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
+      - name: TEMPORARY preview commit
+        if: inputs.preview && steps.sync.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add books.json
+          git add -A books.json covers
+          git commit -m "Preview: sync books.json and covers from BookOrbit"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Commit books.json and covers
+        if: steps.sync.outputs.changed == 'true' && !inputs.preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A books.json covers
           git commit -m "Sync books from BookOrbit"
           git pull --rebase origin main
           git push origin HEAD:main
@@ -72,7 +80,7 @@ jobs:
       # A push made by this workflow does not start other workflows, so start
       # the Pages deploy directly.
       - name: Republish the site
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.sync.outputs.changed == 'true' && !inputs.preview
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
@@ -81,7 +89,7 @@ jobs:
   # waiting: a newer run (manual or scheduled) cancels the older timer.
   next-run:
     needs: sync
-    if: ${{ !cancelled() && !inputs.dry_run && !inputs.inspect }}
+    if: ${{ !cancelled() && !inputs.dry_run && !inputs.preview }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     concurrency:

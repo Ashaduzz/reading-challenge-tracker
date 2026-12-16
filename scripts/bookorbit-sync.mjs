@@ -1,4 +1,4 @@
-// Adds books from a BookOrbit library to books.json.
+// Brings a BookOrbit library into books.json.
 //
 // Only two kinds of BookOrbit books are copied over:
 //   - books marked "read": added as read, with the finish date and your rating
@@ -7,18 +7,23 @@
 // A book's rating alone never adds it, so books you rated but never started
 // stay off the site.
 //
-// A book listed in covers.json always gets the cover chosen there (see
-// cover-overrides.mjs); otherwise a new book gets a cover looked up online.
+// What you edit in BookOrbit shows on the site:
+//   - status, start and finish dates and your rating (half stars included)
+//     follow BookOrbit for every book it has as read or reading, including
+//     books first added to books.json by hand. A value BookOrbit doesn't have
+//     never wipes one typed into books.json, and a read book is never turned
+//     back into "currently reading".
+//   - your BookOrbit personal review becomes the book's review on the site
+//     when books.json has "publish_bookorbit_reviews": true. A review typed
+//     into books.json by hand is never replaced.
+//   - a cover you set in BookOrbit wins over every other cover.
+// Every book also gets its best cover and a Goodreads link (book-extras.mjs).
 //
-// The sync only adds. Books already in books.json are left as they are, with
-// these exceptions:
-//   - a "currently reading" book that BookOrbit now says is read is moved to
-//     read, with BookOrbit's finish date and your rating
-//   - a book this sync added earlier follows BookOrbit's status, dates and
-//     rating, so a date fixed in BookOrbit is fixed on the site too
-//   - a "currently reading" book that this sync added earlier is removed if
-//     BookOrbit no longer has it as reading or read (you stopped or reset it)
-// Books listed under "hidden" in books.json are never added.
+// Other rules:
+//   - a "currently reading" book that this sync added is removed if BookOrbit
+//     no longer has it as reading or read (you stopped or reset it)
+//   - books listed under "hidden" in books.json are never added
+//   - fields BookOrbit doesn't know about (reread, genre...) are kept
 //
 // Usage (from the repository root):
 //   BOOKORBIT_API_KEY=... node scripts/bookorbit-sync.mjs [--dry-run]
@@ -32,14 +37,25 @@ import { appendFile, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
-import { findCover } from "./cover-lookup.mjs";
+import { enrichBooks, pruneOrbitCovers } from "./book-extras.mjs";
+import { loadCoverOverrides } from "./cover-overrides.mjs";
 
 export const SOURCE_TAG = "bookorbit";
 const READ_STATUSES = new Set(["read"]);
 const READING_STATUSES = new Set(["reading", "rereading"]);
 const PAGE_SIZE = 100;
 const MAX_PAGES = 200;
+const DETAIL_CONCURRENCY = 4;
+const REVIEW_LIMIT = 4000;
+
+// Values toSiteBook had to guess (a finish date of "today" when BookOrbit has
+// none). A guess is fine for a new book but never replaces a real value.
+const guessed = new WeakMap();
+export const isGuessed = (book, key) => guessed.get(book)?.has(key) ?? false;
+// "Title: Subtitle" of a BookOrbit book, also used for matching, so
+// BookOrbit's "Mistborn" with subtitle "The Final Empire" finds the site's
+// "The Final Empire".
+const fullTitles = new WeakMap();
 
 // ---------------------------------------------------------------- matching
 
@@ -88,6 +104,18 @@ export function sameBook(a, b) {
     [...formsA.strong].some((t) => formsB.all.has(t)) ||
     [...formsB.strong].some((t) => formsA.all.has(t))
   );
+}
+
+// Stricter: the full titles (or the parts after a colon) must be the same.
+// "Mistborn" and "Mistborn: Secret History" are sameBook, so the sync never
+// adds one as a copy of the other, but they are not closeBook, so it never
+// copies one's dates onto the other either.
+export function closeBook(a, b) {
+  const authorA = authorKey(a.author);
+  const authorB = authorKey(b.author);
+  if (authorA && authorB && authorA !== authorB) return false;
+  const strongB = titleForms(b.title).strong;
+  return [...titleForms(a.title).strong].some((t) => strongB.has(t));
 }
 
 // Books listed under "hidden" in books.json never appear on the site, even
@@ -207,39 +235,101 @@ export function toSiteBook(item, { today, timeZone } = {}) {
     author: authorsOf(item) || "Unknown",
     status: isRead ? "read" : "reading",
   };
+  const guesses = new Set();
   const started = toLocalDate(rs.startedAt, timeZone);
   if (started) book.date_started = started;
   if (isRead) {
-    book.date_finished = toLocalDate(rs.finishedAt, timeZone) || today;
+    book.date_finished = toLocalDate(rs.finishedAt, timeZone);
+    if (!book.date_finished) {
+      book.date_finished = today;
+      guesses.add("date_finished");
+    }
     const rating = ratingOf(item);
     if (rating != null) book.rating = rating;
   } else if (!book.date_started) {
     book.date_started = today;
+    guesses.add("date_started");
   }
+  if (guesses.size) guessed.set(book, guesses);
   const genre = genresOf(item);
   if (genre.length) book.genre = genre;
   const pages = Number(item.pageCount);
   if (Number.isInteger(pages) && pages > 0) book.page_count = pages;
   book.source = SOURCE_TAG;
+  if (Number.isInteger(item.id)) book.bookorbit_id = item.id;
+  const subtitle = String(item.subtitle || "").trim();
+  if (subtitle) fullTitles.set(book, `${book.title}: ${subtitle}`);
   return book;
+}
+
+// Your BookOrbit personal review, as plain text, or null.
+export function reviewOf(detail) {
+  const text = String(detail?.personalNote ?? "").trim();
+  return text ? text.slice(0, REVIEW_LIMIT) : null;
 }
 
 // ------------------------------------------------------------------ merge
 
-// Copies BookOrbit's status, dates and rating onto a book this sync added
-// earlier, so fixing a date in BookOrbit fixes it on the site too. Returns
-// true when something changed. Genre, cover and page count are kept.
+const isSiteReading = (b) =>
+  ["reading", "currently reading"].includes(String(b.status || "").toLowerCase());
+
+// Is this site book the BookOrbit book? Linked books match by BookOrbit ID.
+// Loose matching (sameBook) is enough to not add a book twice; changing a
+// book needs a close match.
+function sameOrbitBook(site, orbit, close = false) {
+  if (site.bookorbit_id != null && site.bookorbit_id === orbit.bookorbit_id)
+    return true;
+  const match = close ? closeBook : sameBook;
+  return [orbit.title, fullTitles.get(orbit)]
+    .filter(Boolean)
+    .some((title) => match(site, { title, author: orbit.author }));
+}
+
+// The review from BookOrbit replaces one it put there before, but never one
+// typed into books.json. orbit.review is only set when the review is known.
+function applyReview(book, orbit) {
+  if (!("review" in orbit)) return;
+  if (orbit.review) {
+    if (!book.review || book.review_source === SOURCE_TAG) {
+      book.review = orbit.review;
+      book.review_source = SOURCE_TAG;
+    }
+  } else if (book.review_source === SOURCE_TAG) {
+    delete book.review;
+    delete book.review_source;
+  }
+}
+
+// A book this sync added follows BookOrbit's status, dates and rating, so
+// fixing a date in BookOrbit fixes it on the site too. Genre, cover and page
+// count are kept.
 function refreshSynced(book, orbit) {
-  const before = JSON.stringify(book);
   for (const key of ["status", "date_started", "date_finished", "rating"]) {
     if (orbit[key] == null) delete book[key];
-    else book[key] = orbit[key];
+    else if (!(isGuessed(orbit, key) && book[key])) book[key] = orbit[key];
   }
-  return JSON.stringify(book) !== before;
+}
+
+// A book added by hand takes BookOrbit's real values and keeps its own where
+// BookOrbit has none. It can move from reading to read, never back.
+function refreshHandAdded(book, orbit) {
+  const real = (key) => orbit[key] != null && !isGuessed(orbit, key);
+  if (orbit.status === "read") {
+    if (isSiteReading(book)) {
+      book.status = "read";
+      if (!book.date_finished) book.date_finished = orbit.date_finished;
+    }
+    for (const key of ["date_started", "date_finished", "rating"])
+      if (real(key)) book[key] = orbit[key];
+    if (book.date_started && book.date_finished < book.date_started)
+      delete book.date_started;
+  } else if (isSiteReading(book) && real("date_started")) {
+    book.date_started = orbit.date_started;
+  }
 }
 
 // Returns { books, added, finished, updated, removed } without changing the
-// input. Books you added by hand are only ever moved from reading to read.
+// input.
 export function mergeBooks(siteBooks, orbitBooks) {
   const books = siteBooks.map((b) => ({ ...b }));
   const added = [];
@@ -247,48 +337,71 @@ export function mergeBooks(siteBooks, orbitBooks) {
   const updated = [];
   const removed = [];
 
-  const isSiteReading = (b) =>
-    ["reading", "currently reading"].includes(
-      String(b.status || "").toLowerCase()
-    );
-
   for (const orbit of orbitBooks) {
-    const matches = books.filter((b) => sameBook(b, orbit));
-    const synced = matches.find((b) => b.source === SOURCE_TAG);
-    if (synced) {
-      if (refreshSynced(synced, orbit)) updated.push(synced);
+    const loose = books.filter((b) => sameOrbitBook(b, orbit));
+    const matches = loose.filter((b) => sameOrbitBook(b, orbit, true));
+    // Only a loose match ("Mistborn" and "Mistborn: Secret History"): leave
+    // it alone rather than add a copy or change the wrong book.
+    if (loose.length && !matches.length) continue;
+    // With two entries for one book (a reread), BookOrbit's latest read
+    // belongs to the newest one.
+    const target =
+      matches.find((b) => b.source === SOURCE_TAG) ||
+      matches.find(isSiteReading) ||
+      [...matches].sort((a, b) =>
+        String(b.date_finished || "").localeCompare(String(a.date_finished || ""))
+      )[0];
+    if (!target) {
+      const entry = { ...orbit };
+      delete entry.review;
+      applyReview(entry, orbit);
+      books.push(entry);
+      added.push(entry);
       continue;
     }
-    if (orbit.status === "read") {
-      if (matches.some((b) => !isSiteReading(b))) continue; // already read
-      const reading = matches.find(isSiteReading);
-      if (reading) {
-        reading.status = "read";
-        reading.date_finished = orbit.date_finished;
-        if (!reading.date_started && orbit.date_started)
-          reading.date_started = orbit.date_started;
-        if (orbit.rating != null) reading.rating = orbit.rating;
-        finished.push(reading);
-        continue;
-      }
-    } else if (matches.length) {
-      continue; // already on the site as reading or read
-    }
-    const entry = { ...orbit };
-    books.push(entry);
-    added.push(entry);
+    const before = JSON.stringify(target);
+    const wasReading = isSiteReading(target);
+    if (target.source === SOURCE_TAG) refreshSynced(target, orbit);
+    else refreshHandAdded(target, orbit);
+    if (orbit.bookorbit_id != null) target.bookorbit_id = orbit.bookorbit_id;
+    applyReview(target, orbit);
+    if (wasReading && !isSiteReading(target)) finished.push(target);
+    else if (JSON.stringify(target) !== before) updated.push(target);
   }
 
   // Drop "currently reading" books this sync added that BookOrbit no longer
   // lists as reading or read. Hand-added books are never removed.
   const kept = books.filter((b) => {
     if (b.source !== SOURCE_TAG || !isSiteReading(b)) return true;
-    const stillThere = orbitBooks.some((o) => sameBook(o, b));
+    const stillThere = orbitBooks.some((o) => sameOrbitBook(b, o));
     if (!stillThere) removed.push(b);
     return stillThere;
   });
 
   return { books: kept, added, finished, updated, removed };
+}
+
+// Links books.json entries that BookOrbit has under another status (unread,
+// on hold...) to their BookOrbit book, so they still get its cover and
+// Goodreads ID. Returns the books it linked.
+export function linkOtherBooks(books, items) {
+  const linked = [];
+  for (const book of books) {
+    if (!book || book.bookorbit_id != null || !book.title) continue;
+    const match = items.find(
+      (i) =>
+        Number.isInteger(i?.id) &&
+        i.title &&
+        [i.title, i.subtitle ? `${i.title}: ${i.subtitle}` : null]
+          .filter(Boolean)
+          .some((title) => closeBook(book, { title, author: authorsOf(i) }))
+    );
+    if (match) {
+      book.bookorbit_id = match.id;
+      linked.push(book);
+    }
+  }
+  return linked;
 }
 
 // Same layout as Prettier: short lists of strings stay on one line.
@@ -337,6 +450,34 @@ export async function fetchAllBooks(baseUrl, apiKey, fetchImpl = fetch) {
   return items;
 }
 
+// Full details (Goodreads ID, cover, personal review...) for some books.
+// Returns a Map of BookOrbit ID to details; a book that fails is left out.
+export async function fetchDetails(baseUrl, apiKey, ids, fetchImpl = fetch) {
+  const details = new Map();
+  const queue = [...new Set(ids)].filter((id) => Number.isInteger(id));
+  let failures = 0;
+  await Promise.all(
+    Array.from({ length: DETAIL_CONCURRENCY }, async () => {
+      while (queue.length) {
+        const id = queue.shift();
+        try {
+          const res = await fetchImpl(`${baseUrl}/api/v1/books/${id}`, {
+            headers: { Accept: "application/json", "X-Api-Key": apiKey },
+            signal: AbortSignal.timeout(20000),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const detail = await res.json();
+          if (detail && detail.id === id) details.set(id, detail);
+        } catch {
+          failures += 1;
+        }
+      }
+    })
+  );
+  if (failures) console.warn(`Could not read details for ${failures} BookOrbit books; they keep what they have.`);
+  return details;
+}
+
 // ------------------------------------------------------------------- main
 
 async function main() {
@@ -363,32 +504,38 @@ async function main() {
     );
   }
   const today = toLocalDate(new Date().toISOString(), timeZone);
+  const hidden = hiddenList(raw);
   const orbitBooks = items
     .map((item) => toSiteBook(item, { today, timeZone }))
-    .filter(Boolean);
+    .filter((b) => b && !isHidden(b, hidden));
   console.log(
     `BookOrbit: ${items.length} books, ${orbitBooks.filter((b) => b.status === "read").length} read, ${orbitBooks.filter((b) => b.status === "reading").length} currently reading.`
   );
 
-  const hidden = hiddenList(raw);
-  const result = mergeBooks(
-    siteBooks,
-    orbitBooks.filter((b) => !isHidden(b, hidden))
-  );
-  // Covers chosen in covers.json win, for new and existing books alike.
-  const covered = applyCoverOverrides(
-    result.books,
-    await loadCoverOverrides(root)
-  );
-  for (const book of result.added) {
-    if (book.cover_url) continue;
-    const cover = await findCover(book);
-    if (cover?.url) {
-      book.cover_url = cover.url;
-      if (book.page_count == null && cover.page_count)
-        book.page_count = cover.page_count;
-    }
+  // Details for every book that is or will be on the site.
+  const siteIds = siteBooks.map((b) => b.bookorbit_id).filter((id) => id != null);
+  const preLinked = siteBooks.map((b) => ({ ...b }));
+  linkOtherBooks(preLinked, items);
+  const details = await fetchDetails(baseUrl, apiKey, [
+    ...orbitBooks.map((b) => b.bookorbit_id),
+    ...siteIds,
+    ...preLinked.map((b) => b.bookorbit_id),
+  ]);
+  const publishReviews = raw.publish_bookorbit_reviews === true;
+  for (const book of orbitBooks) {
+    const detail = details.get(book.bookorbit_id);
+    if (detail) book.review = publishReviews ? reviewOf(detail) : null;
   }
+
+  const result = mergeBooks(siteBooks, orbitBooks);
+  const linked = linkOtherBooks(result.books, items);
+  const extras = await enrichBooks(result.books, {
+    details,
+    pins: await loadCoverOverrides(root),
+    root,
+    api: dryRun ? null : { baseUrl, apiKey },
+  });
+  const pruned = dryRun ? [] : await pruneOrbitCovers(result.books, root);
 
   const line = (b) => `  - ${b.title} by ${b.author}`;
   if (result.added.length)
@@ -403,15 +550,20 @@ async function main() {
     console.log(
       `Removed from currently reading:\n${result.removed.map(line).join("\n")}`
     );
-  if (covered.length)
-    console.log(`Cover set from covers.json:\n${covered.map(line).join("\n")}`);
+  if (extras.length)
+    console.log(
+      `New cover or Goodreads link:\n${extras.map((b) => `${line(b)} (cover: ${b.cover_source || "none"})`).join("\n")}`
+    );
+  if (pruned.length) console.log(`Deleted unused covers: ${pruned.join(", ")}`);
 
   const changed =
     result.added.length +
       result.finished.length +
       result.updated.length +
       result.removed.length +
-      covered.length >
+      linked.length +
+      extras.length +
+      pruned.length >
     0;
   if (!changed) console.log("books.json is already up to date.");
   if (changed && !dryRun) {
