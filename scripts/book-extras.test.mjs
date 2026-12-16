@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 
+import { createHash } from "node:crypto";
+
 import { COVER_DIR, enrichBooks, goodreadsUrl, pruneOrbitCovers } from "./book-extras.mjs";
 import { goodreadsIdOf } from "./cover-lookup.mjs";
 
@@ -44,6 +46,7 @@ const detail = (id, extra = {}) => ({
   ...extra,
 });
 
+const v = createHash("sha256").update("abc123").digest("hex").slice(0, 12);
 const api = { baseUrl: "https://orbit.test", apiKey: "k" };
 
 test("goodreadsUrl prefers the ID, then the ISBN, then a search", () => {
@@ -75,12 +78,12 @@ test("covers: custom BookOrbit cover, then covers.json, then a high-res BookOrbi
   assert.equal(changed.length, 3);
   assert.equal(books[0].cover_url, pins[0].cover_url);
   assert.equal(books[0].cover_source, "covers.json");
-  assert.equal(books[1].cover_file, `${COVER_DIR}/2-abc123.png`);
+  assert.equal(books[1].cover_file, `${COVER_DIR}/2-${v}.png`);
   assert.equal(books[1].cover_source, "bookorbit-custom");
-  assert.equal(books[2].cover_file, `${COVER_DIR}/3-abc123.png`);
+  assert.equal(books[2].cover_file, `${COVER_DIR}/3-${v}.png`);
   assert.equal(books[2].cover_url, undefined);
   assert.equal(books[2].goodreads_url, "https://www.goodreads.com/book/show/13496");
-  assert.deepEqual((await readdir(path.join(root, COVER_DIR))).sort(), ["2-abc123.png", "3-abc123.png"]);
+  assert.deepEqual((await readdir(path.join(root, COVER_DIR))).sort(), [`2-${v}.png`, `3-${v}.png`]);
 
   // Second run: nothing to download, nothing changes.
   const again = fakeFetch([]);

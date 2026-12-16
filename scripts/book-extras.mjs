@@ -23,6 +23,7 @@
 // Goodreads itself is never fetched: it has no public API and its terms do
 // not allow scraping, so these are only links.
 
+import { createHash } from "node:crypto";
 import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -72,9 +73,11 @@ function orbitCoverInfo(detail) {
   if (detail.hasCover === false || (!ebook && !detail.hasCover)) return null;
   return {
     id: String(detail.id),
-    version: String(detail.coverVersion || "1")
-      .replace(/[^a-z0-9]/gi, "")
-      .slice(0, 12) || "1",
+    // BookOrbit changes coverVersion whenever the cover changes.
+    version: createHash("sha256")
+      .update(String(detail.coverVersion ?? ""))
+      .digest("hex")
+      .slice(0, 12),
     custom: detail.coverSource === "custom",
     height: Number(ebook?.height) || 0,
   };
