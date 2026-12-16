@@ -17,10 +17,6 @@ on:
         description: "Only show what would change"
         type: boolean
         default: false
-      preview:
-        description: "TEMPORARY: run on this branch and commit the result to it"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -43,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.BOOKORBIT_API_KEY != ''
         with:
-          ref: ${{ inputs.preview && github.ref || 'main' }}
+          ref: main
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.BOOKORBIT_API_KEY != ''
@@ -58,18 +54,8 @@ jobs:
         run: node scripts/bookorbit-sync.mjs $DRY_RUN
 
       # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
-      - name: TEMPORARY preview commit
-        if: inputs.preview && steps.sync.outputs.changed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A books.json
-          if [ -d covers ] || git ls-files --error-unmatch covers >/dev/null 2>&1; then git add -A covers; fi
-          git commit -m "Preview: sync books.json and covers from BookOrbit"
-          git push origin "HEAD:${{ github.ref_name }}"
-
       - name: Commit books.json and covers
-        if: steps.sync.outputs.changed == 'true' && !inputs.preview
+        if: steps.sync.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,7 +68,7 @@ jobs:
       # A push made by this workflow does not start other workflows, so start
       # the Pages deploy directly.
       - name: Republish the site
-        if: steps.sync.outputs.changed == 'true' && !inputs.preview
+        if: steps.sync.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main --repo "${{ github.repository }}"
@@ -91,7 +77,7 @@ jobs:
   # waiting: a newer run (manual or scheduled) cancels the older timer.
   next-run:
     needs: sync
-    if: ${{ !cancelled() && !inputs.dry_run && !inputs.preview }}
+    if: ${{ !cancelled() && !inputs.dry_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     concurrency:
