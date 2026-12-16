@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: node scripts/build.mjs
+
+      - name: Build the editor page
+        run: node scripts/build-editor.mjs

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Site editor</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="editor.css" />
+    <script type="module" src="editor.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <p class="bar-title">Site editor</p>
+      <p id="who" class="bar-who"></p>
+      <button id="sign-out" class="button button-quiet" type="button" hidden>Sign out</button>
+    </header>
+
+    <main id="app" class="app">
+      <p class="loading">Opening the editor…</p>
+    </main>
+
+    <div id="save-bar" class="save-bar" hidden>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      <button id="discard" class="button button-quiet" type="button">Discard changes</button>
+      <button id="save" class="button" type="button">Save changes</button>
+    </div>
+  </body>
+</html>
