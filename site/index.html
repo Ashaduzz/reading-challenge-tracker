@@ -21,10 +21,14 @@
   <body>
     <a class="skip" href="#library">Skip to the full book list</a>
     <header class="masthead">
-      <a class="wordmark" href="./">Ashad’s Books</a>
-      <nav class="site-nav" aria-label="Sections">
+      <div class="brand">
+        <a class="wordmark" href="./">Ashad’s Books</a>
+        <p id="tagline" class="tagline" hidden></p>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Sections">
         <a href="#shelf">Shelf</a>
         <a href="#now">Reading now</a>
+        <a href="#favourites" hidden>Favourites</a>
         <a href="#numbers">Numbers</a>
         <a href="#reviews">Reviews</a>
         <a href="#library">Library</a>
@@ -45,6 +49,11 @@
       <section id="now" class="section now-section" aria-labelledby="now-title" hidden>
         <h2 id="now-title" class="section-title">On the nightstand</h2>
         <ul id="now-list" class="now-list"></ul>
+      </section>
+
+      <section id="favourites" class="section favourites-section" aria-labelledby="favourites-title" hidden>
+        <h2 id="favourites-title" class="section-title">Favourites</h2>
+        <ol id="favourite-list" class="favourite-list"></ol>
       </section>
 
       <section id="numbers" class="section numbers-section" aria-labelledby="numbers-title">
@@ -91,6 +100,10 @@
     </main>
 
     <footer class="site-footer">
+      <section id="about" class="about" aria-labelledby="about-title" hidden>
+        <h2 id="about-title" class="about-title">About me</h2>
+        <div id="about-text" class="about-text"></div>
+      </section>
       <p id="footer-total"></p>
       <p><span id="footer-updated"></span> Finished books sync in from my <a href="https://books.ashadsbooks.site" rel="noopener noreferrer">BookOrbit library</a>.</p>
     </footer>

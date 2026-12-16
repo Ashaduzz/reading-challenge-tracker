@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "text": {
+    "title": "Ashad’s Books",
+    "tagline": "",
+    "about": ""
+  },
+  "theme": "midnight",
+  "sections": [
+    {
+      "id": "shelf",
+      "show": true
+    },
+    {
+      "id": "now",
+      "show": true
+    },
+    {
+      "id": "favourites",
+      "show": true
+    },
+    {
+      "id": "numbers",
+      "show": true
+    },
+    {
+      "id": "reviews",
+      "show": true
+    },
+    {
+      "id": "library",
+      "show": true
+    }
+  ],
+  "goals": {
+    "2025": 30,
+    "2026": 50,
+    "2027": 54
+  },
+  "hidden": [
+    {
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas"
+    },
+    {
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss"
+    }
+  ],
+  "favourites": [],
+  "book_edits": [],
+  "added_books": []
+}

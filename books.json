@@ -1,22 +1,6 @@
 {
   "owner": "joy",
   "name": "Joy",
-  "goals": {
-    "2025": 30,
-    "2026": 50,
-    "2027": 54,
-    "_about": "Books I want to finish each year. Change a number or add a year."
-  },
-  "hidden": [
-    {
-      "title": "The Count of Monte Cristo",
-      "author": "Alexandre Dumas"
-    },
-    {
-      "title": "The Name of the Wind",
-      "author": "Patrick Rothfuss"
-    }
-  ],
   "publish_bookorbit_reviews": true,
   "books": [
     {

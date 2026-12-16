@@ -67,6 +67,13 @@
   --walnut-dark: #22170f;
   --display: "IM Fell English", "Literata", Georgia, serif;
 
+  --sky-top: #15163a;
+  --sky-mid: #120f2e;
+  --sky-bottom: #0f0c26;
+  --glow-1: rgb(230 186 94 / 0.16);
+  --glow-2: rgb(120 80 190 / 0.16);
+  --glow-3: rgb(60 110 180 / 0.12);
+
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.3rem;
@@ -101,10 +108,10 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(230 186 94 / 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 85% 30%, rgb(120 80 190 / 0.16), transparent 70%),
-    radial-gradient(ellipse 70% 45% at 10% 75%, rgb(60 110 180 / 0.12), transparent 70%),
-    linear-gradient(to bottom, #15163a, #120f2e 60%, #0f0c26);
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow-1), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, var(--glow-2), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 10% 75%, var(--glow-3), transparent 70%),
+    linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 60%, var(--sky-bottom));
   color: var(--paper);
   font-family: "Literata", Georgia, "Times New Roman", serif;
   font-size: var(--step-0);
@@ -264,6 +271,58 @@ img {
   text-decoration: none;
 }
 
+/* ------------------------------------------------------------- themes */
+
+/* Colour themes the owner can pick in the editor (site-settings.json). Only
+   colours change; every theme keeps the same contrast as the midnight one. */
+[data-theme="emerald"] {
+  --cloth: #10291f;
+  --cloth-raised: #183629;
+  --wall: #091a13;
+  --gilt: #d9b45a;
+  --gilt-soft: rgb(217 180 90 / 0.38);
+  --ribbon: #a8323c;
+  --paper-dim: #b6c2b3;
+  --sky-top: #11291f;
+  --sky-mid: #0d2119;
+  --sky-bottom: #0a1a13;
+  --glow-1: rgb(217 180 90 / 0.15);
+  --glow-2: rgb(60 150 110 / 0.14);
+  --glow-3: rgb(40 110 120 / 0.12);
+}
+
+[data-theme="ember"] {
+  --cloth: #2a1418;
+  --cloth-raised: #381c20;
+  --wall: #1b0c0f;
+  --gilt: #eab461;
+  --gilt-soft: rgb(234 180 97 / 0.38);
+  --ribbon: #c0434a;
+  --paper-dim: #cdb8ad;
+  --sky-top: #2c1519;
+  --sky-mid: #231013;
+  --sky-bottom: #1a0b0e;
+  --glow-1: rgb(240 160 80 / 0.17);
+  --glow-2: rgb(190 70 60 / 0.15);
+  --glow-3: rgb(150 90 60 / 0.12);
+}
+
+[data-theme="twilight"] {
+  --cloth: #241a3a;
+  --cloth-raised: #30244a;
+  --wall: #160f27;
+  --gilt: #e3c27e;
+  --gilt-soft: rgb(227 194 126 / 0.38);
+  --ribbon: #c2506e;
+  --paper-dim: #c4b6d4;
+  --sky-top: #2a1e44;
+  --sky-mid: #211737;
+  --sky-bottom: #170f29;
+  --glow-1: rgb(240 170 170 / 0.15);
+  --glow-2: rgb(170 110 210 / 0.17);
+  --glow-3: rgb(90 120 200 / 0.13);
+}
+
 /* ------------------------------------------------------------ masthead */
 
 .masthead {
@@ -283,6 +342,20 @@ img {
   font-weight: 400;
   letter-spacing: 0.01em;
   text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--paper-dim);
+  font-size: var(--step--1);
+  font-style: italic;
 }
 
 .site-nav {
@@ -817,6 +890,48 @@ img {
   font-size: var(--step--1);
   color: var(--gilt);
   font-style: italic;
+}
+
+/* ------------------------------------------------------------ favourites */
+
+.favourite-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  gap: 48px 28px;
+}
+
+.favourite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.favourite-book {
+  padding: 6px 10px 18px 18px;
+}
+
+.favourite-book .book3d {
+  --ry: -26deg;
+}
+
+.favourite-book:hover .book3d,
+.favourite-book:focus-visible .book3d {
+  --ry: -8deg;
+  --rx: 0deg;
+}
+
+.favourite-title {
+  font-family: var(--display);
+  font-size: var(--step-1);
+  font-style: normal;
+  line-height: 1.25;
+}
+
+.favourite-author {
+  color: var(--paper-dim);
+  font-size: var(--step--1);
 }
 
 /* --------------------------------------------------------------- numbers */
@@ -1366,6 +1481,25 @@ img {
   gap: 8px 32px;
   color: var(--paper-dim);
   font-size: var(--step--1);
+}
+
+.about {
+  flex: 1 1 100%;
+  max-width: 62ch;
+  margin-bottom: 20px;
+  color: var(--paper);
+}
+
+.about-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: var(--step-1);
+  font-weight: 400;
+  color: var(--gilt);
+}
+
+.about-text p {
+  margin: 0 0 0.8em;
 }
 
 .not-found main {

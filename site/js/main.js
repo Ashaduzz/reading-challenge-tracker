@@ -265,6 +265,85 @@ function caption(book, story) {
   );
 }
 
+// ---------------------------------------------------------- owner choices
+//
+// site-settings.json (written by the owner editor) can retitle the site, add
+// a tagline and an "about me", pick a colour theme and reorder or hide
+// sections. The build bakes the title and theme into the HTML; this repeats
+// them so a stale cached page still matches its data.
+
+const SECTION_IDS = ["shelf", "now", "favourites", "numbers", "reviews", "library"];
+const sectionWanted = new Map(SECTION_IDS.map((id) => [id, true]));
+
+function applySite(site) {
+  if (!site || typeof site !== "object") return;
+  if (typeof site.theme === "string" && /^[a-z]{1,20}$/.test(site.theme)) document.documentElement.dataset.theme = site.theme;
+  if (typeof site.title === "string" && site.title) {
+    document.title = site.title;
+    $(".wordmark").textContent = site.title;
+  }
+  if (typeof site.tagline === "string" && site.tagline) {
+    const tagline = $("#tagline");
+    tagline.textContent = site.tagline;
+    tagline.hidden = false;
+  }
+  const about = Array.isArray(site.about) ? site.about.filter((p) => typeof p === "string" && p) : [];
+  if (about.length) {
+    append(clear($("#about-text")), about.map((p) => h("p", { text: p })));
+    $("#about").hidden = false;
+  }
+  if (Array.isArray(site.sections)) {
+    const main = $("main");
+    const nav = $("#site-nav");
+    for (const section of site.sections) {
+      if (!SECTION_IDS.includes(section?.id)) continue;
+      main.append(document.getElementById(section.id));
+      const link = nav.querySelector(`a[href="#${section.id}"]`);
+      if (link) nav.append(link);
+      sectionWanted.set(section.id, section.show !== false);
+    }
+  }
+}
+
+// A section shows when the owner wants it and it has something to show.
+function showSection(id, hasContent = true) {
+  const on = sectionWanted.get(id) && hasContent;
+  document.getElementById(id).hidden = !on;
+  const link = $(`#site-nav a[href="#${id}"]`);
+  if (link) link.hidden = !on;
+}
+
+// ------------------------------------------------------------- favourites
+
+function renderFavourites() {
+  const favourites = data.books
+    .filter((b) => Number.isInteger(b.favourite))
+    .sort((a, b) => a.favourite - b.favourite);
+  showSection("favourites", favourites.length > 0);
+  const list = clear($("#favourite-list"));
+  for (const book of favourites) {
+    list.append(
+      h(
+        "li",
+        { class: "favourite" },
+        h(
+          "button",
+          {
+            type: "button",
+            class: "favourite-book",
+            "aria-label": bookLabel(book),
+            on: { click: (e) => openBook(book, { list: favourites, from: e.currentTarget.querySelector(".book3d-front") }) },
+          },
+          book3d(book, { size: 130 })
+        ),
+        h("cite", { class: "favourite-title", text: book.title }),
+        h("span", { class: "favourite-author", text: book.author }),
+        book.rating != null ? stars(book.rating, { size: "sm" }) : null
+      )
+    );
+  }
+}
+
 // ----------------------------------------------------------- reading now
 
 function renderNow() {
@@ -272,7 +351,7 @@ function renderNow() {
     .filter((b) => b.status === "reading")
     .sort((a, b) => (b.started || "").localeCompare(a.started || ""));
   const list = clear($("#now-list"));
-  $("#now").hidden = reading.length === 0;
+  showSection("now", reading.length > 0);
   for (const book of reading) {
     const day = book.started ? daysBetween(book.started, today) + 1 : null;
     const model = book3d(book, { size: 150 });
@@ -740,10 +819,14 @@ async function start() {
   assignCloth(data.books);
   byId = new Map(data.books.map((b) => [b.id, b]));
 
+  applySite(data.site);
+  for (const id of ["shelf", "numbers", "reviews", "library"]) showSection(id);
+
   setupDialog();
   setupLibrary();
   addMotes();
   renderNow();
+  renderFavourites();
   renderReviews();
   renderLibrary();
   renderFooter();
