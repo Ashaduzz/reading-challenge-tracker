@@ -15,6 +15,10 @@ on:
         description: "Only show what would change"
         type: boolean
         default: false
+      inspect:
+        description: "TEMPORARY: print API shape only"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,16 +41,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.BOOKORBIT_API_KEY != ''
         with:
-          ref: main
+          ref: ${{ inputs.inspect && github.ref || 'main' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.BOOKORBIT_API_KEY != ''
         with:
           node-version: 22
 
+      - name: Inspect API shape
+        if: inputs.inspect
+        run: node scripts/bookorbit-inspect.mjs
+
       - name: Pull books from BookOrbit
         id: sync
-        if: env.BOOKORBIT_API_KEY != ''
+        if: env.BOOKORBIT_API_KEY != '' && !inputs.inspect
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/bookorbit-sync.mjs $DRY_RUN
@@ -73,7 +81,7 @@ jobs:
   # waiting: a newer run (manual or scheduled) cancels the older timer.
   next-run:
     needs: sync
-    if: ${{ !cancelled() && !inputs.dry_run }}
+    if: ${{ !cancelled() && !inputs.dry_run && !inputs.inspect }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     concurrency:
