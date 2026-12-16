@@ -17,6 +17,7 @@
       "author": "Patrick Rothfuss"
     }
   ],
+  "publish_bookorbit_reviews": true,
   "books": [
     {
       "title": "The Way of Kings",
@@ -26,9 +27,12 @@
       "date_finished": "2025-01-23",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658316-L.jpg",
       "page_count": 1008,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 318,
+      "goodreads_url": "https://www.goodreads.com/book/show/16151199",
+      "cover_file": "covers/bookorbit/318-2d4802802274.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Notes from Underground",
@@ -36,10 +40,13 @@
       "status": "read",
       "date_started": "2025-01-28",
       "date_finished": "2025-02-08",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/id/9415140-L.jpg",
-      "page_count": 136
+      "page_count": 136,
+      "bookorbit_id": 180,
+      "goodreads_url": "https://www.goodreads.com/book/show/49455",
+      "cover_source": "covers.json"
     },
     {
       "title": "A Game of Thrones",
@@ -49,9 +56,12 @@
       "date_finished": "2025-02-21",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/9269962-L.jpg",
       "page_count": 801,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 311,
+      "goodreads_url": "https://www.goodreads.com/book/show/13496",
+      "cover_file": "covers/bookorbit/311-a5a15527db43.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Metamorphosis",
@@ -62,7 +72,10 @@
       "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/id/368538-L.jpg",
-      "page_count": 96
+      "page_count": 96,
+      "bookorbit_id": 183,
+      "goodreads_url": "https://www.goodreads.com/book/show/485894",
+      "cover_source": "covers.json"
     },
     {
       "title": "Words of Radiance",
@@ -72,9 +85,12 @@
       "date_finished": "2025-03-25",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658334-L.jpg",
       "page_count": 1088,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 314,
+      "goodreads_url": "https://www.goodreads.com/book/show/17332218",
+      "cover_file": "covers/bookorbit/314-de74fe725a39.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Crime and Punishment",
@@ -82,10 +98,12 @@
       "status": "read",
       "date_started": "2025-03-11",
       "date_finished": "2025-04-09",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780679734505-L.jpg",
-      "page_count": 565
+      "page_count": 565,
+      "bookorbit_id": 176,
+      "goodreads_url": "https://www.goodreads.com/book/show/7144"
     },
     {
       "title": "A Clash of Kings",
@@ -95,9 +113,12 @@
       "date_finished": "2025-04-26",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/8231751-L.jpg",
       "page_count": 761,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 310,
+      "goodreads_url": "https://www.goodreads.com/book/show/7110077",
+      "cover_file": "covers/bookorbit/310-a9c179e455be.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Trial",
@@ -108,7 +129,9 @@
       "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805209990-L.jpg",
-      "page_count": 231
+      "page_count": 231,
+      "bookorbit_id": 488,
+      "goodreads_url": "https://www.goodreads.com/book/show/17690"
     },
     {
       "title": "The Three-Body Problem",
@@ -118,8 +141,11 @@
       "date_finished": "2025-05-26",
       "rating": 4,
       "genre": ["Science Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780765382030-L.jpg",
-      "page_count": 400
+      "page_count": 400,
+      "bookorbit_id": 361,
+      "goodreads_url": "https://www.goodreads.com/book/show/20944690",
+      "cover_file": "covers/bookorbit/361-24f9f666c641.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Edgedancer",
@@ -131,7 +157,9 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15206422-L.jpg",
       "page_count": 249,
-      "reread": true
+      "reread": true,
+      "goodreads_url": "https://www.goodreads.com/book/show/199444118",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Idiot",
@@ -139,10 +167,12 @@
       "status": "read",
       "date_started": "2025-05-31",
       "date_finished": "2025-06-28",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780375702242-L.jpg",
-      "page_count": 615
+      "page_count": 615,
+      "bookorbit_id": 178,
+      "goodreads_url": "https://www.goodreads.com/book/show/33516375"
     },
     {
       "title": "A Storm of Swords",
@@ -152,9 +182,12 @@
       "date_finished": "2025-07-12",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/15124196-L.jpg",
       "page_count": 992,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 305,
+      "goodreads_url": "https://www.goodreads.com/book/show/7013345",
+      "cover_file": "covers/bookorbit/305-07ab2815f402.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Secret History",
@@ -162,11 +195,14 @@
       "status": "read",
       "date_started": "2025-06-28",
       "date_finished": "2025-07-26",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Literary Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/id/744854-L.jpg",
       "page_count": 608,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 149,
+      "goodreads_url": "https://www.goodreads.com/book/show/12770997",
+      "cover_file": "covers/bookorbit/149-cf1e4c1024ce.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Castle",
@@ -177,7 +213,8 @@
       "rating": 4,
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805211061-L.jpg",
-      "page_count": 328
+      "page_count": 328,
+      "goodreads_url": "https://www.goodreads.com/search?q=The%20Castle%20Franz%20Kafka"
     },
     {
       "title": "The Goldfinch",
@@ -187,8 +224,11 @@
       "date_finished": "2025-08-28",
       "rating": 4,
       "genre": ["Literary Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/id/12727864-L.jpg",
-      "page_count": 771
+      "page_count": 771,
+      "bookorbit_id": 148,
+      "goodreads_url": "https://www.goodreads.com/book/show/17333794",
+      "cover_file": "covers/bookorbit/148-427cc26fd39c.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Oathbringer",
@@ -200,7 +240,10 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/12819578-L.jpg",
       "page_count": 1243,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 327,
+      "goodreads_url": "https://www.goodreads.com/book/show/51053630",
+      "cover_source": "covers.json"
     },
     {
       "title": "Demons",
@@ -208,10 +251,13 @@
       "status": "read",
       "date_started": "2025-08-31",
       "date_finished": "2025-09-29",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Classics"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780679734512-L.jpg",
-      "page_count": 733
+      "page_count": 733,
+      "bookorbit_id": 414,
+      "goodreads_url": "https://www.goodreads.com/book/show/39888082",
+      "cover_file": "covers/bookorbit/414-27194383520f.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Elantris",
@@ -222,7 +268,9 @@
       "rating": 4.25,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15246320-L.jpg",
-      "page_count": 638
+      "page_count": 638,
+      "goodreads_url": "https://www.goodreads.com/book/show/27139551",
+      "cover_source": "covers.json"
     },
     {
       "title": "A Feast for Crows",
@@ -234,7 +282,10 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15266946-L.jpg",
       "page_count": 800,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 308,
+      "goodreads_url": "https://www.goodreads.com/book/show/13497",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Brothers Karamazov",
@@ -244,8 +295,11 @@
       "date_finished": "2025-11-15",
       "rating": 4.5,
       "genre": ["Classics"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780374528379-L.jpg",
-      "page_count": 796
+      "page_count": 796,
+      "bookorbit_id": 170,
+      "goodreads_url": "https://www.goodreads.com/book/show/264285596",
+      "cover_file": "covers/bookorbit/170-bb3bb7872f05.jpg",
+      "cover_source": "bookorbit-custom"
     },
     {
       "title": "Warbreaker",
@@ -253,10 +307,13 @@
       "status": "read",
       "date_started": "2025-10-31",
       "date_finished": "2025-11-28",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658347-L.jpg",
-      "page_count": 611
+      "page_count": 611,
+      "bookorbit_id": 315,
+      "goodreads_url": "https://www.goodreads.com/book/show/13343734",
+      "cover_file": "covers/bookorbit/315-5a4871b2768f.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Dawnshard",
@@ -268,7 +325,8 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15206416-L.jpg",
       "page_count": 227,
-      "reread": true
+      "reread": true,
+      "goodreads_url": "https://www.goodreads.com/book/show/78754547"
     },
     {
       "title": "Dune",
@@ -276,11 +334,14 @@
       "status": "read",
       "date_started": "2025-12-15",
       "date_finished": "2026-01-11",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/15286125-L.jpg",
       "page_count": 605,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 336,
+      "goodreads_url": "https://www.goodreads.com/book/show/48905974",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Emperor's Soul",
@@ -291,7 +352,9 @@
       "rating": 4.25,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15233574-L.jpg",
-      "page_count": 180
+      "page_count": 180,
+      "goodreads_url": "https://www.goodreads.com/book/show/20825295",
+      "cover_source": "covers.json"
     },
     {
       "title": "A Dance with Dragons",
@@ -301,9 +364,12 @@
       "date_finished": "2026-02-01",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/11298743-L.jpg",
       "page_count": 1040,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 312,
+      "goodreads_url": "https://www.goodreads.com/book/show/985870",
+      "cover_file": "covers/bookorbit/312-82968b998793.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Rhythm of War",
@@ -313,9 +379,12 @@
       "date_finished": "2026-02-10",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658361-L.jpg",
       "page_count": 1136,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 325,
+      "goodreads_url": "https://www.goodreads.com/book/show/49021976",
+      "cover_file": "covers/bookorbit/325-59837a3c3866.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Skyward",
@@ -326,7 +395,9 @@
       "rating": 4.5,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/8350457-L.jpg",
-      "page_count": 528
+      "page_count": 528,
+      "goodreads_url": "https://www.goodreads.com/book/show/43171452",
+      "cover_source": "covers.json"
     },
     {
       "title": "Fire & Blood",
@@ -336,8 +407,11 @@
       "date_finished": "2026-03-06",
       "rating": 4,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/12063529-L.jpg",
-      "page_count": 840
+      "page_count": 840,
+      "bookorbit_id": 301,
+      "goodreads_url": "https://www.goodreads.com/book/show/39943621",
+      "cover_file": "covers/bookorbit/301-0f91b9a33e52.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Dune Messiah",
@@ -347,9 +421,12 @@
       "date_finished": "2026-03-18",
       "rating": 4,
       "genre": ["Science Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780593098233-L.jpg",
       "page_count": 279,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 382,
+      "goodreads_url": "https://www.goodreads.com/book/show/8908723",
+      "cover_file": "covers/bookorbit/382-71af32220a85.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Starsight",
@@ -360,7 +437,9 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/10461934-L.jpg",
-      "page_count": 480
+      "page_count": 480,
+      "goodreads_url": "https://www.goodreads.com/book/show/48674618",
+      "cover_source": "covers.json"
     },
     {
       "title": "Wind and Truth",
@@ -370,9 +449,12 @@
       "date_finished": "2026-04-08",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9781250319180-L.jpg",
       "page_count": 1376,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 330,
+      "goodreads_url": "https://www.goodreads.com/book/show/203725818",
+      "cover_file": "covers/bookorbit/330-04d2431ec018.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Cytonic",
@@ -383,7 +465,8 @@
       "rating": 4,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658369-L.jpg",
-      "page_count": 432
+      "page_count": 432,
+      "goodreads_url": "https://www.goodreads.com/book/show/59696074"
     },
     {
       "title": "Defiant",
@@ -394,7 +477,8 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/13815273-L.jpg",
-      "page_count": 480
+      "page_count": 480,
+      "goodreads_url": "https://www.goodreads.com/book/show/202855923"
     },
     {
       "title": "Steelheart",
@@ -405,7 +489,9 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/13592765-L.jpg",
-      "page_count": 416
+      "page_count": 416,
+      "goodreads_url": "https://www.goodreads.com/book/show/28804029",
+      "cover_source": "covers.json"
     },
     {
       "title": "Firefight",
@@ -416,7 +502,9 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658422-L.jpg",
-      "page_count": 452
+      "page_count": 452,
+      "goodreads_url": "https://www.goodreads.com/book/show/24393777",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Final Empire",
@@ -427,7 +515,10 @@
       "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15158368-L.jpg",
-      "page_count": 669
+      "page_count": 669,
+      "bookorbit_id": 329,
+      "goodreads_url": "https://www.goodreads.com/book/show/243272",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Well of Ascension",
@@ -435,10 +526,13 @@
       "status": "read",
       "date_started": "2026-06-11",
       "date_finished": "2026-06-22",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658341-L.jpg",
-      "page_count": 784
+      "page_count": 784,
+      "bookorbit_id": 317,
+      "goodreads_url": "https://www.goodreads.com/book/show/2115046",
+      "cover_file": "covers/bookorbit/317-c4bd90780764.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Hero of Ages",
@@ -448,8 +542,11 @@
       "date_finished": "2026-07-04",
       "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658094-L.jpg",
-      "page_count": 759
+      "page_count": 759,
+      "bookorbit_id": 321,
+      "goodreads_url": "https://www.goodreads.com/book/show/3362870",
+      "cover_file": "covers/bookorbit/321-b8e79131a770.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Mistborn: Secret History",
@@ -459,7 +556,9 @@
       "date_finished": "2026-07-06",
       "rating": 4.25,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/15244611-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15244611-L.jpg",
+      "goodreads_url": "https://www.goodreads.com/search?q=Mistborn%3A%20Secret%20History%20Brandon%20Sanderson",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Alloy of Law",
@@ -467,10 +566,13 @@
       "status": "read",
       "date_started": "2026-07-06",
       "date_finished": "2026-07-11",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/9398126-L.jpg",
-      "page_count": 352
+      "page_count": 352,
+      "bookorbit_id": 324,
+      "goodreads_url": "https://www.goodreads.com/book/show/33143423",
+      "cover_source": "covers.json"
     },
     {
       "title": "Shadows of Self",
@@ -478,10 +580,13 @@
       "status": "read",
       "date_started": "2026-07-11",
       "date_finished": "2026-07-17",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15476215-L.jpg",
-      "page_count": 383
+      "page_count": 383,
+      "bookorbit_id": 326,
+      "goodreads_url": "https://www.goodreads.com/book/show/23941397",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Bands of Mourning",
@@ -492,7 +597,10 @@
       "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/9138812-L.jpg",
-      "page_count": 448
+      "page_count": 448,
+      "bookorbit_id": 323,
+      "goodreads_url": "https://www.goodreads.com/book/show/18739426",
+      "cover_source": "covers.json"
     },
     {
       "title": "Red Rising",
@@ -500,10 +608,13 @@
       "status": "read",
       "date_started": "2026-07-06",
       "date_finished": "2026-07-24",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Science Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780345539786-L.jpg",
-      "page_count": 442
+      "page_count": 442,
+      "bookorbit_id": 255,
+      "goodreads_url": "https://www.goodreads.com/book/show/17934886",
+      "cover_file": "covers/bookorbit/255-916ecaca2a80.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Lost Metal",
@@ -513,8 +624,11 @@
       "date_finished": "2026-07-31",
       "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14658507-L.jpg",
-      "page_count": 528
+      "page_count": 528,
+      "bookorbit_id": 328,
+      "goodreads_url": "https://www.goodreads.com/book/show/23947089",
+      "cover_file": "covers/bookorbit/328-6a179722ae78.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Assassin's Apprentice",
@@ -524,8 +638,11 @@
       "date_finished": "2026-08-03",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780553573398-L.jpg",
-      "page_count": 400
+      "page_count": 400,
+      "bookorbit_id": 333,
+      "goodreads_url": "https://www.goodreads.com/book/show/892317",
+      "cover_file": "covers/bookorbit/333-d55edd6038ca.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Royal Assassin",
@@ -535,8 +652,11 @@
       "date_finished": "2026-08-07",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14093093-L.jpg",
-      "page_count": 704
+      "page_count": 704,
+      "bookorbit_id": 332,
+      "goodreads_url": "https://www.goodreads.com/book/show/77198",
+      "cover_file": "covers/bookorbit/332-1a798d3f5ba0.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Assassin's Quest",
@@ -546,8 +666,11 @@
       "date_finished": "2026-08-12",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/368112-L.jpg",
-      "page_count": 757
+      "page_count": 757,
+      "bookorbit_id": 331,
+      "goodreads_url": "https://www.goodreads.com/book/show/892410",
+      "cover_file": "covers/bookorbit/331-b3a597e4c6a0.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Ship of Magic",
@@ -557,8 +680,11 @@
       "date_finished": "2026-08-16",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/372583-L.jpg",
-      "page_count": 699
+      "page_count": 699,
+      "bookorbit_id": 276,
+      "goodreads_url": "https://www.goodreads.com/book/show/618211",
+      "cover_file": "covers/bookorbit/276-3c8189ccece8.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Mad Ship",
@@ -569,7 +695,10 @@
       "rating": 5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/6440698-L.jpg",
-      "page_count": 906
+      "page_count": 906,
+      "bookorbit_id": 275,
+      "goodreads_url": "https://www.goodreads.com/book/show/353478",
+      "cover_source": "covers.json"
     },
     {
       "title": "Ship of Destiny",
@@ -579,8 +708,11 @@
       "date_finished": "2026-08-25",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/8314580-L.jpg",
-      "page_count": 683
+      "page_count": 683,
+      "bookorbit_id": 277,
+      "goodreads_url": "https://www.goodreads.com/book/show/198606612",
+      "cover_file": "covers/bookorbit/277-b786c1f7b8d7.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Fool's Errand",
@@ -590,8 +722,11 @@
       "date_finished": "2026-08-28",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/373090-L.jpg",
-      "page_count": 620
+      "page_count": 620,
+      "bookorbit_id": 283,
+      "goodreads_url": "https://www.goodreads.com/book/show/515814",
+      "cover_file": "covers/bookorbit/283-d15ab479db48.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Golden Fool",
@@ -601,8 +736,11 @@
       "date_finished": "2026-09-01",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/373091-L.jpg",
-      "page_count": 640
+      "page_count": 640,
+      "bookorbit_id": 280,
+      "goodreads_url": "https://www.goodreads.com/book/show/7040877",
+      "cover_file": "covers/bookorbit/280-1699aa575b75.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Fool's Fate",
@@ -612,8 +750,11 @@
       "date_finished": "2026-09-05",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/374007-L.jpg",
-      "page_count": 805
+      "page_count": 805,
+      "bookorbit_id": 281,
+      "goodreads_url": "https://www.goodreads.com/book/show/6991073",
+      "cover_file": "covers/bookorbit/281-3f21c06db6e1.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Dragon Keeper",
@@ -624,7 +765,10 @@
       "rating": 4,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/6403592-L.jpg",
-      "page_count": 560
+      "page_count": 560,
+      "bookorbit_id": 270,
+      "goodreads_url": "https://www.goodreads.com/book/show/8112582",
+      "cover_source": "covers.json"
     },
     {
       "title": "Dragon Haven",
@@ -634,8 +778,11 @@
       "date_finished": "2026-09-12",
       "rating": 4,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/6298448-L.jpg",
-      "page_count": 570
+      "page_count": 570,
+      "bookorbit_id": 268,
+      "goodreads_url": "https://www.goodreads.com/book/show/7687199",
+      "cover_file": "covers/bookorbit/268-b8d436ef32c1.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "City of Dragons",
@@ -645,8 +792,11 @@
       "date_finished": "2026-09-14",
       "rating": 4,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/7254797-L.jpg",
-      "page_count": 375
+      "page_count": 375,
+      "bookorbit_id": 267,
+      "goodreads_url": "https://www.goodreads.com/book/show/11801463",
+      "cover_file": "covers/bookorbit/267-105a1a09f244.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Blood of Dragons",
@@ -654,10 +804,13 @@
       "status": "read",
       "date_started": "2026-09-14",
       "date_finished": "2026-09-17",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/7284727-L.jpg",
-      "page_count": 481
+      "page_count": 481,
+      "bookorbit_id": 269,
+      "goodreads_url": "https://www.goodreads.com/book/show/13109291",
+      "cover_file": "covers/bookorbit/269-a8180f613f6b.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Fool's Assassin",
@@ -667,8 +820,11 @@
       "date_finished": "2026-09-21",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/10107391-L.jpg",
-      "page_count": 714
+      "page_count": 714,
+      "bookorbit_id": 265,
+      "goodreads_url": "https://www.goodreads.com/book/show/18658063",
+      "cover_file": "covers/bookorbit/265-7d59c341136d.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Fool's Quest",
@@ -678,8 +834,11 @@
       "date_finished": "2026-09-25",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/isbn/9780553392920-L.jpg",
-      "page_count": 800
+      "page_count": 800,
+      "bookorbit_id": 262,
+      "goodreads_url": "https://www.goodreads.com/book/show/40610956",
+      "cover_file": "covers/bookorbit/262-6b4b2bac69fd.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Assassin's Fate",
@@ -689,8 +848,11 @@
       "date_finished": "2026-09-30",
       "rating": 5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/8417258-L.jpg",
-      "page_count": 864
+      "page_count": 864,
+      "bookorbit_id": 266,
+      "goodreads_url": "https://www.goodreads.com/book/show/24942688",
+      "cover_file": "covers/bookorbit/266-4c1e32315fa8.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Arcanum Unbounded",
@@ -701,7 +863,8 @@
       "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658368-L.jpg",
-      "page_count": 672
+      "page_count": 672,
+      "goodreads_url": "https://www.goodreads.com/book/show/33309777"
     },
     {
       "title": "Calamity",
@@ -712,7 +875,9 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/8736810-L.jpg",
-      "page_count": 430
+      "page_count": 430,
+      "goodreads_url": "https://www.goodreads.com/book/show/28963393",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Rithmatist",
@@ -723,7 +888,8 @@
       "rating": 4.25,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658106-L.jpg",
-      "page_count": 448
+      "page_count": 448,
+      "goodreads_url": "https://www.goodreads.com/book/show/10137823"
     },
     {
       "title": "Legion: The Many Lives of Stephen Leeds",
@@ -734,7 +900,9 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/8742976-L.jpg",
-      "page_count": 352
+      "page_count": 352,
+      "goodreads_url": "https://www.goodreads.com/book/show/42098477",
+      "cover_source": "covers.json"
     },
     {
       "title": "Tress of the Emerald Sea",
@@ -742,10 +910,13 @@
       "status": "read",
       "date_started": "2026-10-08",
       "date_finished": "2026-10-26",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/13143232-L.jpg",
-      "page_count": 486
+      "page_count": 486,
+      "bookorbit_id": 316,
+      "goodreads_url": "https://www.goodreads.com/book/show/60543254",
+      "cover_file": "covers/bookorbit/316-caf63050c3d2.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Empire of the Vampire",
@@ -753,10 +924,13 @@
       "status": "read",
       "date_started": "2026-10-01",
       "date_finished": "2026-10-30",
-      "rating": 4.25,
+      "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/10659062-L.jpg",
-      "page_count": 896
+      "page_count": 896,
+      "bookorbit_id": 303,
+      "goodreads_url": "https://www.goodreads.com/book/show/56269205",
+      "cover_file": "covers/bookorbit/303-86cc1b9239fc.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Children of Dune",
@@ -768,7 +942,10 @@
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/8765428-L.jpg",
       "page_count": 504,
-      "reread": true
+      "reread": true,
+      "bookorbit_id": 244,
+      "goodreads_url": "https://www.goodreads.com/book/show/44492286",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Frugal Wizard's Handbook for Surviving Medieval England",
@@ -779,18 +956,22 @@
       "rating": 3.75,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14642561-L.jpg",
-      "page_count": 384
+      "page_count": 384,
+      "goodreads_url": "https://www.goodreads.com/book/show/194864030"
     },
     {
       "title": "Yumi and the Nightmare Painter",
       "author": "Brandon Sanderson",
       "status": "read",
-      "date_started": "2026-10-25",
-      "date_finished": "2026-11-15",
+      "date_started": "2026-11-30",
+      "date_finished": "2026-12-15",
       "rating": 4.5,
       "genre": ["Fantasy"],
-      "cover_url": "https://covers.openlibrary.org/b/id/14637004-L.jpg",
-      "page_count": 392
+      "page_count": 392,
+      "bookorbit_id": 313,
+      "goodreads_url": "https://www.goodreads.com/book/show/60726999",
+      "cover_file": "covers/bookorbit/313-76d64e99d90e.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Sunlit Man",
@@ -801,7 +982,8 @@
       "rating": 4.25,
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14430747-L.jpg",
-      "page_count": 400
+      "page_count": 400,
+      "goodreads_url": "https://www.goodreads.com/book/show/199260560"
     },
     {
       "title": "Isles of the Emberdark",
@@ -812,36 +994,45 @@
       "rating": 4.5,
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15169904-L.jpg",
-      "page_count": 481
+      "page_count": 481,
+      "goodreads_url": "https://www.goodreads.com/book/isbn/9781399634526"
     },
     {
       "title": "The Lions of Al-Rassan",
       "author": "Guy Gavriel Kay",
       "status": "reading",
-      "date_started": "2026-11-10",
+      "date_started": "2026-12-02",
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/477414-L.jpg",
-      "page_count": 586
+      "page_count": 586,
+      "bookorbit_id": 504,
+      "goodreads_url": "https://www.goodreads.com/book/show/104101"
     },
     {
       "title": "The Pillars of the Earth",
       "author": "Ken Follett",
       "status": "read",
-      "date_started": "2026-11-18",
+      "date_started": "2026-11-15",
       "genre": ["Historical Fiction"],
-      "cover_url": "https://covers.openlibrary.org/b/id/9269909-L.jpg",
       "page_count": 1040,
       "date_finished": "2026-12-09",
-      "rating": 4.5
+      "rating": 4.5,
+      "bookorbit_id": 203,
+      "goodreads_url": "https://www.goodreads.com/book/show/43796654",
+      "cover_file": "covers/bookorbit/203-1504d99b71d3.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Lies of Locke Lamora",
       "author": "Scott Lynch",
       "status": "reading",
-      "date_started": "2026-11-26",
+      "date_started": "2026-11-24",
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/373479-L.jpg",
-      "page_count": 544
+      "page_count": 544,
+      "bookorbit_id": 393,
+      "goodreads_url": "https://www.goodreads.com/book/show/6425904",
+      "cover_source": "covers.json"
     },
     {
       "title": "11/22/63",
@@ -851,9 +1042,12 @@
       "genre": ["Science Fiction"],
       "page_count": 849,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10713447-L.jpg",
       "date_finished": "2026-12-01",
-      "rating": 4.5
+      "rating": 4.5,
+      "bookorbit_id": 334,
+      "goodreads_url": "https://www.goodreads.com/book/show/10644930",
+      "cover_file": "covers/bookorbit/334-de4d5ff88299.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "A Christmas Carol",
@@ -865,7 +1059,10 @@
       "page_count": 156,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/14826338-L.jpg",
-      "date_started": "2025-09-21"
+      "date_started": "2025-09-21",
+      "bookorbit_id": 173,
+      "goodreads_url": "https://www.goodreads.com/book/show/59545171",
+      "cover_source": "covers.json"
     },
     {
       "title": "A Knight of the Seven Kingdoms",
@@ -876,8 +1073,11 @@
       "genre": ["Fantasy"],
       "page_count": 355,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/11445490-L.jpg",
-      "date_started": "2025-09-07"
+      "date_started": "2025-09-07",
+      "bookorbit_id": 307,
+      "goodreads_url": "https://www.goodreads.com/book/show/18635622",
+      "cover_file": "covers/bookorbit/307-47991a827924.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Anna Karenina",
@@ -888,7 +1088,10 @@
       "genre": ["Classics"],
       "page_count": 1302,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/111128-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/111128-L.jpg",
+      "bookorbit_id": 167,
+      "goodreads_url": "https://www.goodreads.com/book/show/254958398",
+      "cover_source": "covers.json"
     },
     {
       "title": "Ariel",
@@ -899,7 +1102,10 @@
       "genre": ["Classics"],
       "page_count": 96,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/33279-L.jpg"
+      "bookorbit_id": 238,
+      "goodreads_url": "https://www.goodreads.com/book/show/14739035",
+      "cover_file": "covers/bookorbit/238-61d0b44e9057.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "East of Eden",
@@ -910,7 +1116,10 @@
       "genre": ["Classics"],
       "page_count": 602,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/9255321-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/9255321-L.jpg",
+      "bookorbit_id": 164,
+      "goodreads_url": "https://www.goodreads.com/book/show/883438",
+      "cover_source": "covers.json"
     },
     {
       "title": "Of Mice and Men",
@@ -921,7 +1130,10 @@
       "genre": ["Classics"],
       "page_count": 112,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/15153601-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/15153601-L.jpg",
+      "bookorbit_id": 166,
+      "goodreads_url": "https://www.goodreads.com/book/show/44501437",
+      "cover_source": "covers.json"
     },
     {
       "title": "Prince Caspian",
@@ -933,7 +1145,10 @@
       "page_count": 256,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/15244870-L.jpg",
-      "date_started": "2025-05-22"
+      "date_started": "2025-05-22",
+      "bookorbit_id": 352,
+      "goodreads_url": "https://www.goodreads.com/book/show/164782122",
+      "cover_source": "covers.json"
     },
     {
       "title": "Surely You're Joking, Mr. Feynman!",
@@ -945,7 +1160,10 @@
       "page_count": 397,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/249301-L.jpg",
-      "date_started": "2025-08-27"
+      "date_started": "2025-08-27",
+      "bookorbit_id": 237,
+      "goodreads_url": "https://www.goodreads.com/book/show/5544",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Bell Jar",
@@ -957,7 +1175,10 @@
       "genre": ["Classics"],
       "page_count": 234,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/8477115-L.jpg"
+      "bookorbit_id": 187,
+      "goodreads_url": "https://www.goodreads.com/book/show/6359209",
+      "cover_file": "covers/bookorbit/187-78510a895c18.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Book Thief",
@@ -968,7 +1189,10 @@
       "genre": ["Classics"],
       "page_count": 549,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/15267110-L.jpg"
+      "bookorbit_id": 211,
+      "goodreads_url": "https://www.goodreads.com/book/show/34303350",
+      "cover_file": "covers/bookorbit/211-f5281a8f969e.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Grapes of Wrath",
@@ -979,7 +1203,10 @@
       "genre": ["Classics"],
       "page_count": 536,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/14813527-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/14813527-L.jpg",
+      "bookorbit_id": 165,
+      "goodreads_url": "https://www.goodreads.com/book/show/18114322",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Lion, the Witch and the Wardrobe",
@@ -991,7 +1218,10 @@
       "page_count": 198,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/15244869-L.jpg",
-      "date_started": "2025-05-02"
+      "date_started": "2025-05-02",
+      "bookorbit_id": 351,
+      "goodreads_url": "https://www.goodreads.com/book/show/44791584",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Midnight Library",
@@ -1001,9 +1231,12 @@
       "genre": ["Fiction"],
       "page_count": 288,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/10313767-L.jpg",
       "date_finished": "2026-12-15",
-      "rating": 4
+      "rating": 4,
+      "bookorbit_id": 394,
+      "goodreads_url": "https://www.goodreads.com/book/show/53568397",
+      "cover_file": "covers/bookorbit/394-27de83b562f9.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "The Shadow of the Wind",
@@ -1015,7 +1248,10 @@
       "page_count": 487,
       "source": "bookorbit",
       "date_started": "2025-11-06",
-      "cover_url": "https://covers.openlibrary.org/b/id/10107706-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/10107706-L.jpg",
+      "bookorbit_id": 220,
+      "goodreads_url": "https://www.goodreads.com/book/show/628036",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Silver Chair",
@@ -1027,7 +1263,10 @@
       "page_count": 217,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/50175-L.jpg",
-      "date_started": "2025-08-21"
+      "date_started": "2025-08-21",
+      "bookorbit_id": 349,
+      "goodreads_url": "https://www.goodreads.com/book/show/1254570",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Two Towers",
@@ -1039,7 +1278,10 @@
       "page_count": 352,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/15357045-L.jpg",
-      "date_started": "2025-10-25"
+      "date_started": "2025-10-25",
+      "bookorbit_id": 319,
+      "goodreads_url": "https://www.goodreads.com/book/show/92118711",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Unabridged Journals of Sylvia Plath",
@@ -1051,7 +1293,10 @@
       "genre": ["Nonfiction"],
       "page_count": 732,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/12373710-L.jpg"
+      "cover_url": "https://covers.openlibrary.org/b/id/12373710-L.jpg",
+      "bookorbit_id": 233,
+      "goodreads_url": "https://www.goodreads.com/book/show/11623",
+      "cover_source": "covers.json"
     },
     {
       "title": "The Voyage of the Dawn Treader",
@@ -1063,7 +1308,10 @@
       "page_count": 256,
       "source": "bookorbit",
       "cover_url": "https://covers.openlibrary.org/b/id/15244871-L.jpg",
-      "date_started": "2025-10-25"
+      "date_started": "2025-10-25",
+      "bookorbit_id": 372,
+      "goodreads_url": "https://www.goodreads.com/book/show/7806771",
+      "cover_source": "covers.json"
     },
     {
       "title": "This Is How You Lose the Time War",
@@ -1075,7 +1323,10 @@
       "genre": ["Science Fiction"],
       "page_count": 209,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/8665647-L.jpg"
+      "bookorbit_id": 509,
+      "goodreads_url": "https://www.goodreads.com/book/show/43352954",
+      "cover_file": "covers/bookorbit/509-4a261d986210.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "White Nights",
@@ -1086,8 +1337,11 @@
       "genre": ["Classics"],
       "page_count": 82,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/14598226-L.jpg",
-      "date_started": "2025-12-17"
+      "date_started": "2025-12-17",
+      "bookorbit_id": 182,
+      "goodreads_url": "https://www.goodreads.com/book/show/249705141",
+      "cover_file": "covers/bookorbit/182-90e788594056.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Hyperion",
@@ -1097,7 +1351,10 @@
       "genre": ["Science Fiction"],
       "page_count": 480,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/380332-L.jpg"
+      "bookorbit_id": 515,
+      "goodreads_url": "https://www.goodreads.com/book/show/23450476",
+      "cover_file": "covers/bookorbit/515-5600a58ab8cf.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "If We Were Villains",
@@ -1107,7 +1364,10 @@
       "genre": ["Literary Fiction"],
       "page_count": 368,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/8835640-L.jpg"
+      "bookorbit_id": 227,
+      "goodreads_url": "https://www.goodreads.com/book/show/32076630",
+      "cover_file": "covers/bookorbit/227-3e4a567c6b2a.jpg",
+      "cover_source": "bookorbit"
     },
     {
       "title": "Strange the Dreamer",
@@ -1117,7 +1377,10 @@
       "genre": ["Fiction"],
       "page_count": 544,
       "source": "bookorbit",
-      "cover_url": "https://covers.openlibrary.org/b/id/8597976-L.jpg"
+      "bookorbit_id": 505,
+      "goodreads_url": "https://www.goodreads.com/book/show/28449207",
+      "cover_file": "covers/bookorbit/505-8ed6ca4ab2d1.jpg",
+      "cover_source": "bookorbit"
     }
   ]
 }

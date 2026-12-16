@@ -4,7 +4,9 @@ import test from "node:test";
 
 import { imageInfo } from "./build.mjs";
 import {
+  cleanCoverFile,
   cleanCoverUrl,
+  cleanGoodreadsUrl,
   cleanDate,
   cleanParagraphs,
   cleanRating,
@@ -139,4 +141,51 @@ test("books listed as hidden are never synced in", async () => {
   assert.ok(isHidden({ title: "The Count of Monte Cristo", author: "Alexandre Dumas" }, hidden));
   assert.ok(!isHidden({ title: "The Shadow of the Wind", author: "Carlos Ruiz Zafón" }, hidden));
   assert.ok(!raw.books.some((b) => isHidden(b, hidden)));
+});
+
+test("cover files must be saved BookOrbit covers inside the repository", () => {
+  assert.equal(cleanCoverFile("covers/bookorbit/12-abc.jpg"), "covers/bookorbit/12-abc.jpg");
+  for (const bad of ["../books.json", "covers/bookorbit/../../x.jpg", "/etc/passwd", "covers/bookorbit/12-abc.svg", 5])
+    assert.equal(cleanCoverFile(bad), null, String(bad));
+});
+
+test("Goodreads links only go to Goodreads book or search pages", () => {
+  assert.equal(cleanGoodreadsUrl("https://www.goodreads.com/book/show/13496"), "https://www.goodreads.com/book/show/13496");
+  assert.equal(cleanGoodreadsUrl("http://goodreads.com/book/isbn/9780553588484"), "https://www.goodreads.com/book/isbn/9780553588484");
+  assert.equal(
+    cleanGoodreadsUrl("https://www.goodreads.com/search?q=The%20Castle%20Franz%20Kafka"),
+    "https://www.goodreads.com/search?q=The%20Castle%20Franz%20Kafka"
+  );
+  for (const bad of [
+    "javascript:alert(1)",
+    "https://www.goodreads.com.evil.test/book/show/1",
+    "https://evil.test/?https://www.goodreads.com/book/show/1",
+    "https://www.goodreads.com/user/show/1",
+    "https://user@www.goodreads.com/book/show/1",
+  ])
+    assert.equal(cleanGoodreadsUrl(bad), null, bad);
+  // Anything odd in a search is percent-encoded, so it stays plain text.
+  assert.equal(
+    cleanGoodreadsUrl('https://www.goodreads.com/search?q=<script>"'),
+    "https://www.goodreads.com/search?q=%3Cscript%3E%22"
+  );
+});
+
+test("normalizeLibrary passes the cover file and Goodreads link through", () => {
+  const { books } = normalizeLibrary({
+    books: [
+      {
+        title: "Dune",
+        author: "Frank Herbert",
+        status: "read",
+        date_finished: "2025-01-01",
+        cover_file: "covers/bookorbit/3-v1.jpg",
+        cover_url: "https://covers.openlibrary.org/b/id/1-L.jpg",
+        goodreads_url: "https://www.goodreads.com/book/show/234225",
+      },
+    ],
+  });
+  assert.equal(books[0].coverFile, "covers/bookorbit/3-v1.jpg");
+  assert.equal(books[0].coverSource, undefined, "the saved file wins");
+  assert.equal(books[0].goodreads, "https://www.goodreads.com/book/show/234225");
 });

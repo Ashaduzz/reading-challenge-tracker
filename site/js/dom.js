@@ -5,13 +5,19 @@
 // leave the site are refused outright. The page's Content Security Policy
 // also turns on Trusted Types, which makes the browser reject any innerHTML
 // style write, so a mistake here fails loudly instead of opening a hole.
+// The one kind of outside link allowed is a Goodreads book or search page.
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+const LOCAL_URL = /^(#|\.?\/?[a-z0-9_-][a-z0-9_./-]*$)/i;
+const GOODREADS_URL = /^https:\/\/www\.goodreads\.com\/(book\/show\/\d{1,12}|book\/isbn\/[0-9X]{10,13}|search\?q=[A-Za-z0-9%._~+-]{1,300})$/;
 
 function safeAttr(name, value) {
   const lower = name.toLowerCase();
   if (lower.startsWith("on")) throw new Error(`Refusing event attribute ${name}`);
-  if ((lower === "href" || lower === "src" || lower === "xlink:href") && !/^(#|\.?\/?[a-z0-9_-][a-z0-9_./-]*$)/i.test(String(value)))
+  const text = String(value);
+  const allowed = LOCAL_URL.test(text) || (lower === "href" && GOODREADS_URL.test(text));
+  if ((lower === "href" || lower === "src" || lower === "xlink:href") && !allowed)
     throw new Error(`Refusing ${name}="${value}"`);
   return String(value);
 }

@@ -135,7 +135,7 @@ test("matching ignores punctuation, subtitles and initials", () => {
   );
 });
 
-test("merge only adds, and never touches books already read", () => {
+test("merge adds new books and copies BookOrbit's values onto hand-added ones", () => {
   const site = [
     {
       title: "The Way of Kings",
@@ -186,7 +186,11 @@ test("merge only adds, and never touches books already read", () => {
   ];
   const result = mergeBooks(site, orbitBooks);
 
-  assert.deepEqual(result.books[0], site[0], "already-read book unchanged");
+  assert.deepEqual(
+    result.books[0],
+    { ...site[0], date_finished: "2026-03-01", rating: 3 },
+    "hand-added book follows BookOrbit's date and rating"
+  );
   assert.equal(result.books[1].status, "read");
   assert.equal(result.books[1].date_finished, "2026-11-30");
   assert.equal(result.books[1].date_started, "2026-11-26");
@@ -200,7 +204,10 @@ test("merge only adds, and never touches books already read", () => {
 
   const again = mergeBooks(result.books, orbitBooks);
   assert.equal(
-    again.added.length + again.finished.length + again.removed.length,
+    again.added.length +
+      again.finished.length +
+      again.updated.length +
+      again.removed.length,
     0,
     "second run changes nothing"
   );
@@ -349,14 +356,20 @@ test("books the sync added follow later changes in BookOrbit", () => {
   const result = mergeBooks(site, orbitBooks);
   assert.deepEqual(
     result.updated.map((b) => b.title),
-    ["Prince Caspian", "Golden Son"]
+    ["Prince Caspian", "Dune"]
+  );
+  assert.deepEqual(
+    result.finished.map((b) => b.title),
+    ["Golden Son"]
   );
   assert.equal(result.books[0].date_started, "2025-05-22");
   assert.equal(result.books[0].date_finished, "2025-05-28");
   assert.deepEqual(result.books[0].genre, ["Fantasy"], "genre kept");
   assert.equal(result.books[1].status, "read");
   assert.equal(result.books[1].rating, 4);
-  assert.deepEqual(result.books[2], site[2], "hand-added book untouched");
+  assert.equal(result.books[2].date_finished, "2025-06-01");
+  assert.equal(result.books[2].rating, 3);
+  assert.equal(result.books[2].source, undefined, "still hand-added");
   assert.equal(mergeBooks(result.books, orbitBooks).updated.length, 0);
 });
 
@@ -393,4 +406,106 @@ test("a cover chosen in covers.json wins over the one in books.json", async () =
   assert.equal(books[1].cover_url, "https://example.com/old.jpg");
   // Already right, so not reported as a change.
   assert.deepEqual(changed, [books[0]]);
+});
+
+test("a guessed finish date never replaces a real one", () => {
+  const item = orbit("Dune", ["Frank Herbert"], { status: "read" }, { rating: 4 });
+  const fromOrbit = toSiteBook(item, opts);
+  assert.equal(fromOrbit.date_finished, opts.today);
+  const site = [
+    { title: "Dune", author: "Frank Herbert", status: "read", date_finished: "2025-06-01" },
+  ];
+  const result = mergeBooks(site, [fromOrbit]);
+  assert.equal(result.books[0].date_finished, "2025-06-01");
+  assert.equal(result.books[0].rating, 4);
+});
+
+test("a read book is never turned back into currently reading", () => {
+  const site = [
+    { title: "Dune", author: "Frank Herbert", status: "read", date_finished: "2025-06-01", rating: 5 },
+  ];
+  const reread = toSiteBook(
+    orbit("Dune", ["Frank Herbert"], { status: "rereading", startedAt: "2026-12-01T00:00:00Z" }),
+    opts
+  );
+  const result = mergeBooks(site, [reread]);
+  assert.deepEqual(
+    { ...result.books[0], bookorbit_id: undefined },
+    { ...site[0], bookorbit_id: undefined }
+  );
+  assert.equal(result.added.length, 0);
+});
+
+test("a loose title match is neither copied over nor changed", () => {
+  const site = [
+    { title: "Mistborn: Secret History", author: "Brandon Sanderson", status: "read", date_finished: "2026-07-06", rating: 4.25 },
+  ];
+  const mistborn = toSiteBook(
+    orbit("Mistborn", ["Brandon Sanderson"], { status: "read", finishedAt: "2024-01-01T00:00:00Z" }, { id: 7, rating: 5 }),
+    opts
+  );
+  const result = mergeBooks(site, [mistborn]);
+  assert.deepEqual(result.books, site);
+  assert.equal(result.added.length + result.updated.length, 0);
+});
+
+test("BookOrbit's subtitle finds the book, and the link sticks after a rename", () => {
+  const site = [
+    { title: "The Final Empire", author: "Brandon Sanderson", status: "read", date_finished: "2026-06-11", rating: 4.25 },
+  ];
+  const item = orbit(
+    "Mistborn",
+    ["Brandon Sanderson"],
+    { status: "read", finishedAt: "2026-06-12T00:00:00Z" },
+    { id: 42, subtitle: "The Final Empire", ratingExact: 4.5 }
+  );
+  const first = mergeBooks(site, [toSiteBook(item, opts)]);
+  assert.equal(first.books.length, 1);
+  assert.equal(first.books[0].bookorbit_id, 42);
+  assert.equal(first.books[0].rating, 4.5);
+  assert.equal(first.books[0].date_finished, "2026-06-12");
+  assert.equal(first.books[0].title, "The Final Empire", "site title kept");
+
+  const renamed = toSiteBook({ ...item, title: "Final Empire (Mistborn 1)", subtitle: "", rating: 3, ratingExact: null }, opts);
+  const second = mergeBooks(first.books, [renamed]);
+  assert.equal(second.books.length, 1);
+  assert.equal(second.books[0].rating, 3);
+});
+
+test("BookOrbit personal reviews come over but never replace a typed one", () => {
+  const site = [
+    { title: "Dune", author: "Frank Herbert", status: "read", date_finished: "2025-06-01", review: "Typed by hand." },
+    { title: "Emma", author: "Jane Austen", status: "read", date_finished: "2025-06-02" },
+  ];
+  const dune = { ...toSiteBook(orbit("Dune", ["Frank Herbert"], { status: "read", finishedAt: "2025-06-01T00:00:00Z" }), opts), review: "From BookOrbit." };
+  const emma = { ...toSiteBook(orbit("Emma", ["Jane Austen"], { status: "read", finishedAt: "2025-06-02T00:00:00Z" }), opts), review: "Loved it." };
+  const result = mergeBooks(site, [dune, emma]);
+  assert.equal(result.books[0].review, "Typed by hand.");
+  assert.equal(result.books[1].review, "Loved it.");
+  assert.equal(result.books[1].review_source, "bookorbit");
+
+  // Cleared in BookOrbit (or publishing switched off): the copied one goes.
+  const cleared = mergeBooks(result.books, [dune, { ...emma, review: null }]);
+  assert.equal(cleared.books[1].review, undefined);
+  assert.equal(cleared.books[0].review, "Typed by hand.");
+
+  // Details not fetched this run: nothing changes.
+  const { review, ...unknown } = emma;
+  assert.equal(mergeBooks(result.books, [unknown]).books[1].review, "Loved it.");
+});
+
+test("books BookOrbit has under another status are linked for covers and links", async () => {
+  const { linkOtherBooks } = await import("./bookorbit-sync.mjs");
+  const books = [
+    { title: "Cytonic", author: "Brandon Sanderson", status: "read" },
+    { title: "Mistborn: Secret History", author: "Brandon Sanderson", status: "read" },
+  ];
+  const items = [
+    { id: 5, title: "Cytonic", authors: ["Brandon Sanderson"], readStatus: { status: "unread" } },
+    { id: 6, title: "Mistborn", authors: ["Brandon Sanderson"], readStatus: { status: "unread" } },
+  ];
+  const linked = linkOtherBooks(books, items);
+  assert.deepEqual(linked.map((b) => b.title), ["Cytonic"]);
+  assert.equal(books[0].bookorbit_id, 5);
+  assert.equal(books[1].bookorbit_id, undefined);
 });

@@ -5,6 +5,9 @@
 // book listed there gets that cover. Books are matched by title and author
 // the same way the BookOrbit sync matches them, so "Mistborn: The Final
 // Empire" in covers.json still finds "The Final Empire" in books.json.
+//
+// The one exception is a cover you set yourself in BookOrbit (cover_source
+// "bookorbit-custom"): that is your newest choice, so it stays.
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -33,10 +36,13 @@ export function coverFor(book, overrides) {
 export function applyCoverOverrides(books, overrides) {
   const changed = [];
   for (const book of books) {
-    if (!book || !book.title) continue;
+    if (!book || !book.title || book.cover_source === "bookorbit-custom")
+      continue;
     const url = coverFor(book, overrides);
-    if (url && book.cover_url !== url) {
+    if (url && (book.cover_url !== url || book.cover_file)) {
       book.cover_url = url;
+      delete book.cover_file;
+      book.cover_source = "covers.json";
       changed.push(book);
     }
   }

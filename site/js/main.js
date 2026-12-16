@@ -570,6 +570,18 @@ function fillDialog(book) {
         book.reread ? h("span", { class: "tag", text: "Reread" }) : null
       ),
       facts,
+      book.goodreads
+        ? h(
+            "p",
+            { class: "dialog-links" },
+            h(
+              "a",
+              { class: "text-button", href: book.goodreads, target: "_blank", rel: "noopener noreferrer external" },
+              book.goodreads.includes("/search?") ? "Find it on Goodreads" : "See it on Goodreads",
+              h("span", { class: "visually-hidden", text: " (opens in a new tab)" })
+            )
+          )
+        : null,
       h(
         "section",
         { class: "dialog-review", "aria-label": "My review" },

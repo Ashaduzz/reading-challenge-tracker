@@ -1,5 +1,7 @@
 # Every hour at minute 47, adds books marked "read" or "currently reading" in
-# BookOrbit to books.json, then republishes the site if anything changed.
+# BookOrbit to books.json, copies over what you changed in BookOrbit (dates,
+# ratings, personal reviews, covers), gives every book its best cover and a
+# Goodreads link, then republishes the site if anything changed.
 # Needs the BOOKORBIT_API_KEY repository secret; without it, runs do nothing.
 name: Sync books from BookOrbit
 
@@ -51,12 +53,14 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/bookorbit-sync.mjs $DRY_RUN
 
-      - name: Commit books.json
+      # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
+      - name: Commit books.json and covers
         if: steps.sync.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add books.json
+          git add -A books.json
+          if [ -d covers ] || git ls-files --error-unmatch covers >/dev/null 2>&1; then git add -A covers; fi
           git commit -m "Sync books from BookOrbit"
           git pull --rebase origin main
           git push origin HEAD:main

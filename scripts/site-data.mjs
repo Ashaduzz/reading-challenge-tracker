@@ -24,6 +24,14 @@ export const COVER_HOSTS = new Set([
   "books.googleusercontent.com",
 ]);
 
+// Covers saved in the repository by the BookOrbit sync (book-extras.mjs).
+const COVER_FILE_RE = /^covers\/bookorbit\/\d{1,12}-[a-z0-9]{1,12}\.(jpg|png|webp)$/i;
+
+// Links to Goodreads: a book page, an ISBN lookup or a search. Nothing else
+// leaves the site.
+const GOODREADS_RE =
+  /^https:\/\/www\.goodreads\.com\/(book\/show\/\d{1,12}|book\/isbn\/[0-9X]{10,13}|search\?q=[A-Za-z0-9%._~+-]{1,300})$/;
+
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 // Removes control characters and odd whitespace, collapses runs of spaces.
@@ -100,6 +108,27 @@ export function cleanCoverUrl(value) {
   if (url.username || url.password || url.port) return null;
   url.protocol = "https:";
   return url.href;
+}
+
+export function cleanCoverFile(value) {
+  if (typeof value !== "string") return null;
+  const file = value.trim();
+  return COVER_FILE_RE.test(file) ? file : null;
+}
+
+export function cleanGoodreadsUrl(value) {
+  if (typeof value !== "string") return null;
+  let url;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    return null;
+  }
+  if (url.hostname === "goodreads.com") url.hostname = "www.goodreads.com";
+  url.protocol = "https:";
+  url.hash = "";
+  const href = url.href;
+  return GOODREADS_RE.test(href) ? href : null;
 }
 
 export function slugify(text) {
@@ -180,10 +209,19 @@ export function normalizeLibrary(raw) {
     const review = cleanParagraphs(entry.review, LIMITS.review);
     if (review) book.review = review;
 
-    const cover = cleanCoverUrl(entry.cover_url);
-    if (entry.cover_url && !cover)
+    const coverFile = cleanCoverFile(entry.cover_file);
+    if (entry.cover_file && !coverFile)
+      warnings.push(`${where} "${title}" has a cover file outside covers/bookorbit/, dropped.`);
+    const cover = coverFile ? null : cleanCoverUrl(entry.cover_url);
+    if (!coverFile && entry.cover_url && !cover)
       warnings.push(`${where} "${title}" has a cover from a host that is not allowed, dropped.`);
-    if (cover) book.coverSource = cover;
+    if (coverFile) book.coverFile = coverFile;
+    else if (cover) book.coverSource = cover;
+
+    const goodreads = cleanGoodreadsUrl(entry.goodreads_url);
+    if (entry.goodreads_url && !goodreads)
+      warnings.push(`${where} "${title}" has a Goodreads link that is not a Goodreads book or search page, dropped.`);
+    if (goodreads) book.goodreads = goodreads;
 
     books.push(book);
   }
