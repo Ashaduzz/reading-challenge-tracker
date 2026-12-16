@@ -1,0 +1,83 @@
+# Publishes the site editor (editor/ + worker/) to Cloudflare Workers.
+# Runs when the editor or its checks change on main, or by hand.
+# Does nothing until the CLOUDFLARE_API_TOKEN secret is set (worker/README.md
+# lists every secret and variable it needs).
+name: Deploy the site editor
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - editor/**
+      - worker/**
+      - scripts/site-settings.mjs
+      - scripts/site-data.mjs
+      - scripts/build-editor.mjs
+      - site/js/dom.js
+      - .github/workflows/editor-deploy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: editor-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Skip until Cloudflare is set up
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::The CLOUDFLARE_API_TOKEN secret is not set yet, so the editor was not deployed."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_CLOUDFLARE == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.HAS_CLOUDFLARE == 'true'
+        with:
+          node-version: 22
+
+      - name: Test
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: npm test
+
+      - name: Build the editor page
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: node scripts/build-editor.mjs
+
+      # A fresh session key on every deploy: signing everyone out when the
+      # editor changes costs one click and means no key to look after.
+      - name: Make a session key
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: |
+          key=$(openssl rand -hex 32)
+          echo "::add-mask::$key"
+          echo "SESSION_SECRET=$key" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare Workers
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        env:
+          GITHUB_APP_ID: ${{ vars.EDITOR_APP_ID }}
+          GITHUB_APP_CLIENT_ID: ${{ vars.EDITOR_APP_CLIENT_ID }}
+          GITHUB_APP_CLIENT_SECRET: ${{ secrets.EDITOR_APP_CLIENT_SECRET }}
+          GITHUB_APP_PRIVATE_KEY: ${{ secrets.EDITOR_APP_PRIVATE_KEY }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          wranglerVersion: "4.173.1"
+          vars: |
+            GITHUB_APP_ID
+            GITHUB_APP_CLIENT_ID
+          secrets: |
+            GITHUB_APP_CLIENT_SECRET
+            GITHUB_APP_PRIVATE_KEY
+            SESSION_SECRET

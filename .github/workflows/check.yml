@@ -25,7 +25,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/covers
-          key: covers-${{ hashFiles('books.json', 'covers.json') }}
+          key: covers-${{ hashFiles('books.json', 'covers.json', 'site-settings.json') }}
           restore-keys: covers-
 
       - name: Test
@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: node scripts/build.mjs
+
+      - name: Build the editor page
+        run: node scripts/build-editor.mjs

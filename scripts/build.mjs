@@ -1,7 +1,8 @@
 // Builds the static site into dist/.
 //
-//   1. Reads books.json (plus chosen covers from covers.json), checks every
-//      field and writes the clean result to dist/data.json.
+//   1. Reads books.json (plus chosen covers from covers.json and the owner
+//      editor's choices from site-settings.json), checks every field and
+//      writes the clean result to dist/data.json.
 //   2. Downloads each cover once and serves it from this site, so visitors'
 //      browsers never contact another server. Covers are cached in
 //      .cache/covers between builds.
@@ -19,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
 import { imageInfo } from "./image-info.mjs";
-import { hiddenList, isHidden } from "./bookorbit-sync.mjs";
+import { applySettings, bakeIntoHtml, loadSettings, siteBlock } from "./apply-settings.mjs";
 import { normalizeLibrary } from "./site-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -116,13 +117,13 @@ async function main() {
   if (!/^\/[A-Za-z0-9._~/-]*$/.test(base)) throw new Error(`SITE_BASE "${base}" is not a plain path.`);
 
   const raw = JSON.parse(await readFile(path.join(root, "books.json"), "utf8"));
-  if (Array.isArray(raw.books)) {
-    const hidden = hiddenList(raw);
-    raw.books = raw.books.filter((b) => !b || !isHidden(b, hidden));
-    applyCoverOverrides(raw.books, await loadCoverOverrides(root));
-  }
-  const { books, goals, warnings } = normalizeLibrary(raw);
-  for (const w of warnings) console.warn(`warning: ${w}`);
+  const { settings, warnings: settingWarnings } = await loadSettings(root);
+  const covers = await loadCoverOverrides(root);
+  const merged = applySettings(raw, settings, {
+    applyCovers: (list) => applyCoverOverrides(list, covers),
+  });
+  const { books, goals, warnings } = normalizeLibrary({ ...raw, books: merged.books, goals: merged.goals });
+  for (const w of [...settingWarnings, ...merged.warnings, ...warnings]) console.warn(`warning: ${w}`);
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(path.join(dist, "covers"), { recursive: true });
@@ -142,8 +143,12 @@ async function main() {
   );
 
   const name = typeof raw.name === "string" ? raw.name.slice(0, 80) : "";
-  const data = { name, generatedAt: new Date().toISOString(), goals, books };
+  const data = { name, generatedAt: new Date().toISOString(), site: siteBlock(settings), goals, books };
   await writeFile(path.join(dist, "data.json"), `${JSON.stringify(data)}\n`);
+  for (const page of ["index.html", "404.html"]) {
+    const file = path.join(dist, page);
+    await writeFile(file, bakeIntoHtml(await readFile(file, "utf8"), settings));
+  }
 
   // Old links (from the previous site) land on the home page.
   const notFound = (await readFile(path.join(dist, "404.html"), "utf8")).replaceAll("__BASE__", base);

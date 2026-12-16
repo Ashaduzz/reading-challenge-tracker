@@ -7,7 +7,16 @@ Guidance for Claude Code in this repository.
 Ashad’s Books, a static reading site published to GitHub Pages at
 ashadsbooks.site. No server, no database, no npm dependencies.
 
-- `books.json`: goals and all books. Edited by hand and by the BookOrbit sync.
+- `books.json`: all books. Edited by hand and by the BookOrbit sync.
+- `site-settings.json`: what Joy changes in the owner editor: goals, hidden
+  books, favourites, reviews and other per-book edits, hand-added books, site
+  title/tagline/about, colour theme, section order. Checked by
+  `scripts/site-settings.mjs` and laid over books.json at build time by
+  `scripts/apply-settings.mjs`. Editor choices win over books.json.
+- `editor/` + `worker/`: the owner editor page and the Cloudflare Worker that
+  serves it behind a GitHub sign-in (GitHub App, allow-listed account ids) and
+  saves site-settings.json. Setup is in `worker/README.md`; deployed by
+  `.github/workflows/editor-deploy.yml`.
 - `covers.json`: chosen covers that win over automatic ones (matched by title
   and author). Only a custom cover set in BookOrbit beats them.
 - `covers/bookorbit/`: covers the sync downloaded from BookOrbit (it needs the
@@ -26,6 +35,7 @@ ashadsbooks.site. No server, no database, no npm dependencies.
 npm test         # node --test scripts/*.test.mjs
 npm run build    # dist/ (OFFLINE=1 to use only cached covers)
 npm run preview  # http://localhost:4173
+node scripts/build-editor.mjs   # editor -> worker/public (served by the worker)
 ```
 
 ## Rules
@@ -44,3 +54,7 @@ npm run preview  # http://localhost:4173
   never wipes one in books.json. A review typed into books.json is never
   replaced. Extra fields such as `reread` and `genre` must survive the sync.
 - Never fetch or scrape goodreads.com: links are built from IDs and ISBNs.
+- The editor worker writes only `site-settings.json`, always after
+  `cleanSettings()`. Keep `scripts/site-settings.mjs` and `site-data.mjs` free
+  of Node imports: the editor and the worker run them too. The sync never
+  writes site-settings.json.

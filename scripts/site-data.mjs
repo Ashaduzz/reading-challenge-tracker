@@ -206,6 +206,10 @@ export function normalizeLibrary(raw) {
 
     if (entry.reread === true) book.reread = true;
 
+    // Place on the Favourites shelf, set by the owner editor.
+    if (Number.isInteger(entry.favourite) && entry.favourite > 0 && entry.favourite <= 100)
+      book.favourite = entry.favourite;
+
     const review = cleanParagraphs(entry.review, LIMITS.review);
     if (review) book.review = review;
 

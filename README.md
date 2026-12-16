@@ -3,13 +3,25 @@
 The reading site at [ashadsbooks.site](https://ashadsbooks.site): every book
 finished, how it was rated, when it was read, yearly goals and short reviews.
 
-It is a static site with no server, no database, no login and no runtime
-dependencies. The whole site is built from two files in this repository:
+It is a static site with no server, no database and no runtime
+dependencies. The whole site is built from three files in this repository:
 
-| File          | What it holds                                                   |
-| ------------- | --------------------------------------------------------------- |
-| `books.json`  | Yearly goals and every book (read or reading now)              |
-| `covers.json` | A chosen cover for some books; it always wins over other covers |
+| File                 | What it holds                                                   |
+| -------------------- | --------------------------------------------------------------- |
+| `books.json`         | Every book (read or reading now)                                |
+| `site-settings.json` | What the owner sets in the editor: goals, hidden books, favourites, reviews, title, colours, sections |
+| `covers.json`        | A chosen cover for some books; it always wins over other covers |
+
+## The owner editor
+
+The site's owner signs in with GitHub on the editor page (a free Cloudflare
+Worker, see `worker/README.md`) to change the site without touching any
+files: yearly goals, hidden books, a Favourites shelf, reviews, genres,
+rereads, covers and Goodreads links, books added by hand, the title, tagline
+and "about me", the colour theme, and which sections show in which order.
+Each save is one commit to `site-settings.json`, so every change can be seen
+and undone in the repository history, and the site republishes about two
+minutes later.
 
 ## Editing the books
 
@@ -35,9 +47,9 @@ Each book in `books.json` looks like this:
 - `rating` is 0.25 to 5 in quarter steps.
 - `review` is optional plain text (up to 4,000 characters). It shows on the
   book and in the “What I thought” section.
-- Yearly goals live at the top: `"goals": { "2026": 50, "2027": 54 }`.
-- To keep a book off the site for good (even if BookOrbit has it as read or
-  reading), list it under `"hidden"` at the top with its title and author.
+- Yearly goals and hidden books live in `site-settings.json` (the editor
+  changes them): `"goals": { "2026": 50 }`, and `"hidden"` lists books by
+  title and author that never show, even if BookOrbit has them as read.
 
 Pushing to `main` rebuilds and republishes the site.
 
@@ -47,8 +59,9 @@ Pushing to `main` rebuilds and republishes the site.
 BookOrbit (books.ashadsbooks.site) into `books.json`, then republishes the
 site. It needs the `BOOKORBIT_API_KEY` repository secret. Run it from
 Actions → “Sync books from BookOrbit” → Run workflow. See the comment at the
-top of `scripts/bookorbit-sync.mjs` for exactly what it changes. Reviews and
-goals you add are never touched by the sync.
+top of `scripts/bookorbit-sync.mjs` for exactly what it changes. The sync
+never touches `site-settings.json`, and reviews typed into `books.json` are
+never replaced.
 
 ## Building locally
 
@@ -72,8 +85,10 @@ npm run preview   # serves dist/ on http://localhost:4173
 
 ## Security
 
-The site has no server code, accounts, forms or secrets, so there is nothing
-to log in to or inject into. On top of that:
+The public site has no server code, accounts, forms or secrets, so there is
+nothing on it to log in to or inject into. The editor is separate (its own
+address, its own worker) and is described in `worker/README.md`. On top of
+that:
 
 - A strict Content Security Policy allows scripts, styles, fonts, images and
   data from this site only, blocks plugins, base-tag and form tricks, and

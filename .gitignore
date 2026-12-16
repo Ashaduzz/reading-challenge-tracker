@@ -14,3 +14,8 @@ node_modules/
 .claude/
 .cache/
 dist/
+
+# Built editor files (scripts/build-editor.mjs)
+worker/public/
+worker/.wrangler/
+worker/.dev.vars

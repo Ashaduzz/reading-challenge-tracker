@@ -22,7 +22,8 @@
 // Other rules:
 //   - a "currently reading" book that this sync added is removed if BookOrbit
 //     no longer has it as reading or read (you stopped or reset it)
-//   - books listed under "hidden" in books.json are never added
+//   - books listed under "hidden" (in books.json or site-settings.json, which
+//     the owner editor writes) are never added
 //   - fields BookOrbit doesn't know about (reread, genre...) are kept
 //
 // Usage (from the repository root):
@@ -38,6 +39,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { enrichBooks, pruneOrbitCovers } from "./book-extras.mjs";
+import { cleanSettings } from "./site-settings.mjs";
 import { loadCoverOverrides } from "./cover-overrides.mjs";
 
 export const SOURCE_TAG = "bookorbit";
@@ -504,7 +506,14 @@ async function main() {
     );
   }
   const today = toLocalDate(new Date().toISOString(), timeZone);
-  const hidden = hiddenList(raw);
+  // Hidden books: books.json's list and the owner editor's (site-settings.json).
+  let editorHidden = [];
+  try {
+    editorHidden = cleanSettings(JSON.parse(await readFile(path.join(root, "site-settings.json"), "utf8"))).settings.hidden;
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+  const hidden = [...hiddenList(raw), ...editorHidden];
   const orbitBooks = items
     .map((item) => toSiteBook(item, { today, timeZone }))
     .filter((b) => b && !isHidden(b, hidden));
