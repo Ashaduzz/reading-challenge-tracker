@@ -538,14 +538,19 @@ async function main() {
   const pruned = dryRun ? [] : await pruneOrbitCovers(result.books, root);
 
   const line = (b) => `  - ${b.title} by ${b.author}`;
+  const original = new Map(siteBooks.map((b) => [`${b.title}|${b.author}`, b]));
+  const changes = (b) => {
+    const old = original.get(`${b.title}|${b.author}`) || {};
+    const parts = ["status", "date_started", "date_finished", "rating"]
+      .filter((k) => old[k] !== b[k])
+      .map((k) => `${k} ${old[k] ?? "-"} -> ${b[k] ?? "-"}`);
+    if (old.review !== b.review) parts.push("review");
+    return parts.length ? `${line(b)}: ${parts.join(", ")}` : null;
+  };
   if (result.added.length)
     console.log(`Added:\n${result.added.map(line).join("\n")}`);
-  if (result.finished.length)
-    console.log(`Moved to read:\n${result.finished.map(line).join("\n")}`);
-  if (result.updated.length)
-    console.log(
-      `Updated from BookOrbit:\n${result.updated.map(line).join("\n")}`
-    );
+  const edits = [...result.finished, ...result.updated].map(changes).filter(Boolean);
+  if (edits.length) console.log(`Changed from BookOrbit:\n${edits.join("\n")}`);
   if (result.removed.length)
     console.log(
       `Removed from currently reading:\n${result.removed.map(line).join("\n")}`

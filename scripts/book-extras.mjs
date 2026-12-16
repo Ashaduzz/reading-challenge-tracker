@@ -66,16 +66,17 @@ export const isGoodreadsSearch = (url) =>
 // ------------------------------------------------------- BookOrbit covers
 
 function orbitCoverInfo(detail) {
-  if (!detail || !detail.hasCover || !/^\d{1,12}$/.test(String(detail.id)))
-    return null;
-  const ebook = detail.covers?.ebook || {};
+  if (!detail || !/^\d{1,12}$/.test(String(detail.id))) return null;
+  // The book list says hasCover; the details list the cover itself.
+  const ebook = detail.covers?.ebook;
+  if (detail.hasCover === false || (!ebook && !detail.hasCover)) return null;
   return {
     id: String(detail.id),
     version: String(detail.coverVersion || "1")
       .replace(/[^a-z0-9]/gi, "")
       .slice(0, 12) || "1",
     custom: detail.coverSource === "custom",
-    height: Number(ebook.height) || 0,
+    height: Number(ebook?.height) || 0,
   };
 }
 

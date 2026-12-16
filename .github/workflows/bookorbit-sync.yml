@@ -63,7 +63,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A books.json covers
+          git add -A books.json
+          if [ -d covers ] || git ls-files --error-unmatch covers >/dev/null 2>&1; then git add -A covers; fi
           git commit -m "Preview: sync books.json and covers from BookOrbit"
           git push origin "HEAD:${{ github.ref_name }}"
 
@@ -72,7 +73,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A books.json covers
+          git add -A books.json
+          if [ -d covers ] || git ls-files --error-unmatch covers >/dev/null 2>&1; then git add -A covers; fi
           git commit -m "Sync books from BookOrbit"
           git pull --rebase origin main
           git push origin HEAD:main

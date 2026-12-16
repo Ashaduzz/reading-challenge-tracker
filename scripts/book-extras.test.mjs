@@ -33,9 +33,9 @@ function fakeFetch(routes) {
   return { impl, calls };
 }
 
+// Shaped like BookOrbit's GET /api/v1/books/:id (no hasCover there).
 const detail = (id, extra = {}) => ({
   id,
-  hasCover: true,
   coverSource: "extracted",
   coverVersion: "abc123",
   covers: { ebook: { width: 1600, height: 2400 } },
