@@ -47,7 +47,36 @@
       "author": "Patrick Rothfuss"
     }
   ],
-  "favourites": [],
+  "favourites": [
+    {
+      "title": "Assassin's Fate",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "Fool's Fate",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "Golden Fool",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "Ship of Magic",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "The Mad Ship",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "Ship of Destiny",
+      "author": "Robin Hobb"
+    },
+    {
+      "title": "Assassin's Quest",
+      "author": "Robin Hobb"
+    }
+  ],
   "book_edits": [],
   "added_books": []
 }
