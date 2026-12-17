@@ -136,13 +136,15 @@ test("the BookOrbit sync keeps reviews on books it updates", async () => {
 
 test("books listed as hidden are never synced in", async () => {
   const { isHidden } = await import("./bookorbit-sync.mjs");
-  const { allHidden, loadSettings } = await import("./apply-settings.mjs");
+  const { allHidden, applySettings, loadSettings } = await import("./apply-settings.mjs");
   const raw = JSON.parse(await readFile(new URL("../books.json", import.meta.url), "utf8"));
   const { settings } = await loadSettings(new URL("..", import.meta.url).pathname);
   const hidden = allHidden(raw, settings);
   assert.ok(isHidden({ title: "The Count of Monte Cristo", author: "Alexandre Dumas" }, hidden));
   assert.ok(!isHidden({ title: "The Shadow of the Wind", author: "Carlos Ruiz Zafón" }, hidden));
-  assert.ok(!raw.books.some((b) => isHidden(b, hidden)));
+  // Books hidden in the editor stay in books.json (so unhiding brings them
+  // back) but never reach the built site.
+  assert.ok(!applySettings(raw, settings).books.some((b) => isHidden(b, hidden)));
 });
 
 test("cover files must be saved BookOrbit covers inside the repository", () => {
