@@ -16,7 +16,9 @@ ashadsbooks.site. No server, no database, no npm dependencies.
 - `editor/` + `worker/`: the owner editor page and the Cloudflare Worker that
   serves it behind a GitHub sign-in (GitHub App, allow-listed account ids) and
   saves site-settings.json. Setup is in `worker/README.md`; deployed by
-  `.github/workflows/editor-deploy.yml`.
+  `.github/workflows/editor-deploy.yml`. Live at
+  ashads-books-editor.ashaduzz.workers.dev; `site/edit/index.html` makes
+  ashadsbooks.site/edit forward there (update both if the address changes).
 - `covers.json`: chosen covers that win over automatic ones (matched by title
   and author). Only a custom cover set in BookOrbit beats them.
 - `covers/bookorbit/`: covers the sync downloaded from BookOrbit (it needs the

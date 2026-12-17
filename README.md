@@ -15,7 +15,8 @@ dependencies. The whole site is built from three files in this repository:
 ## The owner editor
 
 The site's owner signs in with GitHub on the editor page (a free Cloudflare
-Worker, see `worker/README.md`) to change the site without touching any
+Worker at https://ashads-books-editor.ashaduzz.workers.dev, also reached from
+https://ashadsbooks.site/edit; see `worker/README.md`) to change the site without touching any
 files: yearly goals, hidden books, a Favourites shelf, reviews, genres,
 rereads, covers and Goodreads links, books added by hand, the title, tagline
 and "about me", the colour theme, and which sections show in which order.
