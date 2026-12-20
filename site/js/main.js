@@ -136,17 +136,21 @@ function bookLabel(book) {
 
 // ------------------------------------------------------------------- shelf
 
+// The year tabs show at the top of the shelf and again beside the numbers,
+// so the switch is always next to what it changes.
 function renderYearTabs(years) {
-  const nav = clear($("#year-tabs"));
-  for (const y of years) {
-    nav.append(
-      h("a", {
-        class: "year-tab",
-        href: `#/year/${y}`,
-        "aria-current": y === currentYear ? "true" : null,
-        text: y,
-      })
-    );
+  for (const nav of document.querySelectorAll(".year-tabs")) {
+    clear(nav);
+    for (const y of years) {
+      nav.append(
+        h("a", {
+          class: "year-tab",
+          href: `#/year/${y}`,
+          "aria-current": y === currentYear ? "true" : null,
+          text: y,
+        })
+      );
+    }
   }
 }
 
@@ -293,7 +297,7 @@ function caption(book, story) {
 // sections. The build bakes the title and theme into the HTML; this repeats
 // them so a stale cached page still matches its data.
 
-const SECTION_IDS = ["shelf", "now", "next", "favourites", "numbers", "reviews", "library"];
+const SECTION_IDS = ["shelf", "numbers", "now", "next", "favourites", "reviews", "library"];
 const sectionWanted = new Map(SECTION_IDS.map((id) => [id, true]));
 
 function applySite(site) {
@@ -624,11 +628,8 @@ function renderReviews() {
   const reviewed = data.books
     .filter((b) => b.review)
     .sort((a, b) => (b.finished || b.started || "").localeCompare(a.finished || a.started || ""));
+  showSection("reviews", reviewed.length > 0);
   const list = clear($("#review-list"));
-  if (!reviewed.length) {
-    list.append(h("li", { class: "empty", text: "No reviews yet. They’ll appear here as I write them." }));
-    return;
-  }
   for (const book of reviewed) {
     list.append(
       reveal(h(
@@ -700,7 +701,11 @@ function libraryBooks() {
 function renderLibrary() {
   const list = libraryBooks();
   const grid = clear($("#library-grid"));
-  $("#library-count").textContent = list.length === data.books.length ? `All ${plural(list.length, "book")}` : `${plural(list.length, "book")} match`;
+  const first = data.books.map(yearOf).filter(Boolean).sort()[0];
+  $("#library-count").textContent =
+    list.length === data.books.length
+      ? `${plural(list.length, "book")}${first ? ` since ${first}` : ""}`
+      : `${plural(list.length, "book")} match`;
   if (!list.length) {
     grid.append(
       h(
@@ -982,7 +987,7 @@ async function start() {
   byId = new Map(data.books.map((b) => [b.id, b]));
 
   applySite(data.site);
-  for (const id of ["shelf", "numbers", "reviews", "library"]) showSection(id);
+  for (const id of ["shelf", "numbers", "library"]) showSection(id);
 
   watchMotion();
   setupDialog();

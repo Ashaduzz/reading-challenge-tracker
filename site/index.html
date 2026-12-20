@@ -27,12 +27,12 @@
         </div>
         <nav id="site-nav" class="site-nav" aria-label="Sections">
           <a href="#shelf">Shelf</a>
+          <a href="#numbers">Numbers</a>
           <a href="#now">Reading now</a>
           <a href="#next" hidden>Up next</a>
           <a href="#favourites" hidden>Favourites</a>
-          <a href="#numbers">Numbers</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#library">Library</a>
+          <a href="#reviews" hidden>Reviews</a>
+          <a href="#library">All books</a>
         </nav>
       </div>
       <div class="scroll-progress" aria-hidden="true"></div>
@@ -49,6 +49,14 @@
         <noscript><p class="noscript">This bookshelf needs JavaScript turned on to show the books.</p></noscript>
       </section>
 
+      <section id="numbers" class="section numbers-section" aria-labelledby="numbers-title">
+        <div class="section-head rule">
+          <h2 id="numbers-title" class="section-title">The year in numbers</h2>
+          <nav class="year-tabs year-tabs-inline" aria-label="Years for the numbers"></nav>
+        </div>
+        <div id="numbers-body" class="numbers-body"></div>
+      </section>
+
       <section id="now" class="section now-section" aria-labelledby="now-title" hidden>
         <h2 id="now-title" class="section-title rule">Reading now</h2>
         <ul id="now-list" class="now-list"></ul>
@@ -60,23 +68,18 @@
       </section>
 
       <section id="favourites" class="section favourites-section" aria-labelledby="favourites-title" hidden>
-        <h2 id="favourites-title" class="section-title rule">Favourites</h2>
+        <h2 id="favourites-title" class="section-title rule">All-time favourites</h2>
         <ol id="favourite-list" class="favourite-list"></ol>
       </section>
 
-      <section id="numbers" class="section numbers-section" aria-labelledby="numbers-title">
-        <h2 id="numbers-title" class="section-title rule">The year in numbers</h2>
-        <div id="numbers-body" class="numbers-body"></div>
-      </section>
-
-      <section id="reviews" class="section reviews-section" aria-labelledby="reviews-title">
+      <section id="reviews" class="section reviews-section" aria-labelledby="reviews-title" hidden>
         <h2 id="reviews-title" class="section-title rule">Reviews</h2>
         <ul id="review-list" class="review-list"></ul>
       </section>
 
       <section id="library" class="section library-section" aria-labelledby="library-title">
-        <div class="library-head rule">
-          <h2 id="library-title" class="section-title">Library</h2>
+        <div class="section-head rule">
+          <h2 id="library-title" class="section-title">All books</h2>
           <p id="library-count" class="library-count" aria-live="polite"></p>
         </div>
         <form id="library-form" class="filters" role="search">
