@@ -1075,7 +1075,8 @@
       "cover_url": "https://covers.openlibrary.org/b/id/111128-L.jpg",
       "bookorbit_id": 167,
       "goodreads_url": "https://www.goodreads.com/book/show/254958398",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "date_started": "2026-01-01"
     },
     {
       "title": "Ariel",
@@ -1089,7 +1090,8 @@
       "bookorbit_id": 238,
       "goodreads_url": "https://www.goodreads.com/book/show/14739035",
       "cover_file": "covers/bookorbit/238-61d0b44e9057.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "date_started": "2025-04-26"
     },
     {
       "title": "East of Eden",
@@ -1178,7 +1180,8 @@
       "bookorbit_id": 211,
       "goodreads_url": "https://www.goodreads.com/book/show/34303350",
       "cover_file": "covers/bookorbit/211-f5281a8f969e.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "date_started": "2026-01-18"
     },
     {
       "title": "The Grapes of Wrath",
@@ -1192,7 +1195,8 @@
       "cover_url": "https://covers.openlibrary.org/b/id/14813527-L.jpg",
       "bookorbit_id": 165,
       "goodreads_url": "https://www.goodreads.com/book/show/18114322",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "date_started": "2025-02-10"
     },
     {
       "title": "The Lion, the Witch and the Wardrobe",
