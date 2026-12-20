@@ -126,8 +126,15 @@ function reveal(el) {
   return el;
 }
 
+function seriesText(book) {
+  const name = typeof book.series?.name === "string" ? book.series.name : "";
+  if (!name) return "";
+  return Number.isInteger(book.series.n) ? `${name}, book ${book.series.n}` : name;
+}
+
 function bookLabel(book) {
   const bits = [`${book.title} by ${book.author}`];
+  if (seriesText(book)) bits.push(seriesText(book));
   if (book.status === "reading") bits.push("reading now");
   if (book.rating != null) bits.push(`rated ${ratingText(book.rating)} of 5`);
   if (book.finished) bits.push(`finished ${formatDay(book.finished)}`);
@@ -190,6 +197,14 @@ function headline(story) {
   return { lines, count };
 }
 
+// The foot of a spine: the book's number in its series, as on a boxed set,
+// or else the author's initial.
+function spineFoot(book) {
+  if (book.volume) return h("span", { class: "spine-foot is-number", "aria-hidden": "true", text: String(book.volume) });
+  const surname = book.author.trim().split(/\s+/).pop() || "";
+  return h("span", { class: "spine-foot", "aria-hidden": "true", text: surname.charAt(0) });
+}
+
 let shelfObserver = null;
 
 function renderShelf(story, { animate }) {
@@ -211,6 +226,7 @@ function renderShelf(story, { animate }) {
           "--hf": book.spineHeight,
           "--cloth": book.cloth,
           "--cloth-dark": book.clothDark,
+          "--len": Math.max(6, book.title.length),
           "--i": i,
         },
         on: {
@@ -219,7 +235,10 @@ function renderShelf(story, { animate }) {
           focus: () => caption(book),
         },
       },
-      h("span", { class: "spine-title", text: book.title })
+      h("span", { class: "spine-band", "aria-hidden": "true" }),
+      h("span", { class: "spine-title", text: book.title }),
+      spineFoot(book),
+      h("span", { class: "spine-band spine-band-foot", "aria-hidden": "true" })
     );
     shelf.append(h("li", { class: "slot" }, spine));
     if (story.goal && i + 1 === story.goal && story.books.length > story.goal) shelf.append(goalMark(story, i + 1));
@@ -783,6 +802,7 @@ function fillDialog(book) {
       { class: "dialog-info" },
       h("h2", { class: "dialog-title", id: "dialog-title" }, h("cite", { text: book.title })),
       h("p", { class: "dialog-author", text: book.author }),
+      seriesText(book) ? h("p", { class: "dialog-series", text: seriesText(book) }) : null,
       h(
         "div",
         { class: "dialog-rating" },
@@ -982,8 +1002,9 @@ async function start() {
     return;
   }
   data.goals = data.goals && typeof data.goals === "object" ? data.goals : {};
-  assignCloth(data.books);
-  if (Array.isArray(data.upNext)) assignCloth(data.upNext);
+  if (!Array.isArray(data.upNext)) data.upNext = [];
+  // Together, so a series on the shelf and in Up next keeps one colour.
+  assignCloth([...data.books, ...data.upNext]);
   byId = new Map(data.books.map((b) => [b.id, b]));
 
   applySite(data.site);
