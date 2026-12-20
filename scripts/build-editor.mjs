@@ -18,6 +18,10 @@ export async function buildEditor() {
     await cp(path.join(root, "editor", file), path.join(out, file));
   await cp(path.join(root, "site", "js", "dom.js"), path.join(out, "dom.js"));
   await cp(path.join(root, "site", "favicon.svg"), path.join(out, "favicon.svg"));
+  // The site's Literata, for headings, so the editor looks like the site.
+  await mkdir(path.join(out, "fonts"), { recursive: true });
+  for (const file of ["literata-latin-opsz-normal.woff2", "literata-latin-opsz-italic.woff2", "OFL.txt"])
+    await cp(path.join(root, "site", "fonts", file), path.join(out, "fonts", file));
   await writeFile(path.join(out, "robots.txt"), "User-agent: *\nDisallow: /\n");
   // Served as .js so every host sends them with a JavaScript content type.
   const settings = (await readFile(path.join(root, "scripts", "site-settings.mjs"), "utf8")).replace(
