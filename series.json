@@ -1,0 +1,82 @@
+{
+  "_about": "Which books belong to a series, for the matching spines on the shelf. Books are matched by title and author like covers.json. n is the book's number in the series; leave it out for in-between books (novellas, companions), which get the set's colour but no number.",
+  "series": [
+    { "name": "The Stormlight Archive", "author": "Brandon Sanderson", "books": [
+      { "title": "The Way of Kings", "n": 1 },
+      { "title": "Words of Radiance", "n": 2 },
+      { "title": "Edgedancer" },
+      { "title": "Oathbringer", "n": 3 },
+      { "title": "Dawnshard" },
+      { "title": "Rhythm of War", "n": 4 },
+      { "title": "Wind and Truth", "n": 5 }
+    ] },
+    { "name": "Mistborn", "author": "Brandon Sanderson", "books": [
+      { "title": "The Final Empire", "n": 1 },
+      { "title": "The Well of Ascension", "n": 2 },
+      { "title": "The Hero of Ages", "n": 3 },
+      { "title": "Mistborn: Secret History" },
+      { "title": "The Alloy of Law", "n": 4 },
+      { "title": "Shadows of Self", "n": 5 },
+      { "title": "The Bands of Mourning", "n": 6 },
+      { "title": "The Lost Metal", "n": 7 }
+    ] },
+    { "name": "A Song of Ice and Fire", "author": "George R.R. Martin", "books": [
+      { "title": "A Game of Thrones", "n": 1 },
+      { "title": "A Clash of Kings", "n": 2 },
+      { "title": "A Storm of Swords", "n": 3 },
+      { "title": "A Feast for Crows", "n": 4 },
+      { "title": "A Dance with Dragons", "n": 5 },
+      { "title": "A Knight of the Seven Kingdoms" },
+      { "title": "Fire & Blood" }
+    ] },
+    { "name": "The Farseer Trilogy", "author": "Robin Hobb", "books": [
+      { "title": "Assassin's Apprentice", "n": 1 },
+      { "title": "Royal Assassin", "n": 2 },
+      { "title": "Assassin's Quest", "n": 3 }
+    ] },
+    { "name": "The Liveship Traders", "author": "Robin Hobb", "books": [
+      { "title": "Ship of Magic", "n": 1 },
+      { "title": "The Mad Ship", "n": 2 },
+      { "title": "Ship of Destiny", "n": 3 }
+    ] },
+    { "name": "The Tawny Man", "author": "Robin Hobb", "books": [
+      { "title": "Fool's Errand", "n": 1 },
+      { "title": "Golden Fool", "n": 2 },
+      { "title": "Fool's Fate", "n": 3 }
+    ] },
+    { "name": "The Rain Wild Chronicles", "author": "Robin Hobb", "books": [
+      { "title": "Dragon Keeper", "n": 1 },
+      { "title": "Dragon Haven", "n": 2 },
+      { "title": "City of Dragons", "n": 3 },
+      { "title": "Blood of Dragons", "n": 4 }
+    ] },
+    { "name": "Fitz and the Fool", "author": "Robin Hobb", "books": [
+      { "title": "Fool's Assassin", "n": 1 },
+      { "title": "Fool's Quest", "n": 2 },
+      { "title": "Assassin's Fate", "n": 3 }
+    ] },
+    { "name": "Dune", "author": "Frank Herbert", "books": [
+      { "title": "Dune", "n": 1 },
+      { "title": "Dune Messiah", "n": 2 },
+      { "title": "Children of Dune", "n": 3 }
+    ] },
+    { "name": "The Chronicles of Narnia", "author": "C.S. Lewis", "books": [
+      { "title": "The Lion, the Witch and the Wardrobe", "n": 1 },
+      { "title": "Prince Caspian", "n": 2 },
+      { "title": "The Voyage of the Dawn Treader", "n": 3 },
+      { "title": "The Silver Chair", "n": 4 }
+    ] },
+    { "name": "The Lord of the Rings", "author": "J.R.R. Tolkien", "books": [
+      { "title": "The Fellowship of the Ring", "n": 1 },
+      { "title": "The Two Towers", "n": 2 }
+    ] },
+    { "name": "Red Rising", "author": "Pierce Brown", "books": [
+      { "title": "Red Rising", "n": 1 },
+      { "title": "Morning Star", "n": 3 }
+    ] },
+    { "name": "Empire of the Vampire", "author": "Jay Kristoff", "books": [
+      { "title": "Empire of the Vampire", "n": 1 },
+      { "title": "Empire of the Dawn", "n": 3 }
+    ] }
+  ]
+}

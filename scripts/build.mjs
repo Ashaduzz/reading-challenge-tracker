@@ -6,6 +6,7 @@
 //   2. Downloads each cover once and serves it from this site, so visitors'
 //      browsers never contact another server. Covers are cached in
 //      .cache/covers between builds.
+//      Series from series.json are added to the books they list.
 //   3. Copies site/ (HTML, CSS, JS, fonts) into dist/.
 //
 // Usage: node scripts/build.mjs        (from the repository root)
@@ -22,6 +23,7 @@ import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
 import { imageInfo } from "./image-info.mjs";
 import { applySettings, bakeIntoHtml, loadSettings, siteBlock } from "./apply-settings.mjs";
 import { normalizeLibrary, normalizeUpNext } from "./site-data.mjs";
+import { applySeries, loadSeries } from "./series.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -124,6 +126,9 @@ async function main() {
   });
   const { books, goals, warnings } = normalizeLibrary({ ...raw, books: merged.books, goals: merged.goals });
   const { upNext, warnings: upNextWarnings } = normalizeUpNext(merged.upNext, settings.up_next_count);
+  const series = await loadSeries(root);
+  applySeries(books, series);
+  applySeries(upNext, series);
   for (const w of [...settingWarnings, ...merged.warnings, ...warnings, ...upNextWarnings]) console.warn(`warning: ${w}`);
 
   await rm(dist, { recursive: true, force: true });

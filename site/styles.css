@@ -495,33 +495,84 @@ img {
   align-items: flex-end;
 }
 
+/* Each spine is dressed like a cloth binding: two thin foil bands at the
+   top and the foot, the title in the book font, and at the foot the book's
+   number in its series (a matching set) or the author's initial. */
 .spine {
   position: relative;
+  container-type: size;
   width: var(--w);
   height: calc(var(--book) * var(--hf));
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  overflow: hidden;
   border-radius: 2px 2px 0 0;
   background: var(--cloth);
   box-shadow:
-    inset 1px 0 0 rgb(255 255 255 / 0.14),
-    inset -2px 0 0 rgb(0 0 0 / 0.16);
+    inset 2px 0 0 rgb(255 255 255 / 0.12),
+    inset -3px 0 0 rgb(0 0 0 / 0.22);
   color: var(--spine-text);
   transition: transform 0.25s var(--ease);
 }
 
+.spine-band {
+  flex: none;
+  width: 100%;
+  height: 5px;
+  margin-top: 9px;
+  border-block: 1px solid rgb(255 255 255 / 0.42);
+}
+
+.spine-band-foot {
+  position: absolute;
+  bottom: 6px;
+  margin: 0;
+}
+
+/* The title shrinks to fit the spine's height, within reason. */
 .spine-title {
-  max-height: calc(100% - 20px);
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 7px 0 6px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   writing-mode: vertical-rl;
-  font-family: var(--sans);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--serif);
+  font-size: clamp(9px, calc((100cqh - 54px) / (var(--len) * 0.55)), min(11.5px, calc(100cqw - 5px)));
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1;
+}
+
+.spine-foot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: min(16px, calc(100cqw - 4px));
+  height: 16px;
+  margin-bottom: 17px;
+  border-top: 1px solid rgb(255 255 255 / 0.42);
+  font-family: var(--serif);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.spine-foot.is-number {
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  opacity: 1;
+}
+
+@container (max-width: 17px) {
+  .spine-foot,
+  .spine-foot.is-number {
+    border: 0;
+    font-size: 9px;
+  }
 }
 
 .spine:hover,
@@ -896,11 +947,29 @@ button:focus-visible > .cover {
   justify-content: center;
 }
 
+/* A book lying on its side: the same foil bands, near each end. */
 .brick {
+  --foil: rgb(255 255 255 / 0.42);
   width: var(--len);
   height: 18px;
   border-radius: 2px;
-  background: var(--cloth);
+  background:
+    linear-gradient(
+      to right,
+      transparent 5px,
+      var(--foil) 5px 6px,
+      transparent 6px 8px,
+      var(--foil) 8px 9px,
+      transparent 9px calc(100% - 9px),
+      var(--foil) calc(100% - 9px) calc(100% - 8px),
+      transparent calc(100% - 8px) calc(100% - 6px),
+      var(--foil) calc(100% - 6px) calc(100% - 5px),
+      transparent calc(100% - 5px)
+    ),
+    var(--cloth);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.12),
+    inset 0 -2px 0 rgb(0 0 0 / 0.2);
   transition: transform 0.2s var(--ease);
 }
 
@@ -1349,6 +1418,13 @@ button:focus-visible > .cover {
   font-size: var(--step-1);
 }
 
+.dialog-series {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+}
+
 .dialog-rating {
   margin-top: 20px;
   display: flex;
@@ -1628,8 +1704,31 @@ button:focus-visible > .cover {
     width: calc(var(--w) * 0.72);
   }
 
+  /* Short spines on a phone: tighter bands, and only series numbers at the
+     foot, so the titles have room. */
+  .spine-band {
+    margin-top: 6px;
+  }
+
+  .spine-band-foot {
+    bottom: 4px;
+  }
+
   .spine-title {
-    font-size: 9px;
+    padding: 5px 0 4px;
+    font-size: clamp(8px, calc((100cqh - 34px) / (var(--len) * 0.55)), min(11px, calc(100cqw - 4px)));
+  }
+
+  .spine-foot {
+    margin-bottom: 12px;
+  }
+
+  .spine-foot:not(.is-number) {
+    display: none;
+  }
+
+  .spine:not(:has(.is-number)) .spine-title {
+    margin-bottom: 12px;
   }
 
   .slot-empty .ghost {

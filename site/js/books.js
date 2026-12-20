@@ -108,9 +108,12 @@ export function yearNumbers(books) {
   return out;
 }
 
-// Jewel-toned bookcloth. Authors are given colours in order of how many of their
-// books are on the shelf, so the biggest sets never share a colour; each
-// title then shifts the shade a little, like a matched set from one binder.
+// Jewel-toned bookcloth. A series with two or more books here is bound as a
+// matching set: one colour, and its number at the foot of each spine. Other
+// books take their author's colour, each title shifting the shade a little.
+// Colours go out in reading order, each new set or author taking the colour
+// used least that none of the last few did, so books side by side on a
+// shelf differ.
 const CLOTH = [
   [222, 52, 33], // sapphire
   [350, 56, 31], // garnet
@@ -124,6 +127,8 @@ const CLOTH = [
   [14, 54, 33], // rust
   [252, 20, 37], // dusk violet
   [122, 28, 25], // forest
+  [300, 26, 29], // plum
+  [204, 22, 33], // slate
 ];
 
 function hash(text) {
@@ -135,16 +140,48 @@ function hash(text) {
   return h >>> 0;
 }
 
+const seriesName = (b) => (typeof b.series?.name === "string" && b.series.name ? b.series.name : "");
+
 export function assignCloth(books) {
-  const counts = new Map();
-  for (const b of books) counts.set(b.author, (counts.get(b.author) || 0) + 1);
-  const order = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const byAuthor = new Map(order.map(([name], i) => [name, CLOTH[i % CLOTH.length]]));
+  const inSeries = new Map();
   for (const b of books) {
-    const [hue, sat, light] = byAuthor.get(b.author);
+    const name = seriesName(b);
+    if (name) inSeries.set(name, (inSeries.get(name) || 0) + 1);
+  }
+  const groupOf = (b) => {
+    const name = seriesName(b);
+    return name && inSeries.get(name) > 1 ? `series:${name}` : `author:${b.author}`;
+  };
+  const when = (b) => b.finished || b.started || "9999";
+  const inOrder = [...books].sort((a, b) => when(a).localeCompare(when(b)) || a.title.localeCompare(b.title));
+  const byGroup = new Map();
+  const uses = CLOTH.map(() => 0);
+  const recent = [];
+  for (const b of inOrder) {
+    const group = groupOf(b);
+    if (!byGroup.has(group)) {
+      let pick = -1;
+      CLOTH.forEach((_, i) => {
+        if (recent.includes(i)) return;
+        if (pick < 0 || uses[i] < uses[pick]) pick = i;
+      });
+      byGroup.set(group, pick);
+      uses[pick] += 1;
+    }
+    const i = byGroup.get(group);
+    if (recent[recent.length - 1] !== i) {
+      recent.push(i);
+      if (recent.length > 5) recent.shift();
+    }
+  }
+  for (const b of books) {
+    const group = groupOf(b);
+    const set = group.startsWith("series:");
+    const [hue, sat, light] = CLOTH[byGroup.get(group)];
     const k = hash(b.title);
-    const l = light + ((k % 9) - 4) * 1.1;
-    const hh = hue + (((k >> 4) % 7) - 3) * 2;
+    const l = set ? light : light + ((k % 9) - 4) * 1.1;
+    const hh = set ? hue : hue + (((k >> 4) % 7) - 3) * 2;
+    b.volume = set && Number.isInteger(b.series.n) && b.series.n > 0 ? b.series.n : null;
     b.cloth = `hsl(${hh} ${sat}% ${l}%)`;
     b.clothDark = `hsl(${hh} ${sat}% ${Math.max(l - 9, 8)}%)`;
     // Spine shape: thickness from page count, a little height variety.
