@@ -1366,5 +1366,97 @@
       "cover_file": "covers/bookorbit/505-8ed6ca4ab2d1.jpg",
       "cover_source": "bookorbit"
     }
+  ],
+  "up_next": [
+    {
+      "title": "Outlander",
+      "author": "Diana Gabaldon",
+      "genre": ["Fiction"],
+      "page_count": 850,
+      "bookorbit_id": 507,
+      "goodreads_url": "https://www.goodreads.com/book/show/10964",
+      "cover_file": "covers/bookorbit/507-10fb3903c827.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "Howl's Moving Castle",
+      "author": "Diana Wynne Jones",
+      "genre": ["Fantasy"],
+      "page_count": 429,
+      "bookorbit_id": 506,
+      "goodreads_url": "https://www.goodreads.com/book/show/2294528",
+      "cover_file": "covers/bookorbit/506-5cb2fcb3c636.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "Cascade Failure",
+      "author": "L.M. Sagas",
+      "genre": ["Science Fiction"],
+      "page_count": 480,
+      "bookorbit_id": 380,
+      "goodreads_url": "https://www.goodreads.com/book/show/127283781",
+      "cover_file": "covers/bookorbit/380-c8d9e46cd9f0.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "The Fellowship of the Ring",
+      "author": "J.R.R. Tolkien",
+      "genre": ["Fantasy"],
+      "page_count": 544,
+      "bookorbit_id": 322,
+      "goodreads_url": "https://www.goodreads.com/book/show/58516058",
+      "cover_file": "covers/bookorbit/322-c2d6c5a22fde.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "Empire of the Dawn",
+      "author": "Jay Kristoff",
+      "genre": ["Fantasy"],
+      "page_count": 800,
+      "bookorbit_id": 302,
+      "goodreads_url": "https://www.goodreads.com/book/show/242403937",
+      "cover_file": "covers/bookorbit/302-0ce1e9ae773e.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "Morning Star",
+      "author": "Pierce Brown",
+      "genre": ["Science Fiction"],
+      "page_count": 526,
+      "bookorbit_id": 254,
+      "goodreads_url": "https://www.goodreads.com/book/show/24685115",
+      "cover_file": "covers/bookorbit/254-2bea864b08de.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "Lonesome Dove",
+      "author": "Larry McMurtry",
+      "genre": ["Classics"],
+      "page_count": 858,
+      "bookorbit_id": 215,
+      "goodreads_url": "https://www.goodreads.com/book/show/249078407",
+      "cover_file": "covers/bookorbit/215-11d5b5017f9e.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "genre": ["Classics"],
+      "page_count": 277,
+      "bookorbit_id": 189,
+      "goodreads_url": "https://www.goodreads.com/book/show/5107",
+      "cover_file": "covers/bookorbit/189-c9fb3b067568.jpg",
+      "cover_source": "bookorbit"
+    },
+    {
+      "title": "On Earth We’re Briefly Gorgeous",
+      "author": "Ocean Vuong",
+      "genre": ["Literary Fiction"],
+      "page_count": 246,
+      "bookorbit_id": 154,
+      "goodreads_url": "https://www.goodreads.com/book/show/41955384",
+      "cover_file": "covers/bookorbit/154-d1fbd8b098c5.jpg",
+      "cover_source": "bookorbit"
+    }
   ]
 }
