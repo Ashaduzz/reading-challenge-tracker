@@ -1095,7 +1095,7 @@
       "title": "East of Eden",
       "author": "John Steinbeck",
       "status": "read",
-      "date_finished": "2024-10-20",
+      "date_finished": "2025-01-14",
       "rating": 5,
       "genre": ["Classics"],
       "page_count": 602,
@@ -1103,13 +1103,14 @@
       "cover_url": "https://covers.openlibrary.org/b/id/9255321-L.jpg",
       "bookorbit_id": 164,
       "goodreads_url": "https://www.goodreads.com/book/show/883438",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "date_started": "2025-01-02"
     },
     {
       "title": "Of Mice and Men",
       "author": "John Steinbeck",
       "status": "read",
-      "date_finished": "2024-11-04",
+      "date_finished": "2025-01-15",
       "rating": 4,
       "genre": ["Classics"],
       "page_count": 112,
@@ -1117,7 +1118,8 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15153601-L.jpg",
       "bookorbit_id": 166,
       "goodreads_url": "https://www.goodreads.com/book/show/44501437",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "date_started": "2025-01-07"
     },
     {
       "title": "Prince Caspian",
@@ -1374,9 +1376,9 @@
       "genre": ["Fiction"],
       "page_count": 850,
       "bookorbit_id": 507,
-      "goodreads_url": "https://www.goodreads.com/book/show/10964",
       "cover_file": "covers/bookorbit/507-10fb3903c827.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/10964"
     },
     {
       "title": "Howl's Moving Castle",
@@ -1384,9 +1386,9 @@
       "genre": ["Fantasy"],
       "page_count": 429,
       "bookorbit_id": 506,
-      "goodreads_url": "https://www.goodreads.com/book/show/2294528",
       "cover_file": "covers/bookorbit/506-5cb2fcb3c636.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/2294528"
     },
     {
       "title": "Cascade Failure",
@@ -1394,9 +1396,9 @@
       "genre": ["Science Fiction"],
       "page_count": 480,
       "bookorbit_id": 380,
-      "goodreads_url": "https://www.goodreads.com/book/show/127283781",
       "cover_file": "covers/bookorbit/380-c8d9e46cd9f0.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/127283781"
     },
     {
       "title": "The Fellowship of the Ring",
@@ -1404,9 +1406,9 @@
       "genre": ["Fantasy"],
       "page_count": 544,
       "bookorbit_id": 322,
-      "goodreads_url": "https://www.goodreads.com/book/show/58516058",
       "cover_file": "covers/bookorbit/322-c2d6c5a22fde.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/58516058"
     },
     {
       "title": "Empire of the Dawn",
@@ -1414,9 +1416,9 @@
       "genre": ["Fantasy"],
       "page_count": 800,
       "bookorbit_id": 302,
-      "goodreads_url": "https://www.goodreads.com/book/show/242403937",
       "cover_file": "covers/bookorbit/302-0ce1e9ae773e.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/242403937"
     },
     {
       "title": "Morning Star",
@@ -1424,9 +1426,9 @@
       "genre": ["Science Fiction"],
       "page_count": 526,
       "bookorbit_id": 254,
-      "goodreads_url": "https://www.goodreads.com/book/show/24685115",
       "cover_file": "covers/bookorbit/254-2bea864b08de.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/24685115"
     },
     {
       "title": "Lonesome Dove",
@@ -1434,9 +1436,9 @@
       "genre": ["Classics"],
       "page_count": 858,
       "bookorbit_id": 215,
-      "goodreads_url": "https://www.goodreads.com/book/show/249078407",
       "cover_file": "covers/bookorbit/215-11d5b5017f9e.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/249078407"
     },
     {
       "title": "The Catcher in the Rye",
@@ -1444,9 +1446,9 @@
       "genre": ["Classics"],
       "page_count": 277,
       "bookorbit_id": 189,
-      "goodreads_url": "https://www.goodreads.com/book/show/5107",
       "cover_file": "covers/bookorbit/189-c9fb3b067568.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/5107"
     },
     {
       "title": "On Earth We’re Briefly Gorgeous",
@@ -1454,9 +1456,9 @@
       "genre": ["Literary Fiction"],
       "page_count": 246,
       "bookorbit_id": 154,
-      "goodreads_url": "https://www.goodreads.com/book/show/41955384",
       "cover_file": "covers/bookorbit/154-d1fbd8b098c5.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "goodreads_url": "https://www.goodreads.com/book/show/41955384"
     }
   ]
 }
