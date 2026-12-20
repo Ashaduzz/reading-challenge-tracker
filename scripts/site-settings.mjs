@@ -32,7 +32,7 @@ import {
 export const SETTINGS_VERSION = 1;
 
 export const THEMES = [
-  { id: "paper", name: "Paper", note: "Light: off-white page, black ink, brick red" },
+  { id: "paper", name: "Paper", note: "Light: white page, black ink, cobalt blue" },
   { id: "midnight", name: "Midnight", note: "Dark: deep indigo with amber" },
   { id: "emerald", name: "Green room", note: "Dark: bottle green with brass" },
   { id: "ember", name: "Fireside", note: "Dark: wine-dark with warm amber" },

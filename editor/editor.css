@@ -411,9 +411,9 @@ input[type="radio"] {
   flex: 1;
 }
 
-.swatch-paper span:nth-child(1) { background: #f6f4ef; }
-.swatch-paper span:nth-child(2) { background: #1c1b19; }
-.swatch-paper span:nth-child(3) { background: #b43a2b; }
+.swatch-paper span:nth-child(1) { background: #ffffff; }
+.swatch-paper span:nth-child(2) { background: #141414; }
+.swatch-paper span:nth-child(3) { background: #2448d8; }
 .swatch-midnight span:nth-child(1) { background: #13152a; }
 .swatch-midnight span:nth-child(2) { background: #edebe5; }
 .swatch-midnight span:nth-child(3) { background: #e4a853; }

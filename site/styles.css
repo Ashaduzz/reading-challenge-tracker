@@ -1,6 +1,6 @@
 /* Ashad's Books
-   A plain, light reading page: warm off-white paper, near-black ink and one
-   brick-red accent. Literata, made for reading books on screens, sets the
+   A plain, light reading page: white paper, black ink and one cobalt
+   accent. Literata, made for reading books on screens, sets the
    text; the system sans sets labels and small print. Things move only as
    they scroll into view, and never when reduced motion is asked for. */
 
@@ -39,15 +39,15 @@
 
 :root {
   color-scheme: light;
-  --bg: #f6f4ef;
-  --surface: #fffefb;
-  --ink: #1c1b19;
-  --ink-2: #5f5c55;
-  --ink-3: rgb(28 27 25 / 0.28);
-  --line: #dfdbd1;
-  --accent: #b43a2b;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #141414;
+  --ink-2: #5c5c5c;
+  --ink-3: rgb(20 20 20 / 0.28);
+  --line: #e3e3e3;
+  --accent: #2448d8;
   --star: #b97a12;
-  --star-empty: rgb(28 27 25 / 0.14);
+  --star-empty: rgb(20 20 20 / 0.13);
   --spine-text: rgb(255 255 255 / 0.92);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 10px 22px -12px rgb(0 0 0 / 0.4);
   --backdrop: rgb(24 22 18 / 0.55);
@@ -70,7 +70,7 @@
 /* ------------------------------------------------------------- themes */
 
 /* Colour themes the owner can pick in the editor (site-settings.json). Only
-   colours change. Paper is the default; the others are dark. */
+   colours change. Paper (white) is the default; the others are dark. */
 [data-theme="midnight"],
 [data-theme="emerald"],
 [data-theme="ember"],
@@ -456,7 +456,6 @@ img {
 }
 
 .count {
-  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
