@@ -1,6 +1,7 @@
 import { $, append, clear, h, svg } from "./dom.js";
 import {
   assignCloth,
+  comparedWithLastYear,
   daysBetween,
   defaultYear,
   formatDay,
@@ -8,6 +9,7 @@ import {
   number,
   plural,
   ratingText,
+  timelineRows,
   todayIso,
   yearNumbers,
   yearOf,
@@ -291,7 +293,7 @@ function caption(book, story) {
 // sections. The build bakes the title and theme into the HTML; this repeats
 // them so a stale cached page still matches its data.
 
-const SECTION_IDS = ["shelf", "now", "favourites", "numbers", "reviews", "library"];
+const SECTION_IDS = ["shelf", "now", "next", "favourites", "numbers", "reviews", "library"];
 const sectionWanted = new Map(SECTION_IDS.map((id) => [id, true]));
 
 function applySite(site) {
@@ -397,6 +399,38 @@ function renderNow() {
   }
 }
 
+// ---------------------------------------------------------------- up next
+
+// Books I want to read next, from BookOrbit. They link to Goodreads.
+function renderUpNext() {
+  const upNext = Array.isArray(data.upNext) ? data.upNext : [];
+  showSection("next", upNext.length > 0);
+  const list = clear($("#next-list"));
+  for (const book of upNext) {
+    const inner = [
+      cover(book),
+      h("cite", { class: "next-title", text: book.title }),
+      h("span", { class: "next-author", text: book.author }),
+    ];
+    list.append(
+      reveal(
+        h(
+          "li",
+          { class: "next" },
+          book.goodreads
+            ? h(
+                "a",
+                { class: "next-link", href: book.goodreads, target: "_blank", rel: "noopener noreferrer external" },
+                inner,
+                h("span", { class: "visually-hidden", text: " on Goodreads (opens in a new tab)" })
+              )
+            : h("div", { class: "next-link" }, inner)
+        )
+      )
+    );
+  }
+}
+
 // ---------------------------------------------------------------- numbers
 
 let numbersObserver = null;
@@ -450,7 +484,8 @@ function renderNumbers(story) {
 
   // The headline figures, which count up as they scroll into view.
   const stats = h("dl", { class: "stats" });
-  const stat = (label, value, decimals = 0) =>
+  const vs = comparedWithLastYear(data, story, today) || {};
+  const stat = (label, value, note, decimals = 0) =>
     stats.append(
       reveal(
         h(
@@ -461,14 +496,15 @@ function renderNumbers(story) {
             class: "stat-value",
             text: decimals ? value.toFixed(decimals) : number(value),
             dataset: moving() ? { countTo: value, decimals } : null,
-          })
+          }),
+          note ? h("dd", { class: "stat-note", text: note }) : null
         )
       )
     );
-  stat(story.count === 1 ? "Book finished" : "Books finished", story.count);
-  stat("Pages read", n.pages);
-  if (n.averageRating != null) stat("Average rating", n.averageRating, 2);
-  if (n.averageDays != null) stat("Days per book", n.averageDays, 1);
+  stat(story.count === 1 ? "Book finished" : "Books finished", story.count, vs.books);
+  stat("Pages read", n.pages, vs.pages);
+  if (n.averageRating != null) stat("Average rating", n.averageRating, vs.rating, 2);
+  if (n.averageDays != null) stat("Days per book", n.averageDays, vs.days, 1);
 
   const ledger = h("dl", { class: "ledger" });
   const entry = (label, value, note) =>
@@ -504,7 +540,8 @@ function renderNumbers(story) {
         ledger.childElementCount ? reveal(ledger) : null,
         reveal(h("div", null, h("h3", { class: "side-title", text: "By genre" }), genres))
       )
-    )
+    ),
+    timeline(story)
   );
 
   numbersObserver?.disconnect();
@@ -521,6 +558,64 @@ function renderNumbers(story) {
     );
     numbersObserver.observe(months);
   }
+}
+
+// The year as bars: each book from the day I started it to the day I
+// finished it, so books read side by side overlap. Rows grow in from the
+// left as they scroll into view.
+function timeline(story) {
+  const rows = timelineRows(data, story.year, today);
+  if (!rows.length) return null;
+  const list = h("ol", { class: "timeline", "aria-label": `Books read in ${story.year}, from start to finish` });
+  const months = h(
+    "div",
+    { class: "tl-months", "aria-hidden": "true" },
+    Array.from({ length: 12 }, (_, m) =>
+      h("span", null, h("span", { class: "m-long", text: monthName(m) }), h("span", { class: "m-short", text: monthName(m)[0] }))
+    )
+  );
+  const span = (r) =>
+    r.book.started
+      ? `${formatDay(r.book.started, { year: r.clipped })} to ${r.open ? "now" : formatDay(r.book.finished, { year: false })}`
+      : `finished ${formatDay(r.book.finished, { year: false })}`;
+  rows.forEach((r, i) => {
+    list.append(
+      reveal(
+        h(
+          "li",
+          { class: "tl-row" },
+          h("span", { class: "tl-title", text: r.book.title }),
+          h(
+            "span",
+            { class: "tl-track" },
+            h("button", {
+              type: "button",
+              class: ["tl-bar", r.clipped && "is-clipped", r.open && "is-open"],
+              "aria-label": `${r.book.title}, ${span(r)}`,
+              title: `${r.book.title}: ${span(r)}`,
+              style: { "--from": r.from, "--to": r.to, "--cloth": r.book.cloth, "--r": i % 12 },
+              on: { click: (e) => openBook(r.book, { list: rows.map((x) => x.book), from: e.currentTarget }) },
+            })
+          )
+        )
+      )
+    );
+  });
+  const todayMark =
+    story.state === "current"
+      ? h("span", {
+          class: "tl-today",
+          "aria-hidden": "true",
+          style: { "--at": (daysBetween(`${story.year}-01-01`, today) + 0.5) / (daysBetween(`${story.year}-01-01`, `${Number(story.year) + 1}-01-01`)) },
+        })
+      : null;
+  return h(
+    "figure",
+    { class: "timeline-figure" },
+    reveal(h("h3", { class: "side-title", text: "When I read them" })),
+    h("div", { class: "tl-frame" }, months, list, todayMark),
+    h("figcaption", { text: "Each bar runs from the day I started a book to the day I finished it. Select one to open the book." })
+  );
 }
 
 // ---------------------------------------------------------------- reviews
@@ -883,6 +978,7 @@ async function start() {
   }
   data.goals = data.goals && typeof data.goals === "object" ? data.goals : {};
   assignCloth(data.books);
+  if (Array.isArray(data.upNext)) assignCloth(data.upNext);
   byId = new Map(data.books.map((b) => [b.id, b]));
 
   applySite(data.site);
@@ -894,6 +990,7 @@ async function start() {
   watchScroll();
   for (const el of document.querySelectorAll(".rule")) reveal(el);
   renderNow();
+  renderUpNext();
   renderFavourites();
   renderReviews();
   renderLibrary();

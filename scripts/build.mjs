@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import { applyCoverOverrides, loadCoverOverrides } from "./cover-overrides.mjs";
 import { imageInfo } from "./image-info.mjs";
 import { applySettings, bakeIntoHtml, loadSettings, siteBlock } from "./apply-settings.mjs";
-import { normalizeLibrary } from "./site-data.mjs";
+import { normalizeLibrary, normalizeUpNext } from "./site-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -123,7 +123,8 @@ async function main() {
     applyCovers: (list) => applyCoverOverrides(list, covers),
   });
   const { books, goals, warnings } = normalizeLibrary({ ...raw, books: merged.books, goals: merged.goals });
-  for (const w of [...settingWarnings, ...merged.warnings, ...warnings]) console.warn(`warning: ${w}`);
+  const { upNext, warnings: upNextWarnings } = normalizeUpNext(merged.upNext, settings.up_next_count);
+  for (const w of [...settingWarnings, ...merged.warnings, ...warnings, ...upNextWarnings]) console.warn(`warning: ${w}`);
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(path.join(dist, "covers"), { recursive: true });
@@ -131,7 +132,7 @@ async function main() {
   await cp(path.join(root, "site"), dist, { recursive: true });
 
   const tally = {};
-  const queue = [...books];
+  const queue = [...books, ...upNext];
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
       while (queue.length) {
@@ -143,7 +144,7 @@ async function main() {
   );
 
   const name = typeof raw.name === "string" ? raw.name.slice(0, 80) : "";
-  const data = { name, generatedAt: new Date().toISOString(), site: siteBlock(settings), goals, books };
+  const data = { name, generatedAt: new Date().toISOString(), site: siteBlock(settings), goals, books, upNext };
   await writeFile(path.join(dist, "data.json"), `${JSON.stringify(data)}\n`);
   for (const page of ["index.html", "404.html"]) {
     const file = path.join(dist, page);
@@ -155,7 +156,7 @@ async function main() {
   await writeFile(path.join(dist, "404.html"), notFound);
 
   console.log(
-    `Built dist/ with ${books.length} books. Covers: ${Object.entries(tally)
+    `Built dist/ with ${books.length} books and ${upNext.length} up next. Covers: ${Object.entries(tally)
       .map(([k, v]) => `${v} ${k}`)
       .join(", ")}.`
   );

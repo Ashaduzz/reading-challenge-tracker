@@ -8,6 +8,7 @@ import {
   sameBook,
   toLocalDate,
   toSiteBook,
+  upNextFrom,
 } from "./bookorbit-sync.mjs";
 
 const opts = { today: "2026-12-01", timeZone: "America/Edmonton" };
@@ -508,4 +509,24 @@ test("books BookOrbit has under another status are linked for covers and links",
   assert.deepEqual(linked.map((b) => b.title), ["Cytonic"]);
   assert.equal(books[0].bookorbit_id, 5);
   assert.equal(books[1].bookorbit_id, undefined);
+});
+
+test("up next takes want-to-read books, newest added first, and skips the rest", () => {
+  const items = [
+    orbit("Piranesi", ["Susanna Clarke"], { status: "want_to_read" }, { id: 1, addedAt: "2026-11-01T10:00:00Z", pageCount: 272 }),
+    orbit("The Hobbit", ["J.R.R. Tolkien"], { status: "want_to_read" }, { id: 2, addedAt: "2026-12-01T10:00:00Z" }),
+    orbit("Dune", ["Frank Herbert"], { status: "want_to_read" }, { id: 3, addedAt: "2026-12-05T10:00:00Z" }),
+    orbit("Secret Book", ["Someone Else"], { status: "want_to_read" }, { id: 4 }),
+    orbit("Read One", ["A. Writer"], { status: "read" }, { id: 5 }),
+    orbit("Unread One", ["A. Writer"], { status: "unread" }, { id: 6 }),
+  ];
+  const list = upNextFrom(items, {
+    siteBooks: [{ title: "Dune", author: "Frank Herbert" }],
+    hidden: [{ title: "Secret Book", author: "Someone Else" }],
+    previous: [{ title: "Piranesi", author: "Susanna Clarke", bookorbit_id: 1, cover_url: "https://covers.openlibrary.org/b/id/1-L.jpg" }],
+  });
+  assert.deepEqual(list.map((b) => b.title), ["The Hobbit", "Piranesi"]);
+  assert.equal(list[1].page_count, 272);
+  assert.equal(list[1].cover_url, "https://covers.openlibrary.org/b/id/1-L.jpg");
+  assert.equal(upNextFrom(items, { limit: 1 }).length, 1);
 });

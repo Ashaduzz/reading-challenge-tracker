@@ -40,7 +40,7 @@ test("unknown keys, themes and sections are dropped and text is cleaned", () => 
   assert.equal(settings.theme, "paper");
   assert.ok(warnings.some((w) => w.startsWith("theme")));
   // Listed sections first, in order, then the rest where they usually go.
-  assert.deepEqual(settings.sections.map((s) => s.id), ["library", "shelf", "now", "favourites", "numbers", "reviews"]);
+  assert.deepEqual(settings.sections.map((s) => s.id), ["library", "shelf", "now", "next", "favourites", "numbers", "reviews"]);
   assert.equal(settings.sections.find((s) => s.id === "shelf").show, false);
   assert.equal(settings.sections.length, SECTIONS.length);
 });

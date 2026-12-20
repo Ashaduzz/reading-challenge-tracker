@@ -811,6 +811,14 @@ button:focus-visible > .cover {
   font-variant-numeric: tabular-nums;
 }
 
+.stat-note {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
 .numbers-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -969,6 +977,144 @@ button:focus-visible > .cover {
   text-align: right;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
+}
+
+/* The year as bars, one row per book, from start to finish. */
+.timeline-figure {
+  margin-top: clamp(56px, 8vw, 88px);
+}
+
+.timeline-figure figcaption {
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+}
+
+.tl-frame {
+  --label: clamp(110px, 22%, 240px);
+  --gap: 16px;
+  position: relative;
+}
+
+.tl-months,
+.tl-row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+.tl-months {
+  grid-template-columns: calc(var(--label) + var(--gap)) repeat(12, minmax(0, 1fr));
+  column-gap: 0;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+}
+
+.tl-months > span:first-child {
+  grid-column: 2;
+}
+
+.m-short {
+  display: none;
+}
+
+.timeline {
+  border-bottom: 2px solid var(--ink);
+}
+
+.tl-row {
+  align-items: center;
+}
+
+.tl-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+/* Faint month lines behind the bars. */
+.tl-track {
+  position: relative;
+  height: 22px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 12));
+}
+
+.tl-bar {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: calc(var(--from) * 100%);
+  width: max(4px, calc((var(--to) - var(--from)) * 100%));
+  border-radius: 2px;
+  background: var(--cloth);
+  transform-origin: left;
+}
+
+.tl-bar.is-clipped {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Still being read: the end fades out at today. */
+.tl-bar.is-open {
+  mask-image: linear-gradient(to right, #000 60%, transparent);
+}
+
+.tl-bar:hover,
+.tl-bar:focus-visible {
+  top: 3px;
+  bottom: 3px;
+}
+
+.tl-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--label) + var(--gap) + (100% - var(--label) - var(--gap)) * var(--at));
+  border-left: 1px dashed var(--accent);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------- up next */
+
+.next-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 36px 24px;
+}
+
+.next-list .cover {
+  aspect-ratio: 2 / 3;
+  margin-bottom: 12px;
+}
+
+.next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.next-link:hover .cover,
+.next-link:focus-visible .cover {
+  transform: translateY(-4px);
+}
+
+.next-title {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.next-author {
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: var(--step--1);
 }
 
 /* --------------------------------------------------------------- reviews */
@@ -1343,6 +1489,15 @@ button:focus-visible > .cover {
     transform: scaleX(0);
   }
 
+  /* Timeline bars grow from their start date. */
+  .motion .tl-row[data-reveal] .tl-bar {
+    transition: transform 0.8s var(--ease) calc(var(--delay, 0ms) + 0.1s);
+  }
+
+  .motion .tl-row[data-reveal]:not(.is-in) .tl-bar {
+    transform: scaleX(0);
+  }
+
   /* The year's books go up on the shelf one after another once the shelf
      is in view. `backwards` hands the transform back so hover still works. */
   .motion .bookcase.is-waiting .slot > * {
@@ -1527,6 +1682,24 @@ button:focus-visible > .cover {
   .ledger-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
+  }
+
+  .tl-frame {
+    --label: 92px;
+    --gap: 8px;
+  }
+
+  .m-long {
+    display: none;
+  }
+
+  .m-short {
+    display: inline;
+  }
+
+  .next-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 14px;
   }
 
   .dialog-body {

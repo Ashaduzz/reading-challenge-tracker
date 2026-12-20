@@ -152,3 +152,70 @@ export function assignCloth(books) {
     b.spineHeight = 0.8 + ((k >> 8) % 21) / 100;
   }
 }
+
+// How the year compares with the one before, as short notes for the
+// numbers. The current year is compared with the same date last year, so a
+// half-finished year isn't set against a whole one. Null when last year has
+// no books.
+export function comparedWithLastYear(data, story, today) {
+  if (story.state === "future" || !story.count) return null;
+  const last = String(Number(story.year) - 1);
+  let before = data.books.filter((b) => yearOf(b) === last);
+  const soFar = story.state === "current";
+  if (soFar) before = before.filter((b) => b.finished.slice(5) <= today.slice(5));
+  const whole = data.books.filter((b) => yearOf(b) === last);
+  // A year with only a handful of books logged is too small to compare with.
+  if (!before.length || whole.length < 5) return null;
+  const now = yearNumbers(story.books);
+  const then = yearNumbers(before);
+  const thenWhole = yearNumbers(whole);
+  const when = soFar ? `by this date in ${last}` : `in ${last}`;
+
+  const more = (diff, unit) =>
+    diff === 0 ? `Same as ${when}` : `${plural(Math.abs(diff), unit)} ${diff > 0 ? "more" : "fewer"} than ${when}`;
+  const share = (a, b) => {
+    if (!b) return null;
+    const pct = Math.round(((a - b) / b) * 100);
+    return pct === 0 ? `About the same as ${when}` : `${Math.abs(pct)}% ${pct > 0 ? "more" : "fewer"} than ${when}`;
+  };
+  const moved = (a, b, digits) => {
+    if (a == null || b == null) return null;
+    const x = a.toFixed(digits);
+    const y = b.toFixed(digits);
+    return x === y ? `Same as ${last}` : `${Number(x) > Number(y) ? "Up" : "Down"} from ${y} in ${last}`;
+  };
+  return {
+    books: more(story.count - before.length, "book"),
+    pages: share(now.pages, then.pages),
+    rating: moved(now.averageRating, thenWhole.averageRating, 2),
+    days: moved(now.averageDays, thenWhole.averageDays, 1),
+  };
+}
+
+// One row per book read during the year: where its bar starts and ends, as
+// fractions of the year (clipped to the year), oldest start first. Books
+// still being read run to today; a book with no start date is a single day.
+export function timelineRows(data, year, today) {
+  const start = parseDay(`${year}-01-01`);
+  const end = parseDay(`${Number(year) + 1}-01-01`);
+  const span = end - start;
+  const at = (iso) => Math.min(1, Math.max(0, (parseDay(iso) - start) / span));
+  const rows = [];
+  for (const book of data.books) {
+    const to = book.status === "reading" ? today : book.finished;
+    if (!to) continue;
+    const from = book.started || to;
+    if (from.slice(0, 4) > year || to.slice(0, 4) < year) continue;
+    if (book.status === "read" && yearOf(book) !== year) continue;
+    rows.push({
+      book,
+      from: at(from),
+      to: Math.max(at(from) + 1 / 365, Math.min(1, (parseDay(to) - start + 86400000) / span)),
+      clipped: from < `${year}-01-01`,
+      open: book.status === "reading",
+      startIso: from,
+    });
+  }
+  rows.sort((a, b) => a.startIso.localeCompare(b.startIso) || a.to - b.to);
+  return rows;
+}

@@ -16,6 +16,10 @@
       "show": true
     },
     {
+      "id": "next",
+      "show": true
+    },
+    {
       "id": "favourites",
       "show": true
     },
@@ -32,6 +36,7 @@
       "show": true
     }
   ],
+  "up_next_count": 6,
   "goals": {
     "2025": 30,
     "2026": 50,

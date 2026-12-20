@@ -26,6 +26,12 @@
 //     the owner editor writes) are never added
 //   - fields BookOrbit doesn't know about (reread, genre...) are kept
 //
+// Up next: books marked "want to read" in BookOrbit fill books.json's
+// "up_next" list (newest added first, at most UP_NEXT_LIMIT), which the site
+// shows as a short to-read shelf. BookOrbit is the only source for this list,
+// so it is rebuilt on every run; hidden books and books already on the site
+// are left out.
+//
 // Usage (from the repository root):
 //   BOOKORBIT_API_KEY=... node scripts/bookorbit-sync.mjs [--dry-run]
 //
@@ -45,6 +51,8 @@ import { loadCoverOverrides } from "./cover-overrides.mjs";
 export const SOURCE_TAG = "bookorbit";
 const READ_STATUSES = new Set(["read"]);
 const READING_STATUSES = new Set(["reading", "rereading"]);
+const WANT_STATUSES = new Set(["want_to_read"]);
+export const UP_NEXT_LIMIT = 24;
 const PAGE_SIZE = 100;
 const MAX_PAGES = 200;
 const DETAIL_CONCURRENCY = 4;
@@ -268,6 +276,39 @@ export function toSiteBook(item, { today, timeZone } = {}) {
 export function reviewOf(detail) {
   const text = String(detail?.personalNote ?? "").trim();
   return text ? text.slice(0, REVIEW_LIMIT) : null;
+}
+
+// The "want to read" books for the Up next shelf, newest added first (title
+// order when BookOrbit gives no date). Leaves out hidden books and books the
+// site already has. Each entry keeps the cover and Goodreads link the same
+// book had in the previous list, so nothing is looked up twice.
+export function upNextFrom(items, { siteBooks = [], hidden = [], previous = [], limit = UP_NEXT_LIMIT } = {}) {
+  const added = (item) => {
+    const time = Date.parse(item.addedAt ?? item.createdAt ?? "");
+    return Number.isFinite(time) ? time : 0;
+  };
+  const wanted = items
+    .filter((item) => item?.title && WANT_STATUSES.has(String(readStatusOf(item).status || "").toLowerCase()))
+    .sort((a, b) => added(b) - added(a) || String(a.title).localeCompare(String(b.title)));
+  const list = [];
+  for (const item of wanted) {
+    if (list.length >= limit) break;
+    const book = { title: String(item.title).trim(), author: authorsOf(item) || "Unknown" };
+    if (isHidden(book, hidden) || siteBooks.some((b) => sameBook(b, book))) continue;
+    if (list.some((b) => sameBook(b, book))) continue;
+    const genre = genresOf(item);
+    if (genre.length) book.genre = genre;
+    const pages = Number(item.pageCount);
+    if (Number.isInteger(pages) && pages > 0) book.page_count = pages;
+    if (Number.isInteger(item.id)) book.bookorbit_id = item.id;
+    const before = previous.find(
+      (p) => (p.bookorbit_id != null && p.bookorbit_id === book.bookorbit_id) || closeBook(p, book)
+    );
+    for (const key of ["cover_url", "cover_file", "cover_source", "goodreads_url"])
+      if (before?.[key]) book[key] = before[key];
+    list.push(book);
+  }
+  return list;
 }
 
 // ------------------------------------------------------------------ merge
@@ -525,10 +566,17 @@ async function main() {
   const siteIds = siteBooks.map((b) => b.bookorbit_id).filter((id) => id != null);
   const preLinked = siteBooks.map((b) => ({ ...b }));
   linkOtherBooks(preLinked, items);
+  const previousUpNext = Array.isArray(raw.up_next) ? raw.up_next : [];
+  const upNext = upNextFrom(items, {
+    siteBooks: [...siteBooks, ...orbitBooks],
+    hidden,
+    previous: previousUpNext,
+  });
   const details = await fetchDetails(baseUrl, apiKey, [
     ...orbitBooks.map((b) => b.bookorbit_id),
     ...siteIds,
     ...preLinked.map((b) => b.bookorbit_id),
+    ...upNext.map((b) => b.bookorbit_id),
   ]);
   const publishReviews = raw.publish_bookorbit_reviews === true;
   for (const book of orbitBooks) {
@@ -538,13 +586,14 @@ async function main() {
 
   const result = mergeBooks(siteBooks, orbitBooks);
   const linked = linkOtherBooks(result.books, items);
-  const extras = await enrichBooks(result.books, {
+  const extras = await enrichBooks([...result.books, ...upNext], {
     details,
     pins: await loadCoverOverrides(root),
     root,
     api: dryRun ? null : { baseUrl, apiKey },
   });
-  const pruned = dryRun ? [] : await pruneOrbitCovers(result.books, root);
+  const pruned = dryRun ? [] : await pruneOrbitCovers([...result.books, ...upNext], root);
+  const upNextChanged = JSON.stringify(upNext) !== JSON.stringify(previousUpNext);
 
   const line = (b) => `  - ${b.title} by ${b.author}`;
   const original = new Map(siteBooks.map((b) => [`${b.title}|${b.author}`, b]));
@@ -569,6 +618,8 @@ async function main() {
       `New cover or Goodreads link:\n${extras.map((b) => `${line(b)} (cover: ${b.cover_source || "none"})`).join("\n")}`
     );
   if (pruned.length) console.log(`Deleted unused covers: ${pruned.join(", ")}`);
+  if (upNextChanged)
+    console.log(`Up next (${upNext.length}):\n${upNext.map(line).join("\n") || "  (none)"}`);
 
   const changed =
     result.added.length +
@@ -577,11 +628,13 @@ async function main() {
       result.removed.length +
       linked.length +
       extras.length +
-      pruned.length >
+      pruned.length +
+      (upNextChanged ? 1 : 0) >
     0;
   if (!changed) console.log("books.json is already up to date.");
   if (changed && !dryRun) {
     raw.books = result.books;
+    raw.up_next = upNext;
     await writeFile(file, formatJson(raw));
     console.log("books.json updated.");
   }

@@ -14,6 +14,7 @@ export const LIMITS = {
   genres: 6,
   review: 4000,
   books: 5000,
+  upNext: 24,
 };
 
 // Covers are downloaded at build time and served from this site, so the page
@@ -144,6 +145,49 @@ export function slugify(text) {
   return slug || "book";
 }
 
+// The cover and Goodreads fields every kind of entry can carry.
+function cleanLinks(entry, book, where, title, warnings) {
+  const coverFile = cleanCoverFile(entry.cover_file);
+  if (entry.cover_file && !coverFile)
+    warnings.push(`${where} "${title}" has a cover file outside covers/bookorbit/, dropped.`);
+  const cover = coverFile ? null : cleanCoverUrl(entry.cover_url);
+  if (!coverFile && entry.cover_url && !cover)
+    warnings.push(`${where} "${title}" has a cover from a host that is not allowed, dropped.`);
+  if (coverFile) book.coverFile = coverFile;
+  else if (cover) book.coverSource = cover;
+
+  const goodreads = cleanGoodreadsUrl(entry.goodreads_url);
+  if (entry.goodreads_url && !goodreads)
+    warnings.push(`${where} "${title}" has a Goodreads link that is not a Goodreads book or search page, dropped.`);
+  if (goodreads) book.goodreads = goodreads;
+}
+
+// The Up next shelf (books.json "up_next", written by the BookOrbit sync):
+// title, author, pages, genre, cover and Goodreads link only, in the order
+// given. Returns { upNext, warnings }.
+export function normalizeUpNext(list, limit = LIMITS.upNext) {
+  const warnings = [];
+  const upNext = [];
+  for (const [index, entry] of (Array.isArray(list) ? list : []).entries()) {
+    if (upNext.length >= Math.min(limit, LIMITS.upNext)) break;
+    const where = `up_next[${index}]`;
+    if (!entry || typeof entry !== "object") continue;
+    const title = cleanText(entry.title, LIMITS.title);
+    if (!title) {
+      warnings.push(`${where} has no title, skipped.`);
+      continue;
+    }
+    const book = { title, author: cleanText(entry.author, LIMITS.author) || "Unknown author" };
+    const pages = cleanPages(entry.page_count);
+    if (pages) book.pages = pages;
+    const genre = cleanText(Array.isArray(entry.genre) ? entry.genre[0] : entry.genre, LIMITS.genre);
+    if (genre) book.genres = [genre];
+    cleanLinks(entry, book, where, title, warnings);
+    upNext.push(book);
+  }
+  return { upNext, warnings };
+}
+
 // Returns { books, goals, warnings }. Book order: finish date, then start.
 export function normalizeLibrary(raw) {
   const warnings = [];
@@ -213,19 +257,7 @@ export function normalizeLibrary(raw) {
     const review = cleanParagraphs(entry.review, LIMITS.review);
     if (review) book.review = review;
 
-    const coverFile = cleanCoverFile(entry.cover_file);
-    if (entry.cover_file && !coverFile)
-      warnings.push(`${where} "${title}" has a cover file outside covers/bookorbit/, dropped.`);
-    const cover = coverFile ? null : cleanCoverUrl(entry.cover_url);
-    if (!coverFile && entry.cover_url && !cover)
-      warnings.push(`${where} "${title}" has a cover from a host that is not allowed, dropped.`);
-    if (coverFile) book.coverFile = coverFile;
-    else if (cover) book.coverSource = cover;
-
-    const goodreads = cleanGoodreadsUrl(entry.goodreads_url);
-    if (entry.goodreads_url && !goodreads)
-      warnings.push(`${where} "${title}" has a Goodreads link that is not a Goodreads book or search page, dropped.`);
-    if (goodreads) book.goodreads = goodreads;
+    cleanLinks(entry, book, where, title, warnings);
 
     books.push(book);
   }

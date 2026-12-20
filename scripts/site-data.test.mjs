@@ -10,6 +10,7 @@ import {
   cleanDate,
   cleanParagraphs,
   cleanRating,
+  normalizeUpNext,
   cleanText,
   normalizeLibrary,
   slugify,
@@ -192,4 +193,21 @@ test("normalizeLibrary passes the cover file and Goodreads link through", () => 
   assert.equal(books[0].coverFile, "covers/bookorbit/3-v1.jpg");
   assert.equal(books[0].coverSource, undefined, "the saved file wins");
   assert.equal(books[0].goodreads, "https://www.goodreads.com/book/show/234225");
+});
+
+test("the Up next list keeps only safe fields and stops at the limit", () => {
+  const { upNext, warnings } = normalizeUpNext(
+    [
+      { title: "Piranesi", author: "Susanna Clarke", page_count: 272, genre: ["Fantasy"], cover_url: "https://evil.example/x.jpg", goodreads_url: "https://www.goodreads.com/book/show/50202953", status: "read", rating: 5 },
+      { title: "" },
+      { title: "The Hobbit", author: "J.R.R. Tolkien" },
+      { title: "Third", author: "X" },
+    ],
+    2
+  );
+  assert.deepEqual(upNext, [
+    { title: "Piranesi", author: "Susanna Clarke", pages: 272, genres: ["Fantasy"], goodreads: "https://www.goodreads.com/book/show/50202953" },
+    { title: "The Hobbit", author: "J.R.R. Tolkien" },
+  ]);
+  assert.ok(warnings.some((w) => w.includes("not allowed")));
 });

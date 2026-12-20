@@ -6,6 +6,7 @@
 //   text          the site's title, a tagline under it and a short "about me"
 //   theme         one of THEMES (colours only; the layout stays the same)
 //   sections      the order of the page's sections and which ones show
+//   up_next_count how many "want to read" books the Up next shelf shows
 //   goals         books to finish each year
 //   hidden        books that never show on the site
 //   favourites    books for the Favourites shelf, in the order shown
@@ -42,6 +43,7 @@ export const THEMES = [
 export const SECTIONS = [
   { id: "shelf", name: "Bookshelf" },
   { id: "now", name: "Reading now" },
+  { id: "next", name: "Up next" },
   { id: "favourites", name: "Favourites" },
   { id: "numbers", name: "Numbers" },
   { id: "reviews", name: "Reviews" },
@@ -57,7 +59,10 @@ export const SETTINGS_LIMITS = {
   bookEdits: 2000,
   addedBooks: 500,
   goal: 1000,
+  upNext: 24,
 };
+
+export const UP_NEXT_DEFAULT = 6;
 
 const THEME_IDS = new Set(THEMES.map((t) => t.id));
 const SECTION_IDS = SECTIONS.map((s) => s.id);
@@ -69,6 +74,7 @@ export function defaultSettings() {
     text: { title: "Ashad’s Books", tagline: "", about: "" },
     theme: "paper",
     sections: SECTIONS.map((s) => ({ id: s.id, show: true })),
+    up_next_count: UP_NEXT_DEFAULT,
     goals: {},
     hidden: [],
     favourites: [],
@@ -258,6 +264,12 @@ export function cleanSettings(raw) {
       seen.add(id);
     }
     out.sections = order;
+  }
+
+  if (raw.up_next_count != null) {
+    const n = Number(raw.up_next_count);
+    if (Number.isInteger(n) && n >= 1 && n <= SETTINGS_LIMITS.upNext) out.up_next_count = n;
+    else warnings.push(`up_next_count must be a whole number from 1 to ${SETTINGS_LIMITS.upNext}, so ${UP_NEXT_DEFAULT} is used.`);
   }
 
   if (isObject(raw.goals)) {
