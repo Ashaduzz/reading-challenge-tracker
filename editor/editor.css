@@ -411,18 +411,21 @@ input[type="radio"] {
   flex: 1;
 }
 
-.swatch-midnight span:nth-child(1) { background: #15163a; }
-.swatch-midnight span:nth-child(2) { background: #e6ba5e; }
-.swatch-midnight span:nth-child(3) { background: #b3364a; }
-.swatch-emerald span:nth-child(1) { background: #11291f; }
-.swatch-emerald span:nth-child(2) { background: #d9b45a; }
-.swatch-emerald span:nth-child(3) { background: #a8323c; }
-.swatch-ember span:nth-child(1) { background: #2c1519; }
-.swatch-ember span:nth-child(2) { background: #eab461; }
-.swatch-ember span:nth-child(3) { background: #c0434a; }
-.swatch-twilight span:nth-child(1) { background: #2a1e44; }
-.swatch-twilight span:nth-child(2) { background: #e3c27e; }
-.swatch-twilight span:nth-child(3) { background: #c2506e; }
+.swatch-paper span:nth-child(1) { background: #f6f4ef; }
+.swatch-paper span:nth-child(2) { background: #1c1b19; }
+.swatch-paper span:nth-child(3) { background: #b43a2b; }
+.swatch-midnight span:nth-child(1) { background: #13152a; }
+.swatch-midnight span:nth-child(2) { background: #edebe5; }
+.swatch-midnight span:nth-child(3) { background: #e4a853; }
+.swatch-emerald span:nth-child(1) { background: #0f1f19; }
+.swatch-emerald span:nth-child(2) { background: #edebe5; }
+.swatch-emerald span:nth-child(3) { background: #dcb65c; }
+.swatch-ember span:nth-child(1) { background: #1d1113; }
+.swatch-ember span:nth-child(2) { background: #edebe5; }
+.swatch-ember span:nth-child(3) { background: #eba65f; }
+.swatch-twilight span:nth-child(1) { background: #1c1730; }
+.swatch-twilight span:nth-child(2) { background: #edebe5; }
+.swatch-twilight span:nth-child(3) { background: #e7a0b6; }
 
 /* ----------------------------------------------------------------- books */
 

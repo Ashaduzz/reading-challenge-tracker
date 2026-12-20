@@ -4,7 +4,7 @@
 // of books.json, so nothing here is ever overwritten by the BookOrbit sync:
 //
 //   text          the site's title, a tagline under it and a short "about me"
-//   theme         one of THEMES (colours only; the look stays the same)
+//   theme         one of THEMES (colours only; the layout stays the same)
 //   sections      the order of the page's sections and which ones show
 //   goals         books to finish each year
 //   hidden        books that never show on the site
@@ -32,10 +32,11 @@ import {
 export const SETTINGS_VERSION = 1;
 
 export const THEMES = [
-  { id: "midnight", name: "Midnight library", note: "Indigo night sky, candle gold, crimson ribbon" },
-  { id: "emerald", name: "Green reading room", note: "Bottle green, brass and a deep red ribbon" },
-  { id: "ember", name: "Fireside", note: "Warm wine-dark walls, amber light" },
-  { id: "twilight", name: "Twilight", note: "Dusky violet, silver-gold and rose" },
+  { id: "paper", name: "Paper", note: "Light: off-white page, black ink, brick red" },
+  { id: "midnight", name: "Midnight", note: "Dark: deep indigo with amber" },
+  { id: "emerald", name: "Green room", note: "Dark: bottle green with brass" },
+  { id: "ember", name: "Fireside", note: "Dark: wine-dark with warm amber" },
+  { id: "twilight", name: "Twilight", note: "Dark: dusky violet with rose" },
 ];
 
 export const SECTIONS = [
@@ -66,7 +67,7 @@ export function defaultSettings() {
   return {
     version: SETTINGS_VERSION,
     text: { title: "Ashad’s Books", tagline: "", about: "" },
-    theme: "midnight",
+    theme: "paper",
     sections: SECTIONS.map((s) => ({ id: s.id, show: true })),
     goals: {},
     hidden: [],
@@ -236,7 +237,7 @@ export function cleanSettings(raw) {
 
   if (raw.theme != null) {
     if (THEME_IDS.has(raw.theme)) out.theme = raw.theme;
-    else warnings.push(`theme "${String(raw.theme).slice(0, 40)}" is not one of ${[...THEME_IDS].join(", ")}, so midnight is used.`);
+    else warnings.push(`theme "${String(raw.theme).slice(0, 40)}" is not one of ${[...THEME_IDS].join(", ")}, so paper is used.`);
   }
 
   if (Array.isArray(raw.sections)) {

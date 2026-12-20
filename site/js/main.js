@@ -65,61 +65,63 @@ function coverArt(book, { alt = "", eager = false } = {}) {
   );
 }
 
-function book3d(book, { size = 240, eager = false } = {}) {
-  const depth = Math.round(Math.min(64, Math.max(14, (book.pages || 320) / 14)) * (size / 240));
+// A book's front cover, flat, at its own shape.
+function cover(book, { eager = false, cls = "" } = {}) {
   return h(
-    "div",
-    {
-      class: "book3d",
-      style: {
-        "--bw": `${size}px`,
-        "--bh": `${Math.round(size / (book.coverRatio || 0.66))}px`,
-        "--depth": `${depth}px`,
-        "--cloth": book.cloth,
-        "--cloth-dark": book.clothDark,
-      },
-    },
-    h(
-      "div",
-      { class: "book3d-body" },
-      h("div", { class: "book3d-face book3d-front" }, coverArt(book, { eager })),
-      h("div", { class: "book3d-face book3d-spine" }),
-      h("div", { class: "book3d-face book3d-pages" }),
-      h("div", { class: "book3d-face book3d-back" })
-    )
+    "span",
+    { class: ["cover", cls], style: { "--cloth": book.cloth, "--ratio": book.coverRatio || 0.66 } },
+    coverArt(book, { eager })
   );
 }
 
-function tilt(el) {
-  if (!window.matchMedia("(hover: hover)").matches) return;
-  el.addEventListener("pointermove", (e) => {
-    if (!moving()) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--ry", `${-22 + x * 34}deg`);
-    el.style.setProperty("--rx", `${y * -12}deg`);
-  });
-  el.addEventListener("pointerleave", () => {
-    el.style.removeProperty("--ry");
-    el.style.removeProperty("--rx");
-  });
-}
-
-function countUp(el, to, duration) {
+function countUp(el, to, duration, decimals = 0) {
+  const show = (v) => (decimals ? v.toFixed(decimals) : number(Math.round(v)));
   if (!moving() || to === 0) {
-    el.textContent = number(to);
+    el.textContent = show(to);
     return;
   }
   const start = performance.now();
   const step = (t) => {
     const p = Math.min(1, (t - start) / duration);
     const eased = 1 - (1 - p) ** 3;
-    el.textContent = number(Math.round(to * eased));
+    el.textContent = show(to * eased);
     if (p < 1) requestAnimationFrame(step);
   };
-  el.textContent = "0";
+  el.textContent = show(0);
   requestAnimationFrame(step);
+}
+
+// ------------------------------------------------------- scroll reveals
+//
+// Things slide up into place the first time they scroll into view. The CSS
+// only hides an element that has data-reveal while <html> has .motion, which
+// is set only when reduced motion isn't asked for, so nothing is ever left
+// hidden without JavaScript. Elements that arrive together are staggered.
+
+let revealer = null;
+
+function onReveal(entries) {
+  let n = 0;
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const el = entry.target;
+    revealer.unobserve(el);
+    el.style.setProperty("--delay", `${Math.min(n, 8) * 70}ms`);
+    n += 1;
+    el.classList.add("is-in");
+    for (const num of el.querySelectorAll("[data-count-to]")) {
+      countUp(num, Number(num.dataset.countTo), 1100, Number(num.dataset.decimals || 0));
+    }
+  }
+}
+
+function reveal(el) {
+  if (!moving() || typeof IntersectionObserver !== "function") return el;
+  revealer ??= new IntersectionObserver(onReveal, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  el.classList.remove("is-in");
+  el.dataset.reveal = "";
+  revealer.observe(el);
+  return el;
 }
 
 function bookLabel(book) {
@@ -182,13 +184,15 @@ function headline(story) {
   return { lines, count };
 }
 
+let shelfObserver = null;
+
 function renderShelf(story, { animate }) {
   const head = clear($("#year-head"));
   const { lines, count } = headline(story);
   append(head, lines);
 
   const shelf = clear($("#bookcase"));
-  shelf.classList.toggle("is-arriving", animate && moving());
+  shelf.classList.remove("is-waiting", "is-arriving");
   story.books.forEach((book, i) => {
     const spine = h(
       "button",
@@ -228,6 +232,21 @@ function renderShelf(story, { animate }) {
   }
   if (story.goal && story.books.length <= story.goal) shelf.append(goalMark(story, story.goal));
   shelf.setAttribute("aria-label", `Books finished in ${story.year}`);
+
+  // The books go up on the shelf once it is on screen.
+  shelfObserver?.disconnect();
+  if (animate && moving()) {
+    shelf.classList.add("is-waiting");
+    shelfObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        shelf.classList.replace("is-waiting", "is-arriving");
+        shelfObserver.disconnect();
+      },
+      { threshold: 0.05 }
+    );
+    shelfObserver.observe(shelf);
+  }
 
   countUp(count, story.count, Math.min(1600, 300 + story.count * 22));
   caption(null, story);
@@ -323,7 +342,7 @@ function renderFavourites() {
   const list = clear($("#favourite-list"));
   for (const book of favourites) {
     list.append(
-      h(
+      reveal(h(
         "li",
         { class: "favourite" },
         h(
@@ -332,14 +351,14 @@ function renderFavourites() {
             type: "button",
             class: "favourite-book",
             "aria-label": bookLabel(book),
-            on: { click: (e) => openBook(book, { list: favourites, from: e.currentTarget.querySelector(".book3d-front") }) },
+            on: { click: (e) => openBook(book, { list: favourites, from: e.currentTarget.querySelector(".cover") }) },
           },
-          book3d(book, { size: 130 })
+          cover(book)
         ),
         h("cite", { class: "favourite-title", text: book.title }),
         h("span", { class: "favourite-author", text: book.author }),
         book.rating != null ? stars(book.rating, { size: "sm" }) : null
-      )
+      ))
     );
   }
 }
@@ -354,14 +373,13 @@ function renderNow() {
   showSection("now", reading.length > 0);
   for (const book of reading) {
     const day = book.started ? daysBetween(book.started, today) + 1 : null;
-    const model = book3d(book, { size: 150 });
     const button = h(
       "button",
-      { type: "button", class: "now-book", "aria-label": `${book.title} by ${book.author}, reading now`, on: { click: (e) => openBook(book, { list: reading, from: e.currentTarget.querySelector(".book3d-front") }) } },
-      model
+      { type: "button", class: "now-book", "aria-label": `${book.title} by ${book.author}, reading now`, on: { click: (e) => openBook(book, { list: reading, from: e.currentTarget.querySelector(".cover") }) } },
+      cover(book)
     );
     list.append(
-      h(
+      reveal(h(
         "li",
         { class: "now-item" },
         button,
@@ -374,7 +392,7 @@ function renderNow() {
             ? h("span", { class: "now-day", text: `Day ${number(day)}, started ${formatDay(book.started, { year: false })}` })
             : null
         )
-      )
+      ))
     );
   }
 }
@@ -430,34 +448,63 @@ function renderNumbers(story) {
     );
   });
 
+  // The headline figures, which count up as they scroll into view.
+  const stats = h("dl", { class: "stats" });
+  const stat = (label, value, decimals = 0) =>
+    stats.append(
+      reveal(
+        h(
+          "div",
+          { class: "stat" },
+          h("dt", { text: label }),
+          h("dd", {
+            class: "stat-value",
+            text: decimals ? value.toFixed(decimals) : number(value),
+            dataset: moving() ? { countTo: value, decimals } : null,
+          })
+        )
+      )
+    );
+  stat(story.count === 1 ? "Book finished" : "Books finished", story.count);
+  stat("Pages read", n.pages);
+  if (n.averageRating != null) stat("Average rating", n.averageRating, 2);
+  if (n.averageDays != null) stat("Days per book", n.averageDays, 1);
+
   const ledger = h("dl", { class: "ledger" });
   const entry = (label, value, note) =>
     ledger.append(h("div", { class: "ledger-row" }, h("dt", { text: label }), h("dd", null, h("span", { class: "ledger-value", text: value }), note ? h("span", { class: "ledger-note", text: note }) : null)));
-  entry("Pages read", number(n.pages));
-  if (n.averageRating != null) entry("Average rating", n.averageRating.toFixed(2), "out of 5");
-  if (n.averageDays != null) entry("Days per book", n.averageDays.toFixed(1), "on average, start to finish");
   if (n.longest) entry("Longest book", `${number(n.longest.pages)} pages`, n.longest.title);
   if (n.quickest) entry("Quickest read", plural(n.quickest.days, "day"), n.quickest.book.title);
   if (n.topAuthor) entry("Most read author", n.topAuthor.name, plural(n.topAuthor.count, "book"));
 
   const most = n.genres[0][1];
   const genres = h("ul", { class: "bars", "aria-label": "Books by genre" });
-  for (const [name, count] of n.genres) {
+  n.genres.forEach(([name, count], i) => {
     genres.append(
       h(
         "li",
         { class: "bar" },
         h("span", { class: "bar-name", text: name }),
-        h("span", { class: "bar-track", "aria-hidden": "true" }, h("span", { class: "bar-fill", style: { "--share": count / most } })),
+        h("span", { class: "bar-track", "aria-hidden": "true" }, h("span", { class: "bar-fill", style: { "--share": count / most, "--n": i } })),
         h("span", { class: "bar-count", text: count })
       )
     );
-  }
+  });
 
   append(
     body,
-    h("figure", { class: "months-figure" }, months, h("figcaption", { text: "Each block is a book, stacked in the month I finished it. Longer books are wider." })),
-    h("div", { class: "numbers-side" }, ledger, h("h3", { class: "side-title", text: "By genre" }), genres)
+    stats,
+    h(
+      "div",
+      { class: "numbers-grid" },
+      reveal(h("figure", { class: "months-figure" }, h("h3", { class: "side-title", text: "Books by month" }), months, h("figcaption", { text: "Each block is a book, in the month I finished it. Longer books are wider." }))),
+      h(
+        "div",
+        { class: "numbers-side" },
+        ledger.childElementCount ? reveal(ledger) : null,
+        reveal(h("div", null, h("h3", { class: "side-title", text: "By genre" }), genres))
+      )
+    )
   );
 
   numbersObserver?.disconnect();
@@ -489,10 +536,10 @@ function renderReviews() {
   }
   for (const book of reviewed) {
     list.append(
-      h(
+      reveal(h(
         "li",
         { class: "review" },
-        h("button", { type: "button", class: "review-cover", "aria-label": `Open ${book.title}`, on: { click: (e) => openBook(book, { list: reviewed, from: e.currentTarget }) } }, coverArt(book)),
+        h("button", { type: "button", class: "review-cover", "aria-label": `Open ${book.title}`, on: { click: (e) => openBook(book, { list: reviewed, from: e.currentTarget.querySelector(".cover") }) } }, cover(book)),
         h(
           "article",
           { class: "review-body" },
@@ -500,7 +547,7 @@ function renderReviews() {
           h("p", { class: "review-meta" }, h("span", { text: book.author }), book.rating != null ? stars(book.rating, { size: "sm" }) : null),
           h("blockquote", { class: "review-text" }, book.review.map((p) => h("p", { text: p })))
         )
-      )
+      ))
     );
   }
 }
@@ -572,13 +619,13 @@ function renderLibrary() {
   }
   for (const book of list) {
     grid.append(
-      h(
+      reveal(h(
         "li",
         { class: "card" },
         h(
           "button",
           { type: "button", class: "card-button", "aria-label": bookLabel(book), on: { click: (e) => openBook(book, { list, from: e.currentTarget.querySelector(".card-cover") }) } },
-          h("span", { class: "card-cover", style: { "--cloth": book.cloth } }, coverArt(book)),
+          cover(book, { cls: "card-cover" }),
           h("span", { class: "card-title", text: book.title }),
           h("span", { class: "card-author", text: book.author }),
           h(
@@ -587,7 +634,7 @@ function renderLibrary() {
             book.status === "reading" ? h("span", { class: "tag", text: "Reading now" }) : [book.rating != null ? stars(book.rating, { size: "sm" }) : null, h("span", { class: "card-date", text: formatDay(book.finished) })]
           )
         )
-      )
+      ))
     );
   }
 }
@@ -609,8 +656,6 @@ let pushedHash = false;
 function fillDialog(book) {
   dialogBook = book;
   const body = clear($("#dialog-body"));
-  const model = book3d(book, { size: window.innerWidth < 640 ? 170 : 240, eager: true });
-  tilt(model);
 
   const facts = h("dl", { class: "facts" });
   const fact = (label, value) => facts.append(h("div", null, h("dt", { text: label }), h("dd", { text: value })));
@@ -632,7 +677,7 @@ function fillDialog(book) {
 
   append(
     body,
-    h("div", { class: "dialog-art" }, model),
+    h("div", { class: "dialog-art" }, cover(book, { eager: true, cls: "dialog-cover" })),
     h(
       "div",
       { class: "dialog-info" },
@@ -701,9 +746,9 @@ function openBook(book, { list, from } = {}) {
     const vt = document.startViewTransition(() => {
       from.style.removeProperty("view-transition-name");
       reveal();
-      $(".book3d-front", dlg)?.style.setProperty("view-transition-name", "book-opening");
+      $(".dialog-cover", dlg)?.style.setProperty("view-transition-name", "book-opening");
     });
-    vt.finished.finally(() => $(".book3d-front", dlg)?.style.removeProperty("view-transition-name"));
+    vt.finished.finally(() => $(".dialog-cover", dlg)?.style.removeProperty("view-transition-name"));
   } else {
     reveal();
   }
@@ -767,25 +812,46 @@ function route() {
   }
 }
 
-// Fireflies over the shelf, at random spots and speeds.
-function addMotes() {
-  if (!moving()) return;
-  const layer = h("div", { class: "motes", "aria-hidden": "true" });
-  for (let i = 0; i < 14; i += 1) {
-    layer.append(
-      h("span", {
-        class: "mote",
-        style: {
-          "--x": `${Math.round(Math.random() * 100)}%`,
-          "--s": `${(2 + Math.random() * 2.5).toFixed(1)}px`,
-          "--t": `${(9 + Math.random() * 9).toFixed(1)}s`,
-          "--d": `${(-Math.random() * 14).toFixed(1)}s`,
-          "--sway": `${Math.round((Math.random() - 0.5) * 120)}px`,
-        },
-      })
-    );
-  }
-  $("#shelf").prepend(layer);
+// The header gets a rule once the page has scrolled, and the section link
+// for whatever is in the middle of the screen is marked as the current one.
+function watchScroll() {
+  if (typeof IntersectionObserver !== "function") return;
+  const root = document.documentElement;
+  const sentinel = h("div", { class: "top-sentinel", "aria-hidden": "true" });
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([e]) => root.classList.toggle("is-scrolled", !e.isIntersecting)).observe(sentinel);
+
+  const nav = $("#site-nav");
+  const showing = new Set();
+  const mark = () => {
+    const current = [...$("main").children].find((s) => showing.has(s.id) && !s.hidden);
+    for (const a of nav.querySelectorAll("a")) {
+      const on = Boolean(current) && a.getAttribute("href") === `#${current.id}`;
+      if (on === (a.getAttribute("aria-current") === "true")) continue;
+      a.toggleAttribute("aria-current", false);
+      if (!on) continue;
+      a.setAttribute("aria-current", "true");
+      // On a phone the links scroll sideways: bring the current one into view.
+      if (nav.scrollWidth > nav.clientWidth) {
+        const left = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 4;
+        nav.scrollTo({ left, behavior: moving() ? "smooth" : "auto" });
+      }
+    }
+  };
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) e.isIntersecting ? showing.add(e.target.id) : showing.delete(e.target.id);
+      mark();
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  for (const section of $("main").children) spy.observe(section);
+}
+
+function watchMotion() {
+  const set = () => document.documentElement.classList.toggle("motion", moving());
+  set();
+  motion.addEventListener?.("change", set);
 }
 
 // ------------------------------------------------------------------ start
@@ -822,9 +888,11 @@ async function start() {
   applySite(data.site);
   for (const id of ["shelf", "numbers", "reviews", "library"]) showSection(id);
 
+  watchMotion();
   setupDialog();
   setupLibrary();
-  addMotes();
+  watchScroll();
+  for (const el of document.querySelectorAll(".rule")) reveal(el);
   renderNow();
   renderFavourites();
   renderReviews();
