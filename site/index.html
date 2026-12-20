@@ -8,38 +8,41 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#15163a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Ashad’s Books</title>
     <meta name="description" content="Every book I’ve finished, how I rated it, when I read it, and what I thought." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/literata-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <a class="skip" href="#library">Skip to the full book list</a>
     <header class="masthead">
-      <div class="brand">
-        <a class="wordmark" href="./">Ashad’s Books</a>
-        <p id="tagline" class="tagline" hidden></p>
+      <div class="masthead-inner">
+        <div class="brand">
+          <a class="wordmark" href="./">Ashad’s Books</a>
+          <p id="tagline" class="tagline" hidden></p>
+        </div>
+        <nav id="site-nav" class="site-nav" aria-label="Sections">
+          <a href="#shelf">Shelf</a>
+          <a href="#now">Reading now</a>
+          <a href="#next" hidden>Up next</a>
+          <a href="#favourites" hidden>Favourites</a>
+          <a href="#numbers">Numbers</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#library">Library</a>
+        </nav>
       </div>
-      <nav id="site-nav" class="site-nav" aria-label="Sections">
-        <a href="#shelf">Shelf</a>
-        <a href="#now">Reading now</a>
-        <a href="#favourites" hidden>Favourites</a>
-        <a href="#numbers">Numbers</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#library">Library</a>
-      </nav>
+      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main>
       <section id="shelf" class="shelf-section" aria-labelledby="year-head">
         <nav id="year-tabs" class="year-tabs" aria-label="Years"></nav>
         <div id="year-head" class="year-head">
-          <h1 class="year-line">Taking the books down from the shelf…</h1>
+          <h1 class="year-line">Loading the shelf…</h1>
         </div>
         <ol id="bookcase" class="bookcase"></ol>
         <p id="shelf-caption" class="shelf-caption" aria-live="polite"></p>
@@ -47,27 +50,32 @@
       </section>
 
       <section id="now" class="section now-section" aria-labelledby="now-title" hidden>
-        <h2 id="now-title" class="section-title">On the nightstand</h2>
+        <h2 id="now-title" class="section-title rule">Reading now</h2>
         <ul id="now-list" class="now-list"></ul>
       </section>
 
+      <section id="next" class="section next-section" aria-labelledby="next-title" hidden>
+        <h2 id="next-title" class="section-title rule">Up next</h2>
+        <ol id="next-list" class="next-list"></ol>
+      </section>
+
       <section id="favourites" class="section favourites-section" aria-labelledby="favourites-title" hidden>
-        <h2 id="favourites-title" class="section-title">Favourites</h2>
+        <h2 id="favourites-title" class="section-title rule">Favourites</h2>
         <ol id="favourite-list" class="favourite-list"></ol>
       </section>
 
       <section id="numbers" class="section numbers-section" aria-labelledby="numbers-title">
-        <h2 id="numbers-title" class="section-title">The year in numbers</h2>
+        <h2 id="numbers-title" class="section-title rule">The year in numbers</h2>
         <div id="numbers-body" class="numbers-body"></div>
       </section>
 
       <section id="reviews" class="section reviews-section" aria-labelledby="reviews-title">
-        <h2 id="reviews-title" class="section-title">What I thought</h2>
+        <h2 id="reviews-title" class="section-title rule">Reviews</h2>
         <ul id="review-list" class="review-list"></ul>
       </section>
 
       <section id="library" class="section library-section" aria-labelledby="library-title">
-        <div class="library-head">
+        <div class="library-head rule">
           <h2 id="library-title" class="section-title">Library</h2>
           <p id="library-count" class="library-count" aria-live="polite"></p>
         </div>

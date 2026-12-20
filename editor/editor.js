@@ -246,8 +246,29 @@ function renderSite(root) {
       "section",
       { class: "panel" },
       h("h2", { text: "Sections" }),
-      h("p", { class: "muted", text: "Untick a section to hide it. Reading now and Favourites also hide themselves when they’re empty." }),
-      sections
+      h("p", { class: "muted", text: "Untick a section to hide it. Reading now, Up next and Favourites also hide themselves when they’re empty." }),
+      sections,
+      field(
+        "Books on the Up next shelf",
+        h("input", {
+          type: "number",
+          min: 1,
+          max: SETTINGS_LIMITS.upNext,
+          step: 1,
+          inputmode: "numeric",
+          value: s.up_next_count,
+          on: {
+            input: (e) => {
+              const n = Number(e.target.value);
+              if (Number.isInteger(n) && n >= 1 && n <= SETTINGS_LIMITS.upNext) {
+                s.up_next_count = n;
+                changed();
+              }
+            },
+          },
+        }),
+        `From your “want to read” books in BookOrbit, newest first. 1 to ${SETTINGS_LIMITS.upNext}.`
+      )
     )
   );
 }

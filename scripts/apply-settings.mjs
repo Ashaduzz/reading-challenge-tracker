@@ -43,9 +43,9 @@ export function mergedGoals(raw, settings) {
   return goals;
 }
 
-// Returns { books, goals, warnings }: books.json's books with the editor's
-// additions, hidden books taken out, and the editor's edits applied. The
-// books are copies; raw is not changed.
+// Returns { books, upNext, goals, warnings }: books.json's books with the
+// editor's additions, hidden books taken out, and the editor's edits applied,
+// plus the Up next shelf. The books are copies; raw is not changed.
 export function applySettings(raw, settings, { applyCovers } = {}) {
   const warnings = [];
   const books = (Array.isArray(raw?.books) ? raw.books : [])
@@ -94,7 +94,14 @@ export function applySettings(raw, settings, { applyCovers } = {}) {
     else warnings.push(`Favourite "${ref.title}" is not on the site, skipped.`);
   });
 
-  return { books: shown, goals: mergedGoals(raw, settings), warnings };
+  // The Up next shelf: hidden books and books already on the site stay off,
+  // and covers.json applies to it as well.
+  const upNext = (Array.isArray(raw?.up_next) ? raw.up_next : [])
+    .filter((b) => b && typeof b === "object" && !isHidden(b, hidden) && !shown.some((s) => sameBook(s, b)))
+    .map((b) => ({ ...b }));
+  applyCovers?.(upNext);
+
+  return { books: shown, upNext, goals: mergedGoals(raw, settings), warnings };
 }
 
 // What the page needs to know about the editor's choices.

@@ -4,8 +4,9 @@
 // of books.json, so nothing here is ever overwritten by the BookOrbit sync:
 //
 //   text          the site's title, a tagline under it and a short "about me"
-//   theme         one of THEMES (colours only; the look stays the same)
+//   theme         one of THEMES (colours only; the layout stays the same)
 //   sections      the order of the page's sections and which ones show
+//   up_next_count how many "want to read" books the Up next shelf shows
 //   goals         books to finish each year
 //   hidden        books that never show on the site
 //   favourites    books for the Favourites shelf, in the order shown
@@ -32,15 +33,17 @@ import {
 export const SETTINGS_VERSION = 1;
 
 export const THEMES = [
-  { id: "midnight", name: "Midnight library", note: "Indigo night sky, candle gold, crimson ribbon" },
-  { id: "emerald", name: "Green reading room", note: "Bottle green, brass and a deep red ribbon" },
-  { id: "ember", name: "Fireside", note: "Warm wine-dark walls, amber light" },
-  { id: "twilight", name: "Twilight", note: "Dusky violet, silver-gold and rose" },
+  { id: "paper", name: "Paper", note: "Light: white page, black ink, cobalt blue" },
+  { id: "midnight", name: "Midnight", note: "Dark: deep indigo with amber" },
+  { id: "emerald", name: "Green room", note: "Dark: bottle green with brass" },
+  { id: "ember", name: "Fireside", note: "Dark: wine-dark with warm amber" },
+  { id: "twilight", name: "Twilight", note: "Dark: dusky violet with rose" },
 ];
 
 export const SECTIONS = [
   { id: "shelf", name: "Bookshelf" },
   { id: "now", name: "Reading now" },
+  { id: "next", name: "Up next" },
   { id: "favourites", name: "Favourites" },
   { id: "numbers", name: "Numbers" },
   { id: "reviews", name: "Reviews" },
@@ -56,7 +59,10 @@ export const SETTINGS_LIMITS = {
   bookEdits: 2000,
   addedBooks: 500,
   goal: 1000,
+  upNext: 24,
 };
+
+export const UP_NEXT_DEFAULT = 6;
 
 const THEME_IDS = new Set(THEMES.map((t) => t.id));
 const SECTION_IDS = SECTIONS.map((s) => s.id);
@@ -66,8 +72,9 @@ export function defaultSettings() {
   return {
     version: SETTINGS_VERSION,
     text: { title: "Ashad’s Books", tagline: "", about: "" },
-    theme: "midnight",
+    theme: "paper",
     sections: SECTIONS.map((s) => ({ id: s.id, show: true })),
+    up_next_count: UP_NEXT_DEFAULT,
     goals: {},
     hidden: [],
     favourites: [],
@@ -236,7 +243,7 @@ export function cleanSettings(raw) {
 
   if (raw.theme != null) {
     if (THEME_IDS.has(raw.theme)) out.theme = raw.theme;
-    else warnings.push(`theme "${String(raw.theme).slice(0, 40)}" is not one of ${[...THEME_IDS].join(", ")}, so midnight is used.`);
+    else warnings.push(`theme "${String(raw.theme).slice(0, 40)}" is not one of ${[...THEME_IDS].join(", ")}, so paper is used.`);
   }
 
   if (Array.isArray(raw.sections)) {
@@ -257,6 +264,12 @@ export function cleanSettings(raw) {
       seen.add(id);
     }
     out.sections = order;
+  }
+
+  if (raw.up_next_count != null) {
+    const n = Number(raw.up_next_count);
+    if (Number.isInteger(n) && n >= 1 && n <= SETTINGS_LIMITS.upNext) out.up_next_count = n;
+    else warnings.push(`up_next_count must be a whole number from 1 to ${SETTINGS_LIMITS.upNext}, so ${UP_NEXT_DEFAULT} is used.`);
   }
 
   if (isObject(raw.goals)) {

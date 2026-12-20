@@ -5,7 +5,7 @@
     "tagline": "",
     "about": ""
   },
-  "theme": "midnight",
+  "theme": "paper",
   "sections": [
     {
       "id": "shelf",
@@ -13,6 +13,10 @@
     },
     {
       "id": "now",
+      "show": true
+    },
+    {
+      "id": "next",
       "show": true
     },
     {
@@ -32,6 +36,7 @@
       "show": true
     }
   ],
+  "up_next_count": 6,
   "goals": {
     "2025": 30,
     "2026": 50,
