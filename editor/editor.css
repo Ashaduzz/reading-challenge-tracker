@@ -1,19 +1,89 @@
-/* The owner editor. Same night-library colours as the site, plain system
-   fonts, and nothing that moves except short colour fades (turned off for
-   reduced motion). */
+/* The owner editor. Same look as the site: white page, black ink, one
+   cobalt accent, Literata for headings and the system sans for the rest.
+   Nothing moves except short colour fades (off for reduced motion). */
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(fonts/literata-latin-opsz-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(fonts/literata-latin-opsz-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  --bg: #0f0c26;
-  --panel: #1a1a40;
-  --panel-raised: #23234f;
-  --line: rgb(240 229 200 / 0.16);
-  --paper: #f0e5c8;
-  --paper-dim: #bab3cc;
-  --gilt: #e6ba5e;
-  --gilt-soft: rgb(230 186 94 / 0.38);
-  --danger: #ff9b9b;
-  --radius: 10px;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-raised: #f5f5f3;
+  --line: #e3e3e3;
+  --ink: #141414;
+  --ink-2: #5c5c5c;
+  --accent: #2448d8;
+  --accent-soft: rgb(36 72 216 / 0.35);
+  --danger: #b3261e;
+  --on-accent: #ffffff;
+  --control-line: #cfcfcf;
+  --radius: 6px;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* The dark colour themes, the same as the site's. The editor follows the
+   theme picked in it, so choosing one previews it straight away. */
+[data-theme="midnight"],
+[data-theme="emerald"],
+[data-theme="ember"],
+[data-theme="twilight"] {
   color-scheme: dark;
+  --ink: #edebe5;
+  --danger: #ff9b9b;
+  --on-accent: #17141f;
+}
+
+[data-theme="midnight"] {
+  --bg: #13152a;
+  --panel-raised: #1c1f38;
+  --ink-2: #a9abc0;
+  --line: #2d3150;
+  --control-line: #3d4266;
+  --accent: #e4a853;
+}
+
+[data-theme="emerald"] {
+  --bg: #0f1f19;
+  --panel-raised: #172b23;
+  --ink-2: #a7b8ad;
+  --line: #263b31;
+  --control-line: #35503f;
+  --accent: #dcb65c;
+}
+
+[data-theme="ember"] {
+  --bg: #1d1113;
+  --panel-raised: #29181b;
+  --ink-2: #c8b4aa;
+  --line: #3b2529;
+  --control-line: #523439;
+  --accent: #eba65f;
+}
+
+[data-theme="twilight"] {
+  --bg: #1c1730;
+  --panel-raised: #261f3d;
+  --ink-2: #bcb1cf;
+  --line: #372e52;
+  --control-line: #4a3f6c;
+  --accent: #e7a0b6;
 }
 
 *,
@@ -25,9 +95,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(to bottom, #15163a, var(--bg));
-  color: var(--paper);
-  font: 1rem/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
   padding-bottom: 96px;
 }
 
@@ -37,20 +107,25 @@ p {
   margin: 0;
 }
 
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
 h1 {
-  font-size: 1.6rem;
-  font-weight: 400;
+  font-size: 1.75rem;
 }
 
 h2 {
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--gilt);
+  font-size: 1.4rem;
 }
 
 a {
-  color: var(--paper);
-  text-decoration-color: var(--gilt-soft);
+  color: var(--ink);
+  text-decoration-color: var(--accent-soft);
   text-underline-offset: 0.2em;
 }
 
@@ -70,7 +145,7 @@ cite {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gilt);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -84,12 +159,11 @@ cite {
 }
 
 .muted {
-  color: var(--paper-dim);
+  color: var(--ink-2);
 }
 
 .empty {
-  color: var(--paper-dim);
-  font-style: italic;
+  color: var(--ink-2);
 }
 
 /* ----------------------------------------------------------------- frame */
@@ -105,12 +179,14 @@ cite {
 }
 
 .bar-title {
+  font-family: var(--serif);
+  font-weight: 600;
   font-size: 1.3rem;
   margin-right: auto;
 }
 
 .bar-who {
-  color: var(--paper-dim);
+  color: var(--ink-2);
   font-size: 0.9rem;
 }
 
@@ -122,7 +198,7 @@ cite {
 
 .loading {
   padding: 40px 0;
-  color: var(--paper-dim);
+  color: var(--ink-2);
 }
 
 .tabs {
@@ -133,9 +209,24 @@ cite {
   border-bottom: 1px solid var(--line);
 }
 
+/* On a phone the tabs stay on one line and scroll sideways, like the site's menu. */
+@media (max-width: 600px) {
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+    padding-inline: 10px;
+  }
+}
+
 .tab {
   font: inherit;
-  color: var(--paper-dim);
+  margin-bottom: -1px;
+  color: var(--ink-2);
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -145,12 +236,13 @@ cite {
 }
 
 .tab:hover {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .tab[aria-current="page"] {
-  color: var(--paper);
-  border-bottom-color: var(--gilt);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
 }
 
 .tab-body {
@@ -158,13 +250,12 @@ cite {
   gap: 20px;
 }
 
+/* Each panel opens with the same heavy rule as the site's sections. */
 .panel {
   display: grid;
   gap: 16px;
-  padding: 24px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 18px 0 32px;
+  border-top: 2px solid var(--ink);
 }
 
 .sign-in {
@@ -186,7 +277,7 @@ cite {
 }
 
 .field-hint {
-  color: var(--paper-dim);
+  color: var(--ink-2);
   font-size: 0.85rem;
 }
 
@@ -203,10 +294,10 @@ select,
 textarea {
   width: 100%;
   font: inherit;
-  color: var(--paper);
+  color: var(--ink);
   background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
   padding: 10px 12px;
   min-height: 44px;
 }
@@ -218,22 +309,23 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: rgb(186 179 204 / 0.6);
+  color: var(--ink-2);
+  opacity: 0.7;
 }
 
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--gilt);
+  outline: 2px solid var(--accent);
   outline-offset: 0;
-  border-color: transparent;
+  border-color: var(--accent);
 }
 
 input[type="checkbox"],
 input[type="radio"] {
   width: 20px;
   height: 20px;
-  accent-color: var(--gilt);
+  accent-color: var(--accent);
   margin: 0;
   flex: none;
 }
@@ -282,26 +374,30 @@ input[type="radio"] {
   min-height: 44px;
   padding: 8px 18px;
   font: inherit;
-  color: #1a1330;
-  background: var(--gilt);
-  border: 1px solid var(--gilt);
-  border-radius: 999px;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .button:hover:not(:disabled) {
-  background: #f2cd7f;
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent) 82%, var(--ink));
 }
 
 .button-quiet {
-  color: var(--paper);
+  color: var(--ink);
   background: transparent;
-  border-color: var(--line);
+  border-color: var(--control-line);
+  font-weight: 400;
 }
 
 .button-quiet:hover:not(:disabled) {
   background: var(--panel-raised);
+  border-color: var(--ink);
 }
 
 .button-small {
@@ -333,9 +429,8 @@ input[type="radio"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  padding: 8px 12px;
-  background: var(--panel-raised);
-  border-radius: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .row-actions {
@@ -347,6 +442,9 @@ input[type="radio"] {
 
 .goal-year {
   min-width: 4ch;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: 1.15rem;
 }
 
@@ -362,8 +460,23 @@ input[type="radio"] {
 
 .fav-rank {
   min-width: 2ch;
-  color: var(--gilt);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
   font-size: 1.15rem;
+}
+
+.scope {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.group-label {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---------------------------------------------------------------- themes */
@@ -388,8 +501,8 @@ input[type="radio"] {
 }
 
 .theme:has(input:checked) {
-  border-color: var(--gilt);
-  background: var(--panel-raised);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .theme-text {
@@ -435,9 +548,8 @@ input[type="radio"] {
 }
 
 .book {
-  padding: 10px 12px;
-  background: var(--panel-raised);
-  border-radius: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .book.is-hidden .book-text {
@@ -459,6 +571,7 @@ input[type="radio"] {
 }
 
 .book-title {
+  font-family: var(--serif);
   font-size: 1.05rem;
 }
 
@@ -471,9 +584,9 @@ input[type="radio"] {
 
 .badge {
   padding: 0 8px;
-  border: 1px solid var(--gilt-soft);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--gilt);
+  color: var(--ink-2);
   font-size: 0.8rem;
 }
 
@@ -497,17 +610,17 @@ input[type="radio"] {
   align-items: center;
   gap: 8px 12px;
   padding: 12px max(20px, calc((100% - 920px) / 2));
-  background: rgb(15 12 38 / 0.96);
+  background: var(--bg);
   border-top: 1px solid var(--line);
 }
 
 .save-bar.is-dirty {
-  border-top-color: var(--gilt);
+  border-top: 2px solid var(--accent);
 }
 
 .save-status {
   flex: 1 1 300px;
-  color: var(--paper-dim);
+  color: var(--ink-2);
   font-size: 0.95rem;
 }
 
@@ -522,7 +635,7 @@ input[type="radio"] {
 }
 
 .save-notes {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {

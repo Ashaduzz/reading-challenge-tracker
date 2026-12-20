@@ -105,6 +105,9 @@ function move(list, i, by) {
 // --------------------------------------------------------------- save bar
 
 function updateSaveBar(message) {
+  // The editor wears the colours picked for the site, so a new pick shows at once.
+  const theme = state.settings?.theme;
+  if (THEMES.some((t) => t.id === theme)) document.documentElement.dataset.theme = theme;
   const bar = $("#save-bar");
   const status = $("#save-status");
   const isDirty = dirty();
@@ -184,9 +187,30 @@ function themeChoice(theme) {
   );
 }
 
+// Which part of the page each section belongs to, as the site groups them.
+const SECTION_SCOPE = {
+  shelf: "Follows the year picked",
+  numbers: "Follows the year picked",
+  now: "Right now",
+  next: "Right now",
+  favourites: "All years",
+  reviews: "All years",
+  library: "All years",
+};
+
 function renderSite(root) {
   const s = state.settings;
   const sections = h("ol", { class: "rows" });
+  const usualOrder = () => s.sections.every((x, i) => x.id === SECTIONS[i]?.id);
+  const reset = button(
+    "Use the usual order",
+    () => {
+      s.sections.sort((a, b) => SECTIONS.findIndex((x) => x.id === a.id) - SECTIONS.findIndex((x) => x.id === b.id));
+      drawSections();
+      changed();
+    },
+    { quiet: true, small: true }
+  );
   const drawSections = () => {
     clear(sections);
     s.sections.forEach((section, i) => {
@@ -206,6 +230,7 @@ function renderSite(root) {
           "li",
           { class: "row" },
           h("label", { class: "check" }, box, h("span", { text: name })),
+          h("span", { class: "scope", text: SECTION_SCOPE[section.id] || "" }),
           h(
             "span",
             { class: "row-actions" },
@@ -215,6 +240,7 @@ function renderSite(root) {
         )
       );
     });
+    reset.disabled = usualOrder();
   };
   drawSections();
 
@@ -246,8 +272,9 @@ function renderSite(root) {
       "section",
       { class: "panel" },
       h("h2", { text: "Sections" }),
-      h("p", { class: "muted", text: "Untick a section to hide it. Reading now, Up next, Favourites and Reviews also hide themselves when they’re empty. The bookshelf and numbers change with the year picked at the top; the rest cover every year." }),
+      h("p", { class: "muted", text: "The usual order goes from this year, to what you’re reading now, to every book. Untick a section to hide it. Reading now, Up next, Favourites and Reviews also hide themselves when they’re empty." }),
       sections,
+      h("div", null, reset),
       field(
         "Books on the Up next shelf",
         h("input", {
@@ -338,7 +365,7 @@ function renderGoals(root) {
 
   append(
     root,
-    h("section", { class: "panel" }, h("h2", { text: "Reading goals" }), h("p", { class: "muted", text: "How many books you want to finish each year. The shelf shows a ribbon at the goal." }), list),
+    h("section", { class: "panel" }, h("h2", { text: "Reading goals" }), h("p", { class: "muted", text: "How many books you want to finish each year. The shelf marks where the goal falls, and the headline says how you’re doing against it." }), list),
     h("section", { class: "panel" }, h("h2", { text: "Add a year" }), add, error)
   );
 }
@@ -617,7 +644,7 @@ function renderFavourites(root) {
     h(
       "section",
       { class: "panel" },
-      h("h2", { text: "Favourites shelf" }),
+      h("h2", { text: "All-time favourites" }),
       h("p", { class: "muted", text: `Shown on the site in this order, up to ${SETTINGS_LIMITS.favourites} books. Add books from the Books tab.` }),
       favs.length ? list : h("p", { class: "empty" }, "No favourites yet. ", button("Pick some in Books", () => selectTab("books"), { quiet: true, small: true }))
     )
