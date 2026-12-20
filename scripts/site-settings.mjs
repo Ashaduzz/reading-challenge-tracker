@@ -41,13 +41,14 @@ export const THEMES = [
 ];
 
 export const SECTIONS = [
-  { id: "shelf", name: "Bookshelf" },
+  // This year first, then what's on the go, then everything ever read.
+  { id: "shelf", name: "Bookshelf (this year)" },
+  { id: "numbers", name: "Numbers (this year)" },
   { id: "now", name: "Reading now" },
   { id: "next", name: "Up next" },
-  { id: "favourites", name: "Favourites" },
-  { id: "numbers", name: "Numbers" },
+  { id: "favourites", name: "All-time favourites" },
   { id: "reviews", name: "Reviews" },
-  { id: "library", name: "Library" },
+  { id: "library", name: "All books" },
 ];
 
 export const SETTINGS_LIMITS = {

@@ -12,6 +12,10 @@
       "show": true
     },
     {
+      "id": "numbers",
+      "show": true
+    },
+    {
       "id": "now",
       "show": true
     },
@@ -21,10 +25,6 @@
     },
     {
       "id": "favourites",
-      "show": true
-    },
-    {
-      "id": "numbers",
       "show": true
     },
     {

@@ -425,6 +425,10 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
+.year-tabs-inline {
+  margin-bottom: 0;
+}
+
 .year-tab {
   padding: 4px 0;
   color: var(--ink-2);
@@ -1164,7 +1168,7 @@ button:focus-visible > .cover {
 
 /* --------------------------------------------------------------- library */
 
-.library-head {
+.section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;

@@ -246,7 +246,7 @@ function renderSite(root) {
       "section",
       { class: "panel" },
       h("h2", { text: "Sections" }),
-      h("p", { class: "muted", text: "Untick a section to hide it. Reading now, Up next and Favourites also hide themselves when they’re empty." }),
+      h("p", { class: "muted", text: "Untick a section to hide it. Reading now, Up next, Favourites and Reviews also hide themselves when they’re empty. The bookshelf and numbers change with the year picked at the top; the rest cover every year." }),
       sections,
       field(
         "Books on the Up next shelf",
