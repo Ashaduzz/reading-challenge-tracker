@@ -1362,7 +1362,7 @@
     {
       "title": "Strange the Dreamer",
       "author": "Laini Taylor",
-      "status": "reading",
+      "status": "read",
       "date_started": "2026-12-11",
       "genre": ["Fiction"],
       "page_count": 544,
@@ -1370,7 +1370,9 @@
       "bookorbit_id": 505,
       "goodreads_url": "https://www.goodreads.com/book/show/28449207",
       "cover_file": "covers/bookorbit/505-8ed6ca4ab2d1.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "date_finished": "2026-12-24",
+      "rating": 4.5
     }
   ],
   "up_next": [
