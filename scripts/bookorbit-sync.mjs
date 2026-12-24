@@ -17,6 +17,15 @@
 //     when books.json has "publish_bookorbit_reviews": true. A review typed
 //     into books.json by hand is never replaced.
 //   - a cover you set in BookOrbit wins over every other cover.
+//
+// Rereads: BookOrbit's reading history has one entry per finished attempt. The
+// earliest one with a finish date is the book's own entry, so a reread never
+// moves it. Every later one goes in the book's "rereads" list, and the site
+// shows each as a book of its own, tagged "Reread" (the owner editor can hide
+// any of them). An attempt changed or deleted in BookOrbit changes here too;
+// one typed into books.json by hand (no bookorbit_read_id) is kept. A reread
+// still being read isn't shown until it is finished.
+//
 // Every book also gets its best cover and a Goodreads link (book-extras.mjs).
 //
 // Other rules:
@@ -66,6 +75,9 @@ export const isGuessed = (book, key) => guessed.get(book)?.has(key) ?? false;
 // BookOrbit's "Mistborn" with subtitle "The Final Empire" finds the site's
 // "The Final Empire".
 const fullTitles = new WeakMap();
+// BookOrbit books that were finished at least once, even if they are being
+// read again now.
+const finishedBefore = new WeakSet();
 
 // ---------------------------------------------------------------- matching
 
@@ -224,6 +236,7 @@ export function genresOf(item) {
   return tags.size ? ["Fiction"] : [];
 }
 
+// Works for a book and for one read in the reading history.
 function ratingOf(item) {
   const value = Number(item.ratingExact ?? item.rating);
   if (!Number.isFinite(value) || value <= 0 || value > 5) return null;
@@ -270,6 +283,51 @@ export function toSiteBook(item, { today, timeZone } = {}) {
   const subtitle = String(item.subtitle || "").trim();
   if (subtitle) fullTitles.set(book, `${book.title}: ${subtitle}`);
   return book;
+}
+
+// Puts BookOrbit's reading history (fetchReadingHistory) onto the books from
+// toSiteBook, in place: the earliest dated read becomes the book's own dates,
+// later ones its rereads. Reads without a finish date can't be placed on the
+// site, so they are left out.
+export function applyHistory(orbitBooks, history, { timeZone } = {}) {
+  const byBook = new Map();
+  for (const read of history) {
+    if (!read || (read.outcome && read.outcome !== "completed") || !Number.isInteger(read.bookId)) continue;
+    if (!byBook.has(read.bookId)) byBook.set(read.bookId, []);
+    byBook.get(read.bookId).push(read);
+  }
+  for (const book of orbitBooks) {
+    const reads = byBook.get(book.bookorbit_id);
+    if (!reads) continue;
+    finishedBefore.add(book);
+    const dated = reads
+      .map((read) => ({
+        id: read.id,
+        started: toLocalDate(read.startedOn, timeZone),
+        finished: toLocalDate(read.endedOn, timeZone),
+        rating: ratingOf(read),
+      }))
+      .filter((r) => r.finished)
+      .sort((a, b) => a.finished.localeCompare(b.finished) || a.id - b.id);
+    if (!dated.length) continue;
+
+    const [first, ...later] = dated;
+    // With one finished read the book's own rating is that read's rating.
+    const rating = book.status === "read" && !later.length ? book.rating : (first.rating ?? book.rating);
+    book.status = "read";
+    book.date_finished = first.finished;
+    if (first.started) book.date_started = first.started;
+    else delete book.date_started;
+    if (rating != null) book.rating = rating;
+    guessed.delete(book);
+    book.rereads = later.map((r) => ({
+      ...(r.started ? { date_started: r.started } : {}),
+      date_finished: r.finished,
+      ...(r.rating != null ? { rating: r.rating } : {}),
+      ...(Number.isInteger(r.id) ? { bookorbit_read_id: r.id } : {}),
+    }));
+  }
+  return orbitBooks;
 }
 
 // Your BookOrbit personal review, as plain text, or null.
@@ -343,10 +401,29 @@ function applyReview(book, orbit) {
   }
 }
 
+// The rereads list follows BookOrbit's reading history; rereads typed into
+// books.json stay. orbit.rereads is only set when the history is known.
+function applyRereads(book, orbit, finishedWas) {
+  if (!("rereads" in orbit)) return;
+  const typed = (Array.isArray(book.rereads) ? book.rereads : []).filter(
+    (r) => r && r.bookorbit_read_id == null && !orbit.rereads.some((o) => o.date_finished === r.date_finished)
+  );
+  const rereads = [...typed, ...orbit.rereads].sort((a, b) =>
+    String(a.date_finished).localeCompare(String(b.date_finished))
+  );
+  if (rereads.length) book.rereads = rereads;
+  else delete book.rereads;
+  // An earlier read was added in BookOrbit: the read marked "reread" here is
+  // now in the list, so the mark no longer belongs to the book's own entry.
+  if (book.reread && book.date_finished !== finishedWas && rereads.some((r) => r.date_finished === finishedWas))
+    delete book.reread;
+}
+
 // A book this sync added follows BookOrbit's status, dates and rating, so
 // fixing a date in BookOrbit fixes it on the site too. Genre, cover and page
-// count are kept.
+// count are kept. Starting a reread leaves the finished read as it is.
 function refreshSynced(book, orbit) {
+  if (orbit.status === "reading" && !isSiteReading(book) && finishedBefore.has(orbit)) return;
   for (const key of ["status", "date_started", "date_finished", "rating"]) {
     if (orbit[key] == null) delete book[key];
     else if (!(isGuessed(orbit, key) && book[key])) book[key] = orbit[key];
@@ -397,6 +474,7 @@ export function mergeBooks(siteBooks, orbitBooks) {
     if (!target) {
       const entry = { ...orbit };
       delete entry.review;
+      if (!entry.rereads?.length) delete entry.rereads;
       applyReview(entry, orbit);
       books.push(entry);
       added.push(entry);
@@ -404,9 +482,11 @@ export function mergeBooks(siteBooks, orbitBooks) {
     }
     const before = JSON.stringify(target);
     const wasReading = isSiteReading(target);
+    const finishedWas = target.date_finished;
     if (target.source === SOURCE_TAG) refreshSynced(target, orbit);
     else refreshHandAdded(target, orbit);
     if (orbit.bookorbit_id != null) target.bookorbit_id = orbit.bookorbit_id;
+    applyRereads(target, orbit, finishedWas);
     applyReview(target, orbit);
     if (wasReading && !isSiteReading(target)) finished.push(target);
     else if (JSON.stringify(target) !== before) updated.push(target);
@@ -521,6 +601,30 @@ export async function fetchDetails(baseUrl, apiKey, ids, fetchImpl = fetch) {
   return details;
 }
 
+// Every finished read BookOrbit has a record of, rereads included: one item
+// per attempt, each with its own dates, rating and read number.
+export async function fetchReadingHistory(baseUrl, apiKey, fetchImpl = fetch) {
+  const reads = [];
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const query = new URLSearchParams({
+      outcomes: "completed",
+      sort: "oldest",
+      offset: String(reads.length),
+      limit: String(PAGE_SIZE),
+    });
+    const res = await fetchImpl(`${baseUrl}/api/v1/reading-history?${query}`, {
+      headers: { Accept: "application/json", "X-Api-Key": apiKey },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`BookOrbit reading history failed: HTTP ${res.status}`);
+    const body = await res.json();
+    if (!Array.isArray(body?.items)) throw new Error("BookOrbit's reading history has an unknown shape.");
+    reads.push(...body.items);
+    if (body.items.length < PAGE_SIZE || reads.length >= Number(body.total ?? Infinity)) break;
+  }
+  return reads;
+}
+
 // ------------------------------------------------------------------- main
 
 async function main() {
@@ -558,6 +662,9 @@ async function main() {
   const orbitBooks = items
     .map((item) => toSiteBook(item, { today, timeZone }))
     .filter((b) => b && !isHidden(b, hidden));
+  // If the history can't be read, stop here: without it a reread would
+  // replace the dates of the original read.
+  applyHistory(orbitBooks, await fetchReadingHistory(baseUrl, apiKey), { timeZone });
   console.log(
     `BookOrbit: ${items.length} books, ${orbitBooks.filter((b) => b.status === "read").length} read, ${orbitBooks.filter((b) => b.status === "reading").length} currently reading.`
   );
@@ -603,6 +710,8 @@ async function main() {
       .filter((k) => old[k] !== b[k])
       .map((k) => `${k} ${old[k] ?? "-"} -> ${b[k] ?? "-"}`);
     if (old.review !== b.review) parts.push("review");
+    if (JSON.stringify(old.rereads) !== JSON.stringify(b.rereads))
+      parts.push(`rereads finished ${(b.rereads || []).map((r) => r.date_finished).join(", ") || "-"}`);
     return parts.length ? `${line(b)}: ${parts.join(", ")}` : null;
   };
   if (result.added.length)

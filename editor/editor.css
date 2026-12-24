@@ -590,6 +590,26 @@ input[type="radio"] {
   font-size: 0.8rem;
 }
 
+.rereads {
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+  border-inline-start: 2px solid var(--line);
+}
+
+.reread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.reread.is-hidden .reread-text {
+  text-decoration: line-through;
+}
+
 .edit-panel {
   display: grid;
   gap: 16px;

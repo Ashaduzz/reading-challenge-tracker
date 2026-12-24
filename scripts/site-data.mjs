@@ -249,6 +249,9 @@ export function normalizeLibrary(raw) {
     if (unique.length) book.genres = unique;
 
     if (entry.reread === true) book.reread = true;
+    // Only on a reread whose original read is on the site as well.
+    const firstRead = cleanDate(entry.first_read);
+    if (firstRead) book.firstRead = firstRead;
 
     // Place on the Favourites shelf, set by the owner editor.
     if (Number.isInteger(entry.favourite) && entry.favourite > 0 && entry.favourite <= 100)

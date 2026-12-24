@@ -55,6 +55,10 @@ node scripts/build-editor.mjs   # editor -> worker/public (served by the worker)
   the ones in books.json, hand-added books included. A value BookOrbit lacks
   never wipes one in books.json. A review typed into books.json is never
   replaced. Extra fields such as `reread` and `genre` must survive the sync.
+- A reread never moves a book: its own dates are its earliest dated read in
+  BookOrbit's reading history, and later reads go in its `rereads` list. The
+  build turns each one into its own entry (`expandRereads`) unless
+  `hidden_rereads` in site-settings.json lists it.
 - Never fetch or scrape goodreads.com: links are built from IDs and ISBNs.
 - The editor worker writes only `site-settings.json`, always after
   `cleanSettings()`. Keep `scripts/site-settings.mjs` and `site-data.mjs` free

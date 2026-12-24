@@ -401,6 +401,20 @@ function toggleHidden(book) {
   else list.splice(i, 1);
 }
 
+const isThisReread = (hidden, book, reread) =>
+  sameRef(hidden, book) &&
+  (hidden.read_id != null && reread.read_id != null
+    ? hidden.read_id === reread.read_id
+    : hidden.date_finished === reread.date_finished);
+const isHiddenReread = (book, reread) => state.settings.hidden_rereads.some((x) => isThisReread(x, book, reread));
+
+function toggleReread(book, reread) {
+  const list = state.settings.hidden_rereads;
+  const i = list.findIndex((x) => isThisReread(x, book, reread));
+  if (i !== -1) list.splice(i, 1);
+  else list.push({ ...refOf(book), date_finished: reread.date_finished, ...(reread.read_id != null ? { read_id: reread.read_id } : {}) });
+}
+
 function toggleFavourite(book) {
   const list = state.settings.favourites;
   const i = list.findIndex((x) => sameRef(x, book));
@@ -483,6 +497,33 @@ function editPanel(book) {
   );
 }
 
+const longDate = (iso) =>
+  new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+
+// Each finished reread, with a switch to keep it off the site. The original
+// read is never touched.
+function rereadList(book) {
+  return h(
+    "ul",
+    { class: "rereads", "aria-label": `Rereads of ${book.title}` },
+    book.rereads.map((r) => {
+      const hidden = isHiddenReread(book, r);
+      const when = longDate(r.date_finished);
+      return h(
+        "li",
+        { class: ["reread", hidden && "is-hidden"] },
+        h("span", { class: "reread-text", text: `Reread, finished ${when}` }),
+        hidden ? h("span", { class: "badge", text: "Hidden" }) : null,
+        button(hidden ? "Show this reread" : "Hide this reread", () => (toggleReread(book, r), render(), changed()), {
+          quiet: true,
+          small: true,
+          label: `${hidden ? "Show" : "Hide"} the reread of ${book.title} finished ${when}`,
+        })
+      );
+    })
+  );
+}
+
 function bookRow(book) {
   const key = bookKey(book);
   const hidden = isHiddenBook(book);
@@ -547,6 +588,7 @@ function bookRow(book) {
           : null
       )
     ),
+    book.rereads?.length && !hidden ? rereadList(book) : null,
     open ? editPanel(book) : null
   );
 }
@@ -555,6 +597,7 @@ function matches(b) {
   const q = state.query.trim().toLowerCase();
   if (q && !`${b.title} ${b.author}`.toLowerCase().includes(q)) return false;
   if (state.filter === "hidden") return isHiddenBook(b);
+  if (state.filter === "rereads") return !!b.rereads?.length;
   if (state.filter === "edited") return !!editFor(b) || b.kind === "added";
   if (state.filter === "favourites") return isFavourite(b);
   if (state.filter === "reviews") return !!(editFor(b)?.review ?? b.review);
@@ -585,6 +628,7 @@ function renderBooks(root) {
       ["all", "All books"],
       ["reviews", "With a review"],
       ["favourites", "Favourites"],
+      ["rereads", "Read more than once"],
       ["hidden", "Hidden"],
       ["edited", "Changed here"],
     ].map(([v, t]) => h("option", { value: v, selected: state.filter === v, text: t }))
@@ -608,7 +652,7 @@ function renderBooks(root) {
       h("h2", { text: "Books" }),
       h(
         "p",
-        { class: "muted", text: "Dates, ratings and read status come from BookOrbit, so change those there. Here you can write reviews, hide books, pick favourites and fix covers or links." }
+        { class: "muted", text: "Dates, ratings and read status come from BookOrbit, so change those there. Here you can write reviews, hide books or single rereads, pick favourites and fix covers or links." }
       ),
       h("div", { class: "toolbar" }, field("Search", search), field("Show", filter)),
       count,

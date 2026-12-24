@@ -48,9 +48,15 @@ Each book in `books.json` looks like this:
 - `rating` is 0.25 to 5 in quarter steps.
 - `review` is optional plain text (up to 4,000 characters). It shows on the
   book and in the “What I thought” section.
+- `rereads` is an optional list of later reads, each with its own
+  `date_finished` and optional `date_started` and `rating`. The book's own
+  dates stay those of the first read; each reread shows as a book of its own
+  with a “Reread” tag and counts toward that year's goal. The sync fills the
+  list from BookOrbit's attempts.
 - Yearly goals and hidden books live in `site-settings.json` (the editor
   changes them): `"goals": { "2026": 50 }`, and `"hidden"` lists books by
   title and author that never show, even if BookOrbit has them as read.
+  `"hidden_rereads"` leaves off single rereads and keeps the original read.
 
 Pushing to `main` rebuilds and republishes the site.
 

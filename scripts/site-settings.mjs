@@ -9,6 +9,7 @@
 //   up_next_count how many "want to read" books the Up next shelf shows
 //   goals         books to finish each year
 //   hidden        books that never show on the site
+//   hidden_rereads  single rereads to leave off; the book itself still shows
 //   favourites    books for the Favourites shelf, in the order shown
 //   book_edits    per-book changes: review, genres, reread, cover, Goodreads
 //   added_books   books typed in by hand that are not in BookOrbit
@@ -57,6 +58,7 @@ export const SETTINGS_LIMITS = {
   about: 1500,
   favourites: 24,
   hidden: 500,
+  hiddenRereads: 500,
   bookEdits: 2000,
   addedBooks: 500,
   goal: 1000,
@@ -78,6 +80,7 @@ export function defaultSettings() {
     up_next_count: UP_NEXT_DEFAULT,
     goals: {},
     hidden: [],
+    hidden_rereads: [],
     favourites: [],
     book_edits: [],
     added_books: [],
@@ -131,6 +134,29 @@ function cleanRefs(list, max, where, warnings) {
     }
   }
   return out;
+}
+
+// One reread: the book, the day it was finished and, when BookOrbit knows it,
+// the id of that read there.
+function cleanHiddenRereads(list, warnings) {
+  if (list == null) return [];
+  if (!Array.isArray(list)) {
+    warnings.push("hidden_rereads is not a list, ignored.");
+    return [];
+  }
+  const byKey = new Map();
+  for (const item of list.slice(0, SETTINGS_LIMITS.hiddenRereads)) {
+    const ref = cleanRef(item);
+    const finished = ref && cleanDate(item.date_finished);
+    if (!finished) {
+      warnings.push("hidden_rereads has an entry without a title or finish date, skipped.");
+      continue;
+    }
+    const entry = { ...ref, date_finished: finished };
+    if (Number.isSafeInteger(item.read_id) && item.read_id > 0) entry.read_id = item.read_id;
+    byKey.set(`${bookKey(ref)}|${entry.read_id ?? finished}`, entry);
+  }
+  return [...byKey.values()];
 }
 
 function cleanGenres(value) {
@@ -284,6 +310,7 @@ export function cleanSettings(raw) {
   }
 
   out.hidden = cleanRefs(raw.hidden, SETTINGS_LIMITS.hidden, "hidden", warnings);
+  out.hidden_rereads = cleanHiddenRereads(raw.hidden_rereads, warnings);
   out.favourites = cleanRefs(raw.favourites, SETTINGS_LIMITS.favourites, "favourites", warnings);
 
   if (Array.isArray(raw.book_edits)) {
