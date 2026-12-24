@@ -39,7 +39,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: env.BOOKORBIT_API_KEY != ''
         with:
-          ref: main
+          # A dry run writes nothing, so it can try out another branch.
+          ref: ${{ inputs.dry_run && github.ref || 'main' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.BOOKORBIT_API_KEY != ''

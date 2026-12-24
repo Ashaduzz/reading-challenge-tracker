@@ -521,6 +521,30 @@ export async function fetchDetails(baseUrl, apiKey, ids, fetchImpl = fetch) {
   return details;
 }
 
+// Every finished read BookOrbit has a record of, rereads included: one item
+// per attempt, each with its own dates, rating and read number.
+export async function fetchReadingHistory(baseUrl, apiKey, fetchImpl = fetch) {
+  const reads = [];
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const query = new URLSearchParams({
+      outcomes: "completed",
+      sort: "oldest",
+      offset: String(reads.length),
+      limit: String(PAGE_SIZE),
+    });
+    const res = await fetchImpl(`${baseUrl}/api/v1/reading-history?${query}`, {
+      headers: { Accept: "application/json", "X-Api-Key": apiKey },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`BookOrbit reading history failed: HTTP ${res.status}`);
+    const body = await res.json();
+    if (!Array.isArray(body?.items)) throw new Error("BookOrbit's reading history has an unknown shape.");
+    reads.push(...body.items);
+    if (body.items.length < PAGE_SIZE || reads.length >= Number(body.total ?? Infinity)) break;
+  }
+  return reads;
+}
+
 // ------------------------------------------------------------------- main
 
 async function main() {
@@ -561,6 +585,23 @@ async function main() {
   console.log(
     `BookOrbit: ${items.length} books, ${orbitBooks.filter((b) => b.status === "read").length} read, ${orbitBooks.filter((b) => b.status === "reading").length} currently reading.`
   );
+
+  // PROBE
+  if (dryRun) {
+    const reads = await fetchReadingHistory(baseUrl, apiKey);
+    console.log("PROBE reads", reads.length, "keys", reads[0] && Object.entries(reads[0]).map(([k, v]) => `${k}:${typeof v}`).join(" "));
+    const n = new Map();
+    for (const r of reads) n.set(r.bookId, [...(n.get(r.bookId) || []), r]);
+    let same = 0;
+    for (const o of orbitBooks) {
+      const rs = n.get(o.bookorbit_id) || [];
+      const ok = rs.length === 1 && rs[0].startedOn === (o.date_started ?? null) && rs[0].endedOn === o.date_finished;
+      if (ok || (o.status === "reading" && !rs.length)) { same += 1; continue; }
+      const site = siteBooks.find((b) => b.bookorbit_id === o.bookorbit_id);
+      console.log("PROBE", o.title, "|", o.status, o.date_started, o.date_finished, o.rating, "| site", site?.date_started, site?.date_finished, site?.reread, "|", rs.map((r) => `#${r.readNumber}/${r.completedReads} id${r.id} ${r.startedOn}..${r.endedOn} r${r.ratingExact ?? r.rating}`).join("; "));
+    }
+    console.log("PROBE same", same, "of", orbitBooks.length);
+  }
 
   // Details for every book that is or will be on the site.
   const siteIds = siteBooks.map((b) => b.bookorbit_id).filter((id) => id != null);
