@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  applyHistory,
   fetchAllBooks,
+  fetchReadingHistory,
   genresOf,
   mergeBooks,
   sameBook,
@@ -529,4 +531,82 @@ test("up next takes want-to-read books, newest added first, and skips the rest",
   assert.equal(list[1].page_count, 272);
   assert.equal(list[1].cover_url, "https://covers.openlibrary.org/b/id/1-L.jpg");
   assert.equal(upNextFrom(items, { limit: 1 }).length, 1);
+});
+
+// ---------------------------------------------------------------- rereads
+
+const read = (id, bookId, startedOn, endedOn, rating = null) => ({ id, bookId, startedOn, endedOn, rating, ratingExact: null, outcome: "completed" });
+const quest = (readStatus) => toSiteBook(orbit("Assassin's Quest", ["Robin Hobb"], readStatus, { id: 331, rating: 5 }), opts);
+const questOnSite = (extra = {}) => ({
+  title: "Assassin's Quest", author: "Robin Hobb", status: "read", date_started: "2026-08-07", date_finished: "2026-08-12", rating: 4, bookorbit_id: 331, ...extra,
+});
+const august = read(5, 331, "2026-08-07", "2026-08-12", 4);
+const december = read(90, 331, "2026-12-12", "2026-12-21", 5);
+const latest = { status: "read", startedAt: "2026-12-12T00:00:00Z", finishedAt: "2026-12-21T00:00:00Z" };
+const sync = (site, orbitBook, history) => mergeBooks(site, applyHistory([orbitBook], history)).books[0];
+
+test("a reread is added next to the original read, which keeps its dates", () => {
+  for (const source of [undefined, "bookorbit"]) {
+    const book = sync([questOnSite({ source })], quest(latest), [december, august]);
+    assert.equal(book.date_started, "2026-08-07");
+    assert.equal(book.date_finished, "2026-08-12");
+    assert.equal(book.rating, 4);
+    assert.deepEqual(book.rereads, [{ date_started: "2026-12-12", date_finished: "2026-12-21", rating: 5, bookorbit_read_id: 90 }]);
+    // The next run changes nothing.
+    assert.equal(mergeBooks([book], applyHistory([quest(latest)], [december, august])).updated.length, 0);
+  }
+});
+
+test("a book a reread had already moved goes back to its first read", () => {
+  const book = sync([questOnSite({ date_started: "2026-12-12", date_finished: "2026-12-21" })], quest(latest), [august, december]);
+  assert.equal(book.date_finished, "2026-08-12");
+  assert.equal(book.rereads.length, 1);
+});
+
+test("starting a reread leaves the finished read alone", () => {
+  for (const source of [undefined, "bookorbit"]) {
+    const rereading = { status: "rereading", startedAt: "2026-12-12T00:00:00Z" };
+    assert.deepEqual(sync([questOnSite({ source })], quest(rereading), [august]), questOnSite({ source }));
+    // The same when the finished read has no date in BookOrbit.
+    assert.deepEqual(sync([questOnSite({ source })], quest(rereading), [read(5, 331, null, null)]), questOnSite({ source }));
+  }
+});
+
+test("a reread deleted in BookOrbit goes, one typed by hand stays", () => {
+  const typed = { date_finished: "2026-10-01" };
+  const site = questOnSite({ rereads: [typed, { date_finished: "2026-12-21", bookorbit_read_id: 90 }] });
+  assert.deepEqual(sync([site], quest(latest), [august]).rereads, [typed]);
+});
+
+test("a read without a finish date is not shown", () => {
+  const book = sync([questOnSite()], quest(latest), [read(3, 331, null, null), august]);
+  assert.equal(book.date_finished, "2026-08-12");
+  assert.equal(book.rereads, undefined);
+});
+
+test("an earlier read added in BookOrbit takes the reread mark's place", () => {
+  const book = sync([questOnSite({ reread: true })], quest(latest), [read(2, 331, "2019-01-01", "2019-02-01"), august]);
+  assert.equal(book.date_finished, "2019-02-01");
+  assert.equal(book.reread, undefined);
+  assert.equal(book.rereads[0].date_finished, "2026-08-12");
+});
+
+test("a new book comes with its rereads, or none", () => {
+  assert.equal(sync([], quest(latest), [august, december]).rereads.length, 1);
+  assert.equal("rereads" in sync([], quest(latest), [august]), false);
+});
+
+test("fetchReadingHistory pages through every read and stops on errors", async () => {
+  const all = Array.from({ length: 150 }, (_, i) => read(i + 1, i + 1, "2026-01-01", "2026-01-02"));
+  const urls = [];
+  const fake = async (url) => {
+    urls.push(url);
+    const q = new URL(url).searchParams;
+    const at = Number(q.get("offset"));
+    return Response.json({ items: all.slice(at, at + Number(q.get("limit"))), total: all.length });
+  };
+  assert.equal((await fetchReadingHistory("https://books.example", "key", fake)).length, 150);
+  assert.equal(urls.length, 2);
+  await assert.rejects(fetchReadingHistory("https://books.example", "key", async () => new Response("", { status: 500 })), /HTTP 500/);
+  await assert.rejects(fetchReadingHistory("https://books.example", "key", async () => Response.json({})), /unknown shape/);
 });

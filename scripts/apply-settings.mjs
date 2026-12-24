@@ -5,6 +5,8 @@
 // Order of what wins, for one book:
 //   - an edit made in the editor (review, genres, reread, cover, Goodreads)
 //   - then whatever books.json has (BookOrbit sync, covers.json, hand edits)
+// Rereads (a book's "rereads" list, from BookOrbit) become entries of their
+// own here, except the ones hidden in the editor.
 // A book added in the editor is left out if books.json already has it (for
 // example once BookOrbit marks it read), so it never shows twice.
 
@@ -41,6 +43,42 @@ export function mergedGoals(raw, settings) {
   for (const [year, n] of Object.entries(settings?.goals || {})) goals[year] = n;
   for (const [year, n] of Object.entries(goals)) if (!n) delete goals[year];
   return goals;
+}
+
+// Is this the reread the editor hid? By BookOrbit's read id, so it stays
+// hidden when its dates are corrected; by finish date when there is no id.
+export function isHiddenReread(book, reread, hiddenRereads) {
+  return hiddenRereads.some(
+    (h) =>
+      closeBook(h, book) &&
+      (h.read_id != null && reread.bookorbit_read_id != null
+        ? h.read_id === reread.bookorbit_read_id
+        : h.date_finished === reread.date_finished)
+  );
+}
+
+// Each book, followed by one entry per reread that isn't hidden: the same
+// book with that read's own dates and rating. It stays off the Favourites
+// shelf, which already has the book.
+export function expandRereads(books, hiddenRereads = []) {
+  return books.flatMap((book) => {
+    const { rereads, ...own } = book;
+    if (!Array.isArray(rereads) || own.status !== "read") return [own];
+    const { date_started, date_finished, rating, favourite, ...shared } = own;
+    return [
+      own,
+      ...rereads
+        .filter((r) => r && typeof r === "object" && !isHiddenReread(book, r, hiddenRereads))
+        .map((r) => ({
+          ...shared,
+          date_started: r.date_started,
+          date_finished: r.date_finished,
+          rating: r.rating,
+          reread: true,
+          first_read: date_finished,
+        })),
+    ];
+  });
 }
 
 // Returns { books, upNext, goals, warnings }: books.json's books with the
@@ -101,7 +139,7 @@ export function applySettings(raw, settings, { applyCovers } = {}) {
     .map((b) => ({ ...b }));
   applyCovers?.(upNext);
 
-  return { books: shown, upNext, goals: mergedGoals(raw, settings), warnings };
+  return { books: expandRereads(shown, settings.hidden_rereads), upNext, goals: mergedGoals(raw, settings), warnings };
 }
 
 // What the page needs to know about the editor's choices.

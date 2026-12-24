@@ -146,11 +146,13 @@ export function assignCloth(books) {
   const inSeries = new Map();
   for (const b of books) {
     const name = seriesName(b);
-    if (name) inSeries.set(name, (inSeries.get(name) || 0) + 1);
+    if (!name) continue;
+    if (!inSeries.has(name)) inSeries.set(name, new Set());
+    inSeries.get(name).add(b.title); // a reread isn't a second book
   }
   const groupOf = (b) => {
     const name = seriesName(b);
-    return name && inSeries.get(name) > 1 ? `series:${name}` : `author:${b.author}`;
+    return name && inSeries.get(name).size > 1 ? `series:${name}` : `author:${b.author}`;
   };
   const when = (b) => b.finished || b.started || "9999";
   const inOrder = [...books].sort((a, b) => when(a).localeCompare(when(b)) || a.title.localeCompare(b.title));

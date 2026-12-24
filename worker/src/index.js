@@ -288,6 +288,12 @@ export function summarizeBooks(raw) {
       review_source: b.review_source === "bookorbit" ? "bookorbit" : "",
       genre: Array.isArray(b.genre) ? b.genre.filter((g) => typeof g === "string") : [],
       reread: b.reread === true,
+      rereads: (Array.isArray(b.rereads) ? b.rereads : [])
+        .filter((r) => r && typeof r.date_finished === "string")
+        .map((r) => ({
+          date_finished: r.date_finished,
+          read_id: Number.isInteger(r.bookorbit_read_id) ? r.bookorbit_read_id : null,
+        })),
       goodreads_url: typeof b.goodreads_url === "string" ? b.goodreads_url : "",
     }));
 }

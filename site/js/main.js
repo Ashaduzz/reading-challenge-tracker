@@ -136,6 +136,7 @@ function bookLabel(book) {
   const bits = [`${book.title} by ${book.author}`];
   if (seriesText(book)) bits.push(seriesText(book));
   if (book.status === "reading") bits.push("reading now");
+  if (book.reread) bits.push("reread");
   if (book.rating != null) bits.push(`rated ${ratingText(book.rating)} of 5`);
   if (book.finished) bits.push(`finished ${formatDay(book.finished)}`);
   return bits.join(", ");
@@ -607,7 +608,7 @@ function timeline(story) {
         h(
           "li",
           { class: "tl-row" },
-          h("span", { class: "tl-title", text: r.book.title }),
+          h("span", { class: "tl-title" }, r.book.title, r.book.firstRead ? h("span", { class: "tl-again", text: " (reread)" }) : null),
           h(
             "span",
             { class: "tl-track" },
@@ -645,7 +646,7 @@ function timeline(story) {
 
 function renderReviews() {
   const reviewed = data.books
-    .filter((b) => b.review)
+    .filter((b) => b.review && !b.firstRead) // a reread shares the book's review
     .sort((a, b) => (b.finished || b.started || "").localeCompare(a.finished || a.started || ""));
   showSection("reviews", reviewed.length > 0);
   const list = clear($("#review-list"));
@@ -750,7 +751,7 @@ function renderLibrary() {
           h(
             "span",
             { class: "card-meta" },
-            book.status === "reading" ? h("span", { class: "tag", text: "Reading now" }) : [book.rating != null ? stars(book.rating, { size: "sm" }) : null, h("span", { class: "card-date", text: formatDay(book.finished) })]
+            book.status === "reading" ? h("span", { class: "tag", text: "Reading now" }) : [book.rating != null ? stars(book.rating, { size: "sm" }) : null, h("span", { class: "card-date", text: formatDay(book.finished) }), book.reread ? h("span", { class: "tag", text: "Reread" }) : null]
           )
         )
       ))
@@ -787,6 +788,7 @@ function fillDialog(book) {
   } else if (book.started) {
     fact("Reading for", plural(daysBetween(book.started, today) + 1, "day"));
   }
+  if (book.firstRead) fact("First finished", formatDay(book.firstRead));
   if (book.pages) fact("Length", `${number(book.pages)} pages`);
   if (book.genres) fact(book.genres.length > 1 ? "Genres" : "Genre", book.genres.join(", "));
 

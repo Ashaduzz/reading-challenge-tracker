@@ -128,3 +128,44 @@ test("the title and theme are baked into the page safely", () => {
   assert.equal(bakeIntoHtml("<title>Page not found · Old</title>", settings), "<title>Page not found · Joy's &lt;b&gt;&quot;Books&quot;&lt;/b&gt; $&amp; $1</title>");
   assert.deepEqual(siteBlock(cleanSettings({ text: { about: "a\n\nb" } }).settings).about, ["a", "b"]);
 });
+
+test("rereads show as their own entries unless hidden", () => {
+  const raw = {
+    books: [
+      {
+        title: "Assassin's Quest", author: "Robin Hobb", status: "read", date_started: "2026-08-07", date_finished: "2026-08-12", rating: 4, review: "Long walk.",
+        rereads: [
+          { date_started: "2026-12-12", date_finished: "2026-12-21", rating: 5, bookorbit_read_id: 90 },
+          { date_finished: "2027-02-01" },
+        ],
+      },
+    ],
+  };
+  const ref = { title: "Assassin's Quest", author: "Robin Hobb" };
+  const shownWith = (hidden_rereads, extra = {}) => {
+    const { settings } = cleanSettings({ hidden_rereads, favourites: [ref], ...extra });
+    return normalizeLibrary(applySettings(raw, settings)).books;
+  };
+
+  const [first, second, third] = shownWith([]);
+  assert.deepEqual([first.finished, first.rating, first.reread, first.favourite], ["2026-08-12", 4, undefined, 1]);
+  assert.deepEqual([second.finished, second.rating, second.reread, second.favourite, second.firstRead], ["2026-12-21", 5, true, undefined, "2026-08-12"]);
+  assert.deepEqual([third.finished, third.started, third.rating], ["2027-02-01", undefined, undefined]);
+  assert.equal(new Set([first.id, second.id, third.id]).size, 3);
+  assert.equal(first.id, "assassin-s-quest");
+
+  const finished = (books) => books.map((b) => b.finished);
+  // By read id, even after its date changed in BookOrbit; by date without one.
+  assert.deepEqual(finished(shownWith([{ ...ref, date_finished: "2026-12-20", read_id: 90 }])), ["2026-08-12", "2027-02-01"]);
+  assert.deepEqual(finished(shownWith([{ ...ref, date_finished: "2027-02-01" }])), ["2026-08-12", "2026-12-21"]);
+  // Hiding the book hides its rereads too.
+  assert.deepEqual(shownWith([], { hidden: [ref] }), []);
+});
+
+test("hidden rereads need a title and a real finish date", () => {
+  const { settings, warnings } = cleanSettings({
+    hidden_rereads: [{ title: "Dune", date_finished: "2026-13-01" }, { date_finished: "2026-01-01" }, { title: "Dune", author: "Frank Herbert", date_finished: "2026-01-11", read_id: "x", extra: 1 }],
+  });
+  assert.deepEqual(settings.hidden_rereads, [{ title: "Dune", author: "Frank Herbert", date_finished: "2026-01-11" }]);
+  assert.equal(warnings.length, 2);
+});
