@@ -608,7 +608,7 @@ function timeline(story) {
         h(
           "li",
           { class: "tl-row" },
-          h("span", { class: "tl-title" }, r.book.title, r.book.firstRead ? h("span", { class: "tl-again", text: " (reread)" }) : null),
+          h("span", { class: "tl-title", text: r.book.firstRead ? `${r.book.title} (reread)` : r.book.title }),
           h(
             "span",
             { class: "tl-track" },
