@@ -1,7 +1,8 @@
 # Every hour at minute 47, adds books marked "read" or "currently reading" in
 # BookOrbit to books.json, copies over what you changed in BookOrbit (dates,
-# ratings, personal reviews, covers), gives every book its best cover and a
-# Goodreads link, then republishes the site if anything changed.
+# ratings, personal reviews, covers), gives every book its best cover, a
+# Goodreads link, a synopsis, its series and any missing details, then
+# republishes the site if anything changed.
 # Needs the BOOKORBIT_API_KEY repository secret; without it, runs do nothing.
 name: Sync books from BookOrbit
 
@@ -52,12 +53,7 @@ jobs:
         if: env.BOOKORBIT_API_KEY != ''
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: |
-          env -u GITHUB_OUTPUT node scripts/bookorbit-sync.mjs
-          git status --short
-          gzip -c books.json | base64 -w 4000 | sed 's/^/DUMP:/'
-          env -u GITHUB_OUTPUT node scripts/bookorbit-sync.mjs | grep -vE '^  - '
-          node scripts/ol.tmp.mjs
+        run: node scripts/bookorbit-sync.mjs $DRY_RUN
 
       # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
       - name: Commit books.json and covers

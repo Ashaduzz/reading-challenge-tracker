@@ -162,7 +162,8 @@ export const SYNOPSIS_SOURCES = { orbit: "bookorbit", openLibrary: "openlibrary"
 function setSeries(book, detail) {
   if (!detail || !("seriesName" in detail)) return;
   const name = String(detail.seriesName ?? "").replace(/\s+/g, " ").trim();
-  if (!name) {
+  // Some memoirs come with their author as the "series".
+  if (!name || name.toLowerCase() === String(book.author).toLowerCase()) {
     delete book.series;
     delete book.series_number;
     return;
