@@ -1,23 +1,22 @@
 import { fetchDetails, fetchAllBooks } from "./bookorbit-sync.mjs";
 import { readFile } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
 const base = process.env.BOOKORBIT_URL, key = process.env.BOOKORBIT_API_KEY;
 const raw = JSON.parse(await readFile("books.json", "utf8"));
 const all = [...raw.books, ...raw.up_next];
-const items = await fetchAllBooks(base, key);
-console.log("LIST KEYS", Object.keys(items[0]).join());
 const d = await fetchDetails(base, key, all.map((b) => b.bookorbit_id));
-const first = [...d.values()][0];
-console.log("DETAIL KEYS", Object.keys(first).join());
-console.log("SERIES RAW", JSON.stringify(Object.fromEntries(Object.entries(first).filter(([k]) => /series|desc|lang|publi|subtitle/i.test(k)))).slice(0, 900));
-console.log("HTML", [...d.values()].filter((x) => /<[a-z]/i.test(x.description || "")).length, "ENT", [...d.values()].filter((x) => /&[a-z#0-9]+;/i.test(x.description || "")).length);
-for (const b of all) {
-  const x = d.get(b.bookorbit_id);
-  console.log([b.title, b.bookorbit_id ?? "-", "len", (x?.description || "").length, "pages", x?.pageCount ?? "-", "series", x?.seriesName ?? JSON.stringify(x?.series) ?? "-", x?.seriesIndex ?? "", "prov", JSON.stringify(x?.providerIds ?? null), "::", (x?.description || "").slice(0, 90).replace(/\s+/g, " ")].join(" | "));
-}
-for (const f of ["series_name,series_key,series_position", "description"]) {
-  const r = await fetch(`https://openlibrary.org/search.json?${new URLSearchParams({ title: "Skyward", author: "Brandon Sanderson", limit: 2, fields: "key,title," + f })}`);
-  console.log("OL", r.status, (await r.text()).slice(0, 700));
-}
-for (const u of ["https://openlibrary.org/works/OL19356256W.json", "https://www.googleapis.com/books/v1/volumes?q=intitle:elantris+inauthor:sanderson&maxResults=1", "https://itunes.apple.com/search?term=elantris+brandon+sanderson&entity=ebook&limit=1"]) {
-  const r = await fetch(u); console.log("SRC", u, r.status, (await r.text()).slice(0, 500));
-}
+const out = [];
+const get = async (u) => { for (let i = 0; i < 2; i++) try { const r = await fetch(u, { headers: { "User-Agent": "ReadingSite/2.0 (personal static site)" }, signal: AbortSignal.timeout(15000) }); return r.ok ? await r.json() : { err: r.status }; } catch (e) { var err = String(e); } return { err }; };
+const q = all.map((b) => b);
+await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) {
+  const b = q.shift(), x = d.get(b.bookorbit_id);
+  const o = { title: b.title, author: b.author, id: b.bookorbit_id, desc: x?.description, lang: x?.language, series: x?.seriesName, n: x?.seriesIndex, memberships: x?.seriesMemberships };
+  if (!x || /^Ariel$/.test(b.title)) {
+    o.ol = await get(`https://openlibrary.org/search.json?${new URLSearchParams({ title: b.title, author: b.author, lang: "en", limit: 5, fields: "key,title,author_name,description,series_name,series_position,number_of_pages_median" })}`);
+    const a = await get(`https://itunes.apple.com/search?${new URLSearchParams({ term: `${b.title} ${b.author}`, entity: "ebook", limit: 5, country: "US" })}`);
+    o.apple = (a.results || [a]).map((r) => ({ trackName: r.trackName, artistName: r.artistName, description: r.description, genres: r.genres, trackId: r.trackId, err: r.err }));
+  }
+  out.push(o);
+} }));
+const s = gzipSync(JSON.stringify(out)).toString("base64");
+for (let i = 0; i < s.length; i += 4000) console.log("DUMP:" + s.slice(i, i + 4000));
