@@ -211,3 +211,19 @@ test("the Up next list keeps only safe fields and stops at the limit", () => {
   ]);
   assert.ok(warnings.some((w) => w.includes("not allowed")));
 });
+
+test("synopsis and series are checked like every other field", () => {
+  const extra = { synopsis: "One <b>\u0007\n\nTwo", series: "Dune", series_number: 2 };
+  const { books } = normalizeLibrary({ books: [
+    { title: "A", status: "read", date_finished: "2026-01-01", ...extra },
+    { title: "B", status: "read", date_finished: "2026-01-02", synopsis: ["no"], series: { x: 1 }, series_number: 1 },
+    { title: "C", status: "read", date_finished: "2026-01-03", synopsis: "x".repeat(9000), series: "S", series_number: 1.5 },
+  ] });
+  assert.deepEqual(books[0].synopsis, ["One <b>", "Two"]);
+  assert.deepEqual(books[0].series, { name: "Dune", n: 2 });
+  assert.equal(books[1].synopsis, undefined);
+  assert.equal(books[1].series, undefined);
+  assert.ok(books[2].synopsis[0].length <= 2200);
+  assert.deepEqual(books[2].series, { name: "S" });
+  assert.deepEqual(normalizeUpNext([{ title: "D", ...extra }]).upNext[0].synopsis, ["One <b>", "Two"]);
+});

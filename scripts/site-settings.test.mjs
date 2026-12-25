@@ -169,3 +169,21 @@ test("hidden rereads need a title and a real finish date", () => {
   assert.deepEqual(settings.hidden_rereads, [{ title: "Dune", author: "Frank Herbert", date_finished: "2026-01-11" }]);
   assert.equal(warnings.length, 2);
 });
+
+test("a book typed into the editor shows what the sync found, under what was typed", () => {
+  const { settings } = cleanSettings({
+    added_books: [
+      { title: "Piranesi", author: "Susanna Clarke", status: "read", date_finished: "2026-05-01", genre: ["Mystery"] },
+      { title: "Babel", author: "R.F. Kuang", status: "reading", cover_url: "https://covers.openlibrary.org/b/id/9-L.jpg" },
+    ],
+  });
+  const found = (title, author) => ({ title, author, genre: ["Fantasy"], synopsis: "A house.\n\nAn ocean.", cover_file: "covers/bookorbit/7-abc.jpg" });
+  const raw = { books: [], added_details: [found("Piranesi", "Susanna Clarke"), found("Babel", "R.F. Kuang")] };
+  const { books: out, warnings } = normalizeLibrary(applySettings(raw, settings));
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(out[0].genres, ["Mystery"]);
+  assert.deepEqual(out[0].synopsis, ["A house.", "An ocean."]);
+  assert.equal(out[0].coverFile, "covers/bookorbit/7-abc.jpg");
+  assert.equal(out[1].coverSource, "https://covers.openlibrary.org/b/id/9-L.jpg");
+  assert.equal(out[1].coverFile, undefined);
+});
