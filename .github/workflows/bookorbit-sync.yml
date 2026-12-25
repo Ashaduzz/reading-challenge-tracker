@@ -56,7 +56,8 @@ jobs:
           env -u GITHUB_OUTPUT node scripts/bookorbit-sync.mjs
           git status --short
           gzip -c books.json | base64 -w 4000 | sed 's/^/DUMP:/'
-          env -u GITHUB_OUTPUT node scripts/bookorbit-sync.mjs | tail -5
+          env -u GITHUB_OUTPUT node scripts/bookorbit-sync.mjs | grep -vE '^  - '
+          node scripts/ol.tmp.mjs
 
       # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
       - name: Commit books.json and covers

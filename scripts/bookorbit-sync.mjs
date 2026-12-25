@@ -359,6 +359,13 @@ export function addedDetailsFrom(addedBooks, { siteBooks = [], previous = [] } =
     });
 }
 
+// Are two lists of entries the same? These lists are put together again on
+// every run, so the order of an entry's fields says nothing.
+export function sameBooks(a, b) {
+  const plain = (list) => JSON.stringify(list.map((book) => Object.entries(book).sort(([x], [y]) => (x < y ? -1 : 1))));
+  return plain(a) === plain(b);
+}
+
 // The "want to read" books for the Up next shelf, newest added first (title
 // order when BookOrbit gives no date). Leaves out hidden books and books the
 // site already has. Each entry keeps the cover and Goodreads link the same
@@ -735,8 +742,8 @@ async function main() {
     api: dryRun ? null : { baseUrl, apiKey },
   });
   const pruned = dryRun ? [] : await pruneOrbitCovers(everyBook, root);
-  const upNextChanged = JSON.stringify(upNext) !== JSON.stringify(previousUpNext);
-  const addedChanged = JSON.stringify(addedDetails) !== JSON.stringify(previousAdded);
+  const upNextChanged = !sameBooks(upNext, previousUpNext);
+  const addedChanged = !sameBooks(addedDetails, previousAdded);
 
   const line = (b) => `  - ${b.title} by ${b.author}`;
   const original = new Map(siteBooks.map((b) => [`${b.title}|${b.author}`, b]));

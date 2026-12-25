@@ -9,6 +9,7 @@ import {
   genresOf,
   mergeBooks,
   sameBook,
+  sameBooks,
   toLocalDate,
   toSiteBook,
   upNextFrom,
@@ -622,4 +623,10 @@ test("a book in Up next keeps the synopsis it already had", () => {
   const item = orbit("Outlander", ["Diana Gabaldon"], { status: "want_to_read" }, { id: 507 });
   const previous = [{ title: "Outlander", author: "Diana Gabaldon", bookorbit_id: 507, synopsis: "Two centuries.", synopsis_source: "bookorbit" }];
   assert.equal(upNextFrom([item], { previous })[0].synopsis, "Two centuries.");
+});
+
+test("a list only counts as changed when a value in it did", () => {
+  assert.ok(sameBooks([{ title: "A", genre: ["X"] }], [{ genre: ["X"], title: "A" }]));
+  assert.ok(!sameBooks([{ title: "A", genre: ["X"] }], [{ genre: ["Y"], title: "A" }]));
+  assert.ok(!sameBooks([{ title: "A" }, { title: "B" }], [{ title: "B" }, { title: "A" }]));
 });
