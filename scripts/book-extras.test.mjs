@@ -123,7 +123,9 @@ test("books with nothing get an Open Library cover and link, else a search link"
   assert.equal(books[0].page_count, 432);
   assert.equal(books[1].goodreads_url, "https://www.goodreads.com/search?q=Nothing%20Here%20Nobody");
   assert.equal(books[1].cover_url, undefined);
-  assert.equal(calls.filter((u) => u.includes("openlibrary")).length, 2, "one Open Library lookup per book");
+  assert.equal(calls.filter((u) => u.includes("cover_i")).length, 2, "one cover lookup per book");
+  assert.equal(calls.filter((u) => u.includes("description")).length, 2, "and one for the synopsis");
+  assert.ok(!calls.some((u) => u.includes("editions") && u.includes("description")), "Open Library can't do both at once");
   assert.equal(calls.filter((u) => u.includes("itunes")).length, 2, "and one at Apple for what is still missing");
 
   // A link a book already has is kept, and no lookup is repeated for it.

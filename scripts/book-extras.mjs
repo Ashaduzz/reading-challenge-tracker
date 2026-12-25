@@ -42,7 +42,7 @@ import path from "node:path";
 
 import { lookupApple } from "./apple-books.mjs";
 import { genresOf } from "./bookorbit-sync.mjs";
-import { goodreadsIdOf, lookupBook } from "./cover-lookup.mjs";
+import { goodreadsIdOf, lookupBook, lookupSynopsis } from "./cover-lookup.mjs";
 import { coverFor } from "./cover-overrides.mjs";
 import { imageInfo } from "./image-info.mjs";
 import { cleanSynopsis } from "./synopsis.mjs";
@@ -188,18 +188,23 @@ function triedLately(book, today) {
 }
 
 // Fills in what BookOrbit didn't have. lookup is the book's Open Library
-// lookup; it gives null when this run has no lookups left.
-async function fillDetails(book, { lookup, fetchImpl, today }) {
+// lookup; it gives null when this run has no lookups left, and spend() false.
+async function fillDetails(book, { lookup, spend, fetchImpl, today }) {
   if (!missingDetail(book)) {
     delete book.details_checked;
     return;
   }
   if (triedLately(book, today)) return;
-  const hit = await lookup();
-  if (hit === null) return;
-  if (book.page_count == null && hit?.page_count) book.page_count = hit.page_count;
+  if (book.page_count == null) {
+    const hit = await lookup();
+    if (hit === null) return;
+    if (hit.page_count) book.page_count = hit.page_count;
+  }
   const wanted = !book.synopsis;
-  if (wanted) setSynopsis(book, hit?.synopsis, SYNOPSIS_SOURCES.openLibrary);
+  if (wanted) {
+    if (!spend()) return;
+    setSynopsis(book, await lookupSynopsis(book, fetchImpl), SYNOPSIS_SOURCES.openLibrary);
+  }
   if ((wanted && (book.synopsis || "").length < GOOD_SYNOPSIS) || !book.genre?.length) {
     const apple = await lookupApple(book, fetchImpl);
     if (wanted && (apple?.synopsis || "").length > (book.synopsis || "").length)
@@ -221,10 +226,11 @@ async function fillDetails(book, { lookup, fetchImpl, today }) {
 // that changed.
 export async function enrichBooks(
   books,
-  { details = new Map(), pins = [], root, api, fetchImpl = fetch, maxLookups = 25, today = new Date().toISOString().slice(0, 10) }
+  { details = new Map(), pins = [], root, api, fetchImpl = fetch, maxLookups = 40, today = new Date().toISOString().slice(0, 10) }
 ) {
   const changed = [];
   let lookups = 0;
+  const spend = () => lookups < maxLookups && ++lookups > 0;
 
   for (const book of books) {
     if (!book || !book.title) continue;
@@ -238,8 +244,7 @@ export async function enrichBooks(
     let found;
     const lookup = async () => {
       if (found !== undefined) return found;
-      if (lookups >= maxLookups) return null;
-      lookups += 1;
+      if (!spend()) return null;
       found =
         (await lookupBook(
           {
@@ -328,7 +333,7 @@ export async function enrichBooks(
     }
     if (!book.synopsis || book.synopsis_source)
       setSynopsis(book, cleanSynopsis(detail?.description), SYNOPSIS_SOURCES.orbit);
-    await fillDetails(book, { lookup, fetchImpl, today });
+    await fillDetails(book, { lookup, spend, fetchImpl, today });
 
     if (JSON.stringify(book) !== before) changed.push(book);
   }

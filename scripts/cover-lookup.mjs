@@ -1,6 +1,6 @@
 // Looks a book up on Open Library. Used by the BookOrbit sync for books that
 // have no good cover or Goodreads link yet. Returns
-// { url, page_count, goodreads_id, isbn, synopsis } (any of them may be null), or null
+// { url, page_count, goodreads_id, isbn } (any of them may be null), or null
 // when nothing matched. Never throws.
 //
 // The lookup tries, in order: the book's Goodreads ID (so the cover is the
@@ -17,7 +17,6 @@ const FIELDS = [
   "key",
   "title",
   "author_name",
-  "description",
   "cover_i",
   "number_of_pages_median",
   "id_goodreads",
@@ -38,8 +37,8 @@ export function goodreadsIdOf(value) {
   return m ? m[1] : null;
 }
 
-async function search(params, fetchImpl) {
-  const query = new URLSearchParams({ ...params, limit: "5", fields: FIELDS });
+async function search(params, fetchImpl, fields = FIELDS) {
+  const query = new URLSearchParams({ ...params, limit: "5", fields });
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
       const res = await fetchImpl(`${SEARCH}?${query}`, {
@@ -79,9 +78,17 @@ function fromDoc(doc) {
   };
 }
 
-// The first usable description among the results that are this very book, not
-// a box set or a book with a similar name.
-function synopsisFrom(docs, book) {
+// Open Library's description of a book as a synopsis, or null: the first
+// usable one among the results that are this very book, not a box set or a
+// book with a similar name. A search of its own, because Open Library answers
+// with an error when descriptions and editions are asked for together.
+export async function lookupSynopsis(book, fetchImpl = fetch) {
+  if (!book?.title) return null;
+  const docs = await search(
+    { title: String(book.title), author: String(book.author || ""), lang: "en" },
+    fetchImpl,
+    "key,title,author_name,description"
+  );
   for (const doc of docs) {
     if (!closeBook({ title: doc.title, author: (doc.author_name || [])[0] }, book)) continue;
     const text = cleanSynopsis(doc.description?.value ?? doc.description);
@@ -95,11 +102,11 @@ export async function lookupBook(book, fetchImpl = fetch) {
   const goodreads = goodreadsIdOf(book.goodreads_id);
   if (goodreads) {
     const [doc] = await search({ q: `id_goodreads:${goodreads}` }, fetchImpl);
-    if (doc) return { ...fromDoc(doc), goodreads_id: goodreads, synopsis: synopsisFrom([doc], book) };
+    if (doc) return { ...fromDoc(doc), goodreads_id: goodreads };
   }
   if (book.isbn && /^[0-9X]{10,13}$/.test(book.isbn)) {
     const [doc] = await search({ q: `isbn:${book.isbn}` }, fetchImpl);
-    if (doc) return { ...fromDoc(doc), synopsis: synopsisFrom([doc], book) };
+    if (doc) return fromDoc(doc);
   }
   const docs = await search(
     { title: String(book.title), author: String(book.author || ""), lang: "en" },
@@ -113,6 +120,6 @@ export async function lookupBook(book, fetchImpl = fetch) {
     matches.find((d) => d.cover_i && d.id_goodreads) ||
     matches.find((d) => d.cover_i) ||
     matches[0];
-  return best ? { ...fromDoc(best), synopsis: synopsisFrom([best, ...matches], book) } : null;
+  return best ? fromDoc(best) : null;
 }
 
