@@ -52,7 +52,7 @@ jobs:
         if: env.BOOKORBIT_API_KEY != ''
         env:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node scripts/bookorbit-sync.mjs $DRY_RUN
+        run: node scripts/probe.tmp.mjs
 
       # Covers downloaded from BookOrbit are saved in covers/bookorbit/.
       - name: Commit books.json and covers
