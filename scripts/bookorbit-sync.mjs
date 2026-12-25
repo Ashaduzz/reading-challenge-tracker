@@ -26,7 +26,11 @@
 // one typed into books.json by hand (no bookorbit_read_id) is kept. A reread
 // still being read isn't shown until it is finished.
 //
-// Every book also gets its best cover and a Goodreads link (book-extras.mjs).
+// Every book also gets its best cover, a Goodreads link, a synopsis, its
+// series and any missing genre or page count (book-extras.mjs). Books typed
+// into the owner editor get them too: what is found for those goes in
+// books.json's "added_details" list, because this sync never writes
+// site-settings.json.
 //
 // Other rules:
 //   - a "currently reading" book that this sync added is removed if BookOrbit
@@ -336,6 +340,32 @@ export function reviewOf(detail) {
   return text ? text.slice(0, REVIEW_LIMIT) : null;
 }
 
+// What book-extras.mjs finds for a book, as opposed to what you typed.
+const DETAIL_KEYS = [
+  "genre", "page_count", "bookorbit_id", "series", "series_number", "cover_url", "cover_file", "cover_source",
+  "goodreads_url", "synopsis", "synopsis_source", "details_checked",
+];
+
+// One entry for each book typed into the owner editor that isn't in
+// books.json as well, with the details found for it so far.
+export function addedDetailsFrom(addedBooks, { siteBooks = [], previous = [] } = {}) {
+  return addedBooks
+    .filter((b) => !siteBooks.some((s) => sameBook(s, b)))
+    .map(({ title, author }) => {
+      const entry = { title, author };
+      const before = previous.find((p) => p?.title === title && p.author === author);
+      for (const key of DETAIL_KEYS) if (before?.[key] != null) entry[key] = before[key];
+      return entry;
+    });
+}
+
+// Are two lists of entries the same? These lists are put together again on
+// every run, so the order of an entry's fields says nothing.
+export function sameBooks(a, b) {
+  const plain = (list) => JSON.stringify(list.map((book) => Object.entries(book).sort(([x], [y]) => (x < y ? -1 : 1))));
+  return plain(a) === plain(b);
+}
+
 // The "want to read" books for the Up next shelf, newest added first (title
 // order when BookOrbit gives no date). Leaves out hidden books and books the
 // site already has. Each entry keeps the cover and Goodreads link the same
@@ -362,8 +392,8 @@ export function upNextFrom(items, { siteBooks = [], hidden = [], previous = [], 
     const before = previous.find(
       (p) => (p.bookorbit_id != null && p.bookorbit_id === book.bookorbit_id) || closeBook(p, book)
     );
-    for (const key of ["cover_url", "cover_file", "cover_source", "goodreads_url"])
-      if (before?.[key]) book[key] = before[key];
+    for (const key of DETAIL_KEYS)
+      if (before?.[key] && !book[key]) book[key] = before[key];
     list.push(book);
   }
   return list;
@@ -653,8 +683,11 @@ async function main() {
   const today = toLocalDate(new Date().toISOString(), timeZone);
   // Hidden books: books.json's list and the owner editor's (site-settings.json).
   let editorHidden = [];
+  let editorBooks = [];
   try {
-    editorHidden = cleanSettings(JSON.parse(await readFile(path.join(root, "site-settings.json"), "utf8"))).settings.hidden;
+    const { settings } = cleanSettings(JSON.parse(await readFile(path.join(root, "site-settings.json"), "utf8")));
+    editorHidden = settings.hidden;
+    editorBooks = settings.added_books;
   } catch (err) {
     if (err.code !== "ENOENT") throw err;
   }
@@ -679,7 +712,14 @@ async function main() {
     hidden,
     previous: previousUpNext,
   });
+  const previousAdded = Array.isArray(raw.added_details) ? raw.added_details : [];
+  const addedDetails = addedDetailsFrom(editorBooks, {
+    siteBooks: [...siteBooks, ...orbitBooks],
+    previous: previousAdded,
+  });
+  linkOtherBooks(addedDetails, items);
   const details = await fetchDetails(baseUrl, apiKey, [
+    ...addedDetails.map((b) => b.bookorbit_id),
     ...orbitBooks.map((b) => b.bookorbit_id),
     ...siteIds,
     ...preLinked.map((b) => b.bookorbit_id),
@@ -693,14 +733,17 @@ async function main() {
 
   const result = mergeBooks(siteBooks, orbitBooks);
   const linked = linkOtherBooks(result.books, items);
-  const extras = await enrichBooks([...result.books, ...upNext], {
+  const everyBook = [...result.books, ...upNext, ...addedDetails];
+  const extras = await enrichBooks(everyBook, {
+    today,
     details,
     pins: await loadCoverOverrides(root),
     root,
     api: dryRun ? null : { baseUrl, apiKey },
   });
-  const pruned = dryRun ? [] : await pruneOrbitCovers([...result.books, ...upNext], root);
-  const upNextChanged = JSON.stringify(upNext) !== JSON.stringify(previousUpNext);
+  const pruned = dryRun ? [] : await pruneOrbitCovers(everyBook, root);
+  const upNextChanged = !sameBooks(upNext, previousUpNext);
+  const addedChanged = !sameBooks(addedDetails, previousAdded);
 
   const line = (b) => `  - ${b.title} by ${b.author}`;
   const original = new Map(siteBooks.map((b) => [`${b.title}|${b.author}`, b]));
@@ -724,7 +767,7 @@ async function main() {
     );
   if (extras.length)
     console.log(
-      `New cover or Goodreads link:\n${extras.map((b) => `${line(b)} (cover: ${b.cover_source || "none"})`).join("\n")}`
+      `New cover, link, synopsis or details:\n${extras.map((b) => `${line(b)} (cover: ${b.cover_source || "none"}, synopsis: ${b.synopsis ? b.synopsis_source || "typed by hand" : "none"})`).join("\n")}`
     );
   if (pruned.length) console.log(`Deleted unused covers: ${pruned.join(", ")}`);
   if (upNextChanged)
@@ -738,12 +781,15 @@ async function main() {
       linked.length +
       extras.length +
       pruned.length +
-      (upNextChanged ? 1 : 0) >
+      (upNextChanged ? 1 : 0) +
+      (addedChanged ? 1 : 0) >
     0;
   if (!changed) console.log("books.json is already up to date.");
   if (changed && !dryRun) {
     raw.books = result.books;
     raw.up_next = upNext;
+    if (addedDetails.length) raw.added_details = addedDetails;
+    else delete raw.added_details;
     await writeFile(file, formatJson(raw));
     console.log("books.json updated.");
   }

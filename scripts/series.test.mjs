@@ -26,3 +26,20 @@ test("series entries are cleaned and matched by title and author", () => {
   assert.equal(books[2].series, undefined);
   assert.equal(books[3].series, undefined);
 });
+
+test("a series from BookOrbit is kept, under series.json's name for the same set", () => {
+  const entries = cleanSeries([{ name: "Mistborn", author: "Brandon Sanderson", books: [{ title: "The Final Empire", n: 1 }] }]);
+  const books = applySeries(
+    [
+      { title: "A New One", author: "Brandon Sanderson", series: { name: "The Mistborn Saga", n: 8 } },
+      { title: "The Final Empire", author: "Brandon Sanderson", series: { name: "The Mistborn Saga", n: 1 } },
+      { title: "Hyperion", author: "Dan Simmons", series: { name: "Hyperion Cantos", n: 1 } },
+    ],
+    entries
+  );
+  assert.deepEqual(books.map((b) => b.series), [
+    { name: "Mistborn", n: 8 },
+    { name: "Mistborn", n: 1 },
+    { name: "Hyperion Cantos", n: 1 },
+  ]);
+});

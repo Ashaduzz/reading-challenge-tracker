@@ -31,8 +31,11 @@ ashadsbooks.site. No server, no database, no npm dependencies.
   writes `dist/`.
 - `scripts/bookorbit-sync.mjs`: pulls read/reading books and Joy's edits
   (dates, ratings, personal reviews) from BookOrbit.
-- `scripts/book-extras.mjs`: picks each book's best cover and Goodreads link
-  (ranking is documented at the top of the file).
+- `scripts/book-extras.mjs`: picks each book's best cover, Goodreads link,
+  synopsis, series, genre and page count (rankings are documented at the top
+  of the file). `synopsis.mjs` cleans publisher descriptions,
+  `cover-lookup.mjs` asks Open Library, `apple-books.mjs` asks Apple Books.
+- `series.json`: corrections only; series come from BookOrbit by themselves.
 
 ## Commands
 
@@ -58,6 +61,10 @@ node scripts/build-editor.mjs   # editor -> worker/public (served by the worker)
   the ones in books.json, hand-added books included. A value BookOrbit lacks
   never wipes one in books.json. A review typed into books.json is never
   replaced. Extra fields such as `reread` and `genre` must survive the sync.
+- Nothing about a new book should need typing by hand. `synopsis` in books.json
+  is plain text (blank line between paragraphs); one without a
+  `synopsis_source` was typed by Joy and is never replaced. What is found for
+  books added in the editor goes in books.json's `added_details`.
 - A reread never moves a book: its own dates are its earliest dated read in
   BookOrbit's reading history, and later reads go in its `rereads` list. The
   build turns each one into its own entry (`expandRereads`) unless

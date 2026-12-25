@@ -12,6 +12,9 @@ dependencies. The whole site is built from three files in this repository:
 | `site-settings.json` | What the owner sets in the editor: goals, hidden books, favourites, reviews, title, colours, sections |
 | `covers.json`        | A chosen cover for some books; it always wins over other covers |
 
+A fourth file, `series.json`, corrects the series or number of a book when
+the automatic one is not what you want.
+
 ## The owner editor
 
 The site's owner signs in with GitHub on the editor page (a free Cloudflare
@@ -53,6 +56,10 @@ Each book in `books.json` looks like this:
   dates stay those of the first read; each reread shows as a book of its own
   with a “Reread” tag and counts toward that year's goal. The sync fills the
   list from BookOrbit's attempts.
+- `synopsis` is what the book is about, as plain text. The sync fills it in
+  (see below); one you type yourself, without a `synopsis_source`, is never
+  replaced.
+- `series` and `series_number` come from BookOrbit.
 - Yearly goals and hidden books live in `site-settings.json` (the editor
   changes them): `"goals": { "2026": 50 }`, and `"hidden"` lists books by
   title and author that never show, even if BookOrbit has them as read.
@@ -69,6 +76,27 @@ Actions → “Sync books from BookOrbit” → Run workflow. See the comment at
 top of `scripts/bookorbit-sync.mjs` for exactly what it changes. The sync
 never touches `site-settings.json`, and reviews typed into `books.json` are
 never replaced.
+
+### What a new book gets by itself
+
+Mark a book as reading, read or want to read in BookOrbit, or type its title
+and author into the owner editor, and the next hourly sync finds the rest:
+
+| Detail           | Where it comes from, first match wins                         |
+| ---------------- | ------------------------------------------------------------- |
+| Cover            | BookOrbit, `covers.json`, Open Library                        |
+| Goodreads link   | The Goodreads ID in BookOrbit, the ISBN, Open Library         |
+| Synopsis         | BookOrbit's description, Open Library, Apple Books            |
+| Series           | BookOrbit (`series.json` corrects it)                         |
+| Genre            | BookOrbit, Apple Books                                        |
+| Page count       | BookOrbit, Open Library                                       |
+
+`scripts/synopsis.mjs` turns a publisher's description into the synopsis: it
+removes markup, press quotes and sales copy, and skips text that is not in
+English. A detail that can't be found is tried again every week. Goodreads
+pages are never fetched, because its terms do not allow it; BookOrbit already
+holds the description from its own metadata lookup. What is found for books
+typed into the editor is kept in the `added_details` list in `books.json`.
 
 ## Building locally
 

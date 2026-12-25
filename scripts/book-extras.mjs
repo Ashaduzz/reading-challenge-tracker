@@ -1,5 +1,7 @@
-// Gives every book its best cover and a Goodreads link. Run by the BookOrbit
-// sync after it has merged the reading data, for every book in books.json.
+// Gives every book its best cover, a Goodreads link, a synopsis and any detail
+// still missing (series, genre, page count). Run by the BookOrbit sync after
+// it has merged the reading data, for every book on the site, in Up next or
+// added in the owner editor, so nothing about a new book is filled in by hand.
 //
 // Cover, first one that applies:
 //   1. a cover you uploaded or picked yourself in BookOrbit ("custom")
@@ -22,20 +24,37 @@
 //   5. a Goodreads search for the title and author
 // Goodreads itself is never fetched: it has no public API and its terms do
 // not allow scraping, so these are only links.
+//
+// Synopsis, first one that applies (always cleaned by synopsis.mjs):
+//   1. one typed into books.json by hand (it has no synopsis_source)
+//   2. the description in BookOrbit, which follows later changes there
+//   3. the synopsis the book already has
+//   4. Open Library's description, else the one in Apple Books
+//
+// Series name and number follow BookOrbit (series.json still wins at build
+// time). Genre and page count are only filled in where there is none. When a
+// detail can't be found anywhere, details_checked holds the day of the last
+// try and it is tried again RETRY_DAYS later.
 
 import { createHash } from "node:crypto";
 import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { goodreadsIdOf, lookupBook } from "./cover-lookup.mjs";
+import { lookupApple } from "./apple-books.mjs";
+import { genresOf } from "./bookorbit-sync.mjs";
+import { goodreadsIdOf, lookupBook, lookupSynopsis } from "./cover-lookup.mjs";
 import { coverFor } from "./cover-overrides.mjs";
 import { imageInfo } from "./image-info.mjs";
+import { cleanSynopsis } from "./synopsis.mjs";
 
 export const COVER_DIR = "covers/bookorbit";
 export const HIGH_RES_HEIGHT = 1000;
 const MIN_HEIGHT = 300;
 const MAX_COVER_BYTES = 4 * 1024 * 1024;
 const TIMEOUT_MS = 20000;
+export const RETRY_DAYS = 7;
+// A shorter Open Library synopsis is only kept if Apple has nothing longer.
+const GOOD_SYNOPSIS = 200;
 
 export const COVER_SOURCES = {
   custom: "bookorbit-custom",
@@ -136,17 +155,83 @@ function useUrl(book, url, source) {
   book.cover_source = source;
 }
 
+// --------------------------------------------------------------- details
+
+export const SYNOPSIS_SOURCES = { orbit: "bookorbit", openLibrary: "openlibrary", apple: "apple" };
+
+function setSeries(book, detail) {
+  if (!detail || !("seriesName" in detail)) return;
+  const name = String(detail.seriesName ?? "").replace(/\s+/g, " ").trim();
+  // Some memoirs come with their author as the "series".
+  if (!name || name.toLowerCase() === String(book.author).toLowerCase()) {
+    delete book.series;
+    delete book.series_number;
+    return;
+  }
+  book.series = name;
+  // "1", but also "2.5" for a novella, which gets no number.
+  const n = Number(detail.seriesIndex ?? NaN);
+  if (Number.isInteger(n) && n > 0) book.series_number = n;
+  else delete book.series_number;
+}
+
+function setSynopsis(book, text, source) {
+  if (!text) return;
+  book.synopsis = text;
+  book.synopsis_source = source;
+}
+
+const missingDetail = (book) => !book.synopsis || book.page_count == null || !book.genre?.length;
+
+function triedLately(book, today) {
+  const days = (Date.parse(today) - Date.parse(book.details_checked ?? "")) / 86400000;
+  return days >= 0 && days < RETRY_DAYS;
+}
+
+// Fills in what BookOrbit didn't have. lookup is the book's Open Library
+// lookup; it gives null when this run has no lookups left, and spend() false.
+async function fillDetails(book, { lookup, spend, fetchImpl, today }) {
+  if (!missingDetail(book)) {
+    delete book.details_checked;
+    return;
+  }
+  if (triedLately(book, today)) return;
+  if (book.page_count == null) {
+    const hit = await lookup();
+    if (hit === null) return;
+    if (hit.page_count) book.page_count = hit.page_count;
+  }
+  const wanted = !book.synopsis;
+  if (wanted) {
+    if (!spend()) return;
+    setSynopsis(book, await lookupSynopsis(book, fetchImpl), SYNOPSIS_SOURCES.openLibrary);
+  }
+  if ((wanted && (book.synopsis || "").length < GOOD_SYNOPSIS) || !book.genre?.length) {
+    const apple = await lookupApple(book, fetchImpl);
+    if (wanted && (apple?.synopsis || "").length > (book.synopsis || "").length)
+      setSynopsis(book, apple.synopsis, SYNOPSIS_SOURCES.apple);
+    if (!book.genre?.length) {
+      // "Fiction" is genresOf's guess for tags it doesn't know.
+      const genre = genresOf({ genres: apple?.genres }).filter((g) => g !== "Fiction");
+      if (genre.length) book.genre = genre;
+    }
+  }
+  if (missingDetail(book)) book.details_checked = today;
+  else delete book.details_checked;
+}
+
 // ------------------------------------------------------------------ main
 
-// Sets cover and goodreads_url on each book in place. details maps a
+// Sets the cover, goodreads_url, synopsis and details on each book in place. details maps a
 // BookOrbit book ID to that book's details from the API. Returns the books
 // that changed.
 export async function enrichBooks(
   books,
-  { details = new Map(), pins = [], root, api, fetchImpl = fetch, maxLookups = 25 }
+  { details = new Map(), pins = [], root, api, fetchImpl = fetch, maxLookups = 40, today = new Date().toISOString().slice(0, 10) }
 ) {
   const changed = [];
   let lookups = 0;
+  const spend = () => lookups < maxLookups && ++lookups > 0;
 
   for (const book of books) {
     if (!book || !book.title) continue;
@@ -160,8 +245,7 @@ export async function enrichBooks(
     let found;
     const lookup = async () => {
       if (found !== undefined) return found;
-      if (lookups >= maxLookups) return null;
-      lookups += 1;
+      if (!spend()) return null;
       found =
         (await lookupBook(
           {
@@ -241,6 +325,16 @@ export async function enrichBooks(
       const pages = Number(detail?.pageCount) || (found && found.page_count);
       if (Number.isInteger(pages) && pages > 0) book.page_count = pages;
     }
+
+    // Synopsis and details.
+    setSeries(book, detail);
+    if (!book.genre?.length) {
+      const genre = genresOf(detail || {});
+      if (genre.length) book.genre = genre;
+    }
+    if (!book.synopsis || book.synopsis_source)
+      setSynopsis(book, cleanSynopsis(detail?.description), SYNOPSIS_SOURCES.orbit);
+    await fillDetails(book, { lookup, spend, fetchImpl, today });
 
     if (JSON.stringify(book) !== before) changed.push(book);
   }

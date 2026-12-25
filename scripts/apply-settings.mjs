@@ -81,6 +81,15 @@ export function expandRereads(books, hiddenRereads = []) {
   });
 }
 
+// What the sync found for a book typed into the editor (cover, Goodreads
+// link, synopsis, series...). Anything typed in the editor goes over it.
+function foundFor(added, list) {
+  const hit = (Array.isArray(list) ? list : []).find((d) => d?.title === added.title && d.author === added.author);
+  if (!hit) return {};
+  const { cover_url, cover_file, cover_source, ...rest } = hit;
+  return added.cover_url ? rest : { ...rest, cover_url, cover_file, cover_source };
+}
+
 // Returns { books, upNext, goals, warnings }: books.json's books with the
 // editor's additions, hidden books taken out, and the editor's edits applied,
 // plus the Up next shelf. The books are copies; raw is not changed.
@@ -95,7 +104,7 @@ export function applySettings(raw, settings, { applyCovers } = {}) {
       warnings.push(`"${added.title}" added in the editor is already in books.json, so the books.json one is used.`);
       continue;
     }
-    books.push({ ...added, source: "editor" });
+    books.push({ ...foundFor(added, raw?.added_details), ...added, source: "editor" });
   }
 
   const hidden = allHidden(raw, settings);

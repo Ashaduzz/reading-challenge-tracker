@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  addedDetailsFrom,
   applyHistory,
   fetchAllBooks,
   fetchReadingHistory,
   genresOf,
   mergeBooks,
   sameBook,
+  sameBooks,
   toLocalDate,
   toSiteBook,
   upNextFrom,
@@ -609,4 +611,22 @@ test("fetchReadingHistory pages through every read and stops on errors", async (
   assert.equal(urls.length, 2);
   await assert.rejects(fetchReadingHistory("https://books.example", "key", async () => new Response("", { status: 500 })), /HTTP 500/);
   await assert.rejects(fetchReadingHistory("https://books.example", "key", async () => Response.json({})), /unknown shape/);
+});
+
+test("books typed into the editor get a place for found details, until the site has them", () => {
+  const added = [{ title: "Piranesi", author: "Susanna Clarke", status: "read", rating: 5 }, { title: "Dune", author: "Frank Herbert", status: "read" }];
+  const previous = [{ title: "Piranesi", author: "Susanna Clarke", synopsis: "A house.", synopsis_source: "apple" }, { title: "Gone", author: "X" }];
+  assert.deepEqual(addedDetailsFrom(added, { siteBooks: [{ title: "Dune", author: "Frank Herbert" }], previous }), previous.slice(0, 1));
+});
+
+test("a book in Up next keeps the synopsis it already had", () => {
+  const item = orbit("Outlander", ["Diana Gabaldon"], { status: "want_to_read" }, { id: 507 });
+  const previous = [{ title: "Outlander", author: "Diana Gabaldon", bookorbit_id: 507, synopsis: "Two centuries.", synopsis_source: "bookorbit" }];
+  assert.equal(upNextFrom([item], { previous })[0].synopsis, "Two centuries.");
+});
+
+test("a list only counts as changed when a value in it did", () => {
+  assert.ok(sameBooks([{ title: "A", genre: ["X"] }], [{ genre: ["X"], title: "A" }]));
+  assert.ok(!sameBooks([{ title: "A", genre: ["X"] }], [{ genre: ["Y"], title: "A" }]));
+  assert.ok(!sameBooks([{ title: "A" }, { title: "B" }], [{ title: "B" }, { title: "A" }]));
 });
