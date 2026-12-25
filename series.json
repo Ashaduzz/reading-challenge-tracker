@@ -1,5 +1,5 @@
 {
-  "_about": "Which books belong to a series, for the matching spines on the shelf. Books are matched by title and author like covers.json. n is the book's number in the series; leave it out for in-between books (novellas, companions), which get the set's colour but no number.",
+  "_about": "Corrections only. New books get their series and number from BookOrbit by themselves; a book listed here uses this name and number instead. Books are matched by title and author like covers.json. n is the book's number in the series; leave it out for in-between books (novellas, companions), which get the set's colour but no number.",
   "series": [
     { "name": "The Stormlight Archive", "author": "Brandon Sanderson", "books": [
       { "title": "The Way of Kings", "n": 1 },

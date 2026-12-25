@@ -7,7 +7,8 @@
 // same edition Goodreads shows), its ISBN, then its title and author. A
 // title search only counts when the title and author really match.
 
-import { sameBook } from "./bookorbit-sync.mjs";
+import { closeBook, sameBook } from "./bookorbit-sync.mjs";
+import { cleanSynopsis } from "./synopsis.mjs";
 
 const SEARCH = "https://openlibrary.org/search.json";
 const HEADERS = { "User-Agent": "ReadingSite/2.0 (personal static site)" };
@@ -36,8 +37,8 @@ export function goodreadsIdOf(value) {
   return m ? m[1] : null;
 }
 
-async function search(params, fetchImpl) {
-  const query = new URLSearchParams({ ...params, limit: "5", fields: FIELDS });
+async function search(params, fetchImpl, fields = FIELDS) {
+  const query = new URLSearchParams({ ...params, limit: "5", fields });
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
       const res = await fetchImpl(`${SEARCH}?${query}`, {
@@ -75,6 +76,25 @@ function fromDoc(doc) {
     goodreads_id: goodreads,
     isbn: englishIsbn(edition?.isbn) || englishIsbn(doc.isbn),
   };
+}
+
+// Open Library's description of a book as a synopsis, or null: the first
+// usable one among the results that are this very book, not a box set or a
+// book with a similar name. A search of its own, because Open Library answers
+// with an error when descriptions and editions are asked for together.
+export async function lookupSynopsis(book, fetchImpl = fetch) {
+  if (!book?.title) return null;
+  const docs = await search(
+    { title: String(book.title), author: String(book.author || ""), lang: "en" },
+    fetchImpl,
+    "key,title,author_name,description"
+  );
+  for (const doc of docs) {
+    if (!closeBook({ title: doc.title, author: (doc.author_name || [])[0] }, book)) continue;
+    const text = cleanSynopsis(doc.description?.value ?? doc.description);
+    if (text) return text;
+  }
+  return null;
 }
 
 export async function lookupBook(book, fetchImpl = fetch) {

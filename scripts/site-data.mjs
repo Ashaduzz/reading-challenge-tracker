@@ -13,6 +13,8 @@ export const LIMITS = {
   genre: 40,
   genres: 6,
   review: 4000,
+  synopsis: 2200,
+  series: 80,
   books: 5000,
   upNext: 24,
 };
@@ -162,9 +164,20 @@ function cleanLinks(entry, book, where, title, warnings) {
   if (goodreads) book.goodreads = goodreads;
 }
 
+// The details the sync fills in: synopsis and series.
+function cleanDetails(entry, book) {
+  const synopsis = cleanParagraphs(entry.synopsis, LIMITS.synopsis);
+  if (synopsis) book.synopsis = synopsis;
+  const series = cleanText(entry.series, LIMITS.series);
+  if (series) {
+    const n = entry.series_number;
+    book.series = Number.isInteger(n) && n > 0 && n < 1000 ? { name: series, n } : { name: series };
+  }
+}
+
 // The Up next shelf (books.json "up_next", written by the BookOrbit sync):
-// title, author, pages, genre, cover and Goodreads link only, in the order
-// given. Returns { upNext, warnings }.
+// title, author, pages, genre, series, synopsis, cover and Goodreads link
+// only, in the order given. Returns { upNext, warnings }.
 export function normalizeUpNext(list, limit = LIMITS.upNext) {
   const warnings = [];
   const upNext = [];
@@ -182,6 +195,7 @@ export function normalizeUpNext(list, limit = LIMITS.upNext) {
     if (pages) book.pages = pages;
     const genre = cleanText(Array.isArray(entry.genre) ? entry.genre[0] : entry.genre, LIMITS.genre);
     if (genre) book.genres = [genre];
+    cleanDetails(entry, book);
     cleanLinks(entry, book, where, title, warnings);
     upNext.push(book);
   }
@@ -259,6 +273,8 @@ export function normalizeLibrary(raw) {
 
     const review = cleanParagraphs(entry.review, LIMITS.review);
     if (review) book.review = review;
+
+    cleanDetails(entry, book);
 
     cleanLinks(entry, book, where, title, warnings);
 

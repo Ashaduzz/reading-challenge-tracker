@@ -16,7 +16,11 @@
       "bookorbit_id": 318,
       "goodreads_url": "https://www.goodreads.com/book/show/16151199",
       "cover_file": "covers/bookorbit/318-2d4802802274.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Stormlight Archive",
+      "series_number": 1,
+      "synopsis": "Roshar is a world of stone and storms. Uncanny tempests of incredible power sweep across the rocky terrain so frequently that they have shaped ecology and civilization alike. Animals hide in shells, trees pull in branches, and grass retracts into the soilless ground. Cities are built only where the topography offers shelter.\n\nIt has been centuries since the fall of the ten consecrated orders known as the Knights Radiant, but their Shardblades and Shardplate remain: mystical swords and suits of armor that transform ordinary men into near-invincible warriors. Men trade kingdoms for Shardblades. Wars were fought for them, and won by them.\n\nOne such war rages on a ruined landscape called the Shattered Plains. There, Kaladin, who traded his medical apprenticeship for a spear to protect his little brother, has been reduced to slavery. In a war that makes no sense, where ten armies fight separately against a single foe, he struggles to save his men and to fathom the leaders who consider them expendable.\n\nBrightlord Dalinar Kholin commands one of those other armies. Like his brother, the late king, he is fascinated by an ancient text called The Way of Kings. Troubled by over-powering visions of ancient times and the Knights Radiant, he has begun to doubt his own sanity.\n\nAcross the ocean, an untried young woman named Shallan seeks to train under an eminent scholar and notorious heretic, Dalinar's niece, Jasnah. Though she genuinely loves learning, Shallan's motives are less than pure. As she plans a daring theft, her research for Jasnah hints at secrets of the Knights Radiant and the true cause of the war.\n\nThe result of over ten years of planning, writing, and world-building, The Way of Kings is but the opening movement of the Stormlight Archive, a bold masterpiece in the making.\n\nSpeak again the ancient oaths:\n\nLife before death. Strength before weakness. Journey before Destination.\n\nand return to men the Shards they once bore.\n\nThe Knights Radiant must stand again.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Notes from Underground",
@@ -30,7 +34,9 @@
       "page_count": 136,
       "bookorbit_id": 180,
       "goodreads_url": "https://www.goodreads.com/book/show/49455",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "In 1864, just prior to the years in which he wrote his greatest novels — Crime and Punishment, The Idiot, The Possessed and The Brothers Karamazov — Fyodor Dostoyevsky (1821–1881) penned the darkly fascinating Notes from the Underground. Its nameless hero is a profoundly alienated individual in whose brooding self-analysis there is a search for the true and the good in a world of relative values and few absolutes. Moreover, the novel introduces themes — moral, religious, political and social — that dominated Dostoyevsky's later works. Notes from the Underground, then, aside from its own compelling qualities, offers readers an ideal introduction to the creative imagination, profundity and uncanny psychological penetration of one of the most influential novelists of the nineteenth century. Constance Garnett's authoritative translation is reprinted here, with a new introduction.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "A Game of Thrones",
@@ -45,7 +51,11 @@
       "bookorbit_id": 311,
       "goodreads_url": "https://www.goodreads.com/book/show/13496",
       "cover_file": "covers/bookorbit/311-a5a15527db43.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "A Song of Ice and Fire",
+      "series_number": 1,
+      "synopsis": "Long ago, in a time forgotten, a preternatural event threw the seasons out of balance. In a land where summers can last decades and winters a lifetime, trouble is brewing. The cold is returning, and in the frozen wastes to the north of Winterfell, sinister forces are massing beyond the kingdom’s protective Wall. To the south, the king’s powers are failing—his most trusted adviser dead under mysterious circumstances and his enemies emerging from the shadows of the throne. At the center of the conflict lie the Starks of Winterfell, a family as harsh and unyielding as the frozen land they were born to. Now Lord Eddard Stark is reluctantly summoned to serve as the king’s new Hand, an appointment that threatens to sunder not only his family but the kingdom itself.\n\nSweeping from a harsh land of cold to a summertime kingdom of epicurean plenty, A Game of Thrones tells a tale of lords and ladies, soldiers and sorcerers, assassins and bastards, who come together in a time of grim omens. Here an enigmatic band of warriors bear swords of no human metal; a tribe of fierce wildlings carry men off into madness; a cruel young dragon prince barters his sister to win back his throne; a child is lost in the twilight between life and death; and a determined woman undertakes a treacherous journey to protect all she holds dear. Amid plots and counter-plots, tragedy and betrayal, victory and terror, allies and enemies, the fate of the Starks hangs perilously in the balance, as each side endeavors to win that deadliest of conflicts: the game of thrones.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Metamorphosis",
@@ -59,7 +69,9 @@
       "page_count": 96,
       "bookorbit_id": 183,
       "goodreads_url": "https://www.goodreads.com/book/show/485894",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "\"As Gregor Samsa awoke one morning from uneasy dreams he found himself transformed in his bed into a gigantic insect. He was laying on his hard, as it were armor-plated, back and when he lifted his head a little he could see his domelike brown belly divided into stiff arched segments on top of which the bed quilt could hardly keep in position and was about to slide off completely. His numerous legs, which were pitifully thin compared to the rest of his bulk, waved helplessly before his eyes.\"\n\nWith it's startling, bizarre, yet surprisingly funny first opening, Kafka begins his masterpiece, The Metamorphosis. It is the story of a young man who, transformed overnight into a giant beetle-like insect, becomes an object of disgrace to his family, an outsider in his own home, a quintessentially alienated man. A harrowing—though absurdly comic—meditation on human feelings of inadequacy, guilt, and isolation, The Metamorphosis has taken its place as one of the most widely read and influential works of twentieth-century fiction. As W.H. Auden wrote, \"Kafka is important to us because his predicament is the predicament of modern man.\"",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Words of Radiance",
@@ -74,7 +86,11 @@
       "bookorbit_id": 314,
       "goodreads_url": "https://www.goodreads.com/book/show/17332218",
       "cover_file": "covers/bookorbit/314-de74fe725a39.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Stormlight Archive",
+      "series_number": 2,
+      "synopsis": "Expected by his enemies to die the miserable death of a military slave, Kaladin survived to be given command of the royal bodyguards, a controversial first for a low-status \"darkeyes.\" Now he must protect the king and Dalinar from every common peril as well as the distinctly uncommon threat of the Assassin, all while secretly struggling to master remarkable new powers that are somehow linked to his honorspren, Syl.\n\nThe Assassin, Szeth, is active again, murdering rulers all over the world of Roshar, using his baffling powers to thwart every bodyguard and elude all pursuers. Among his prime targets is Highprince Dalinar, widely considered the power behind the Alethi throne. His leading role in the war would seem reason enough, but the Assassin's master has much deeper motives.\n\nBrilliant but troubled Shallan strives along a parallel path. Despite being broken in ways she refuses to acknowledge, she bears a terrible burden: to somehow prevent the return of the legendary Voidbringers and the civilization-ending Desolation that will follow. The secrets she needs can be found at the Shattered Plains, but just arriving there proves more difficult than she could have imagined.\n\nMeanwhile, at the heart of the Shattered Plains, the Parshendi are making an epochal decision. Hard pressed by years of Alethi attacks, their numbers ever shrinking, they are convinced by their war leader, Eshonai, to risk everything on a desperate gamble with the very supernatural forces they once fled. The possible consequences for Parshendi and humans alike, indeed, for Roshar itself, are as dangerous as they are incalculable.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Crime and Punishment",
@@ -87,7 +103,9 @@
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780679734505-L.jpg",
       "page_count": 565,
       "bookorbit_id": 176,
-      "goodreads_url": "https://www.goodreads.com/book/show/7144"
+      "goodreads_url": "https://www.goodreads.com/book/show/7144",
+      "synopsis": "Raskolnikov, a destitute and desperate former student, wanders through the slums of St Petersburg and commits a random murder without remorse or regret. He imagines himself to be a great man, a Napoleon: acting for a higher purpose beyond conventional moral law. But as he embarks on a dangerous game of cat-and-mouse with Porfiry, a suspicious detective, Raskolnikov is pursued by the growing voice of his conscience and finds the noose of his own guilt tightening around his neck. Only Sonya, a downtrodden prostitute, can offer the chance of redemption. As the ensuing investigation and trial reveal the true identity of the murderer, Dostoyevsky's dark masterpiece evokes a world where the lines between innocence and corruption, good and evil, blur and everyone's faith in humanity is tested.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "A Clash of Kings",
@@ -102,7 +120,11 @@
       "bookorbit_id": 310,
       "goodreads_url": "https://www.goodreads.com/book/show/7110077",
       "cover_file": "covers/bookorbit/310-a9c179e455be.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "A Song of Ice and Fire",
+      "series_number": 2,
+      "synopsis": "In this thrilling sequel to A Game of Thrones, George R. R. Martin has created a work of unsurpassed vision, power, and imagination. A Clash of Kings transports us to a world of revelry and revenge, wizardry and warfare unlike any we have ever experienced.\n\nA comet the color of blood and flame cuts across the sky. And from the ancient citadel of Dragonstone to the forbidding shores of Winterfell, chaos reigns. Six factions struggle for control of a divided land and the Iron Throne of the Seven Kingdoms, preparing to stake their claims through tempest, turmoil, and war. It is a tale in which brother plots against brother and the dead rise to walk in the night. Here a princess masquerades as an orphan boy; a knight of the mind prepares a poison for a treacherous sorceress; and wild men descend from the Mountains of the Moon to ravage the countryside. Against a backdrop of incest and fratricide, alchemy and murder, victory may go to the men and women possessed of the coldest steel . . . and the coldest hearts. For when kings clash, the whole land trembles.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Trial",
@@ -115,7 +137,9 @@
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805209990-L.jpg",
       "page_count": 231,
       "bookorbit_id": 488,
-      "goodreads_url": "https://www.goodreads.com/book/show/17690"
+      "goodreads_url": "https://www.goodreads.com/book/show/17690",
+      "synopsis": "The Trial (original German title: Der Process, [1] later Der Prozess, Der Proceß and Der Prozeß) is a novel written by Franz Kafka in 1914 and 1915 but not published until 1925. One of Kafka's best-known works, it tells the story of a man arrested and prosecuted by a remote, inaccessible authority, with the nature of his crime revealed neither to him nor the reader.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Three-Body Problem",
@@ -129,7 +153,11 @@
       "bookorbit_id": 361,
       "goodreads_url": "https://www.goodreads.com/book/show/20944690",
       "cover_file": "covers/bookorbit/361-24f9f666c641.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Remembrance of Earth's Past",
+      "series_number": 1,
+      "synopsis": "Fans of hard SF will revel in this intricate and imaginative novel by one of China’s most celebrated genre writers. In 1967, physics professor Ye Zhetai is killed after he refuses to denounce the theory of relativity. His daughter, Ye Wenjie, witnesses his gruesome death.\n\nShortly after, she’s falsely charged with sedition for promoting the works of environmentalist Rachel Carson, and told she can avoid punishment by working at a defense research facility involved with the search for extraterrestrial intelligence. More than 40 years later, Ye’s work becomes linked to a string of physicist suicides and a complex role-playing game involving the classic physics problem of the title.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Edgedancer",
@@ -143,7 +171,9 @@
       "page_count": 249,
       "reread": true,
       "goodreads_url": "https://www.goodreads.com/book/show/199444118",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Three years ago, Lift asked a goddess to stop her from growing older—a wish she believed was granted. Now, in Edgedancer, the barely teenage nascent Knight Radiant finds that time stands still for no one. Although the young Azish emperor granted her safe haven from an executioner she knows only as Darkness, court life is suffocating the free-spirited Lift, who can’t help heading to Yeddaw when she hears the relentless Darkness is there hunting people like her with budding powers. The downtrodden in Yeddaw have no champion, and Lift knows she must seize this awesome responsibility.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "The Idiot",
@@ -156,7 +186,9 @@
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780375702242-L.jpg",
       "page_count": 615,
       "bookorbit_id": 178,
-      "goodreads_url": "https://www.goodreads.com/book/show/33516375"
+      "goodreads_url": "https://www.goodreads.com/book/show/33516375",
+      "synopsis": "Just two years after completing Crime and Punishment, which explored the mind of a murderer, Dostoevsky produced another masterpiece, The Idiot. This time the author portrays a truly beautiful soul—a character he found difficult to bring to life because, as he wrote, \"beauty is the ideal, and neither my country, nor civilized Europe, know what that ideal of beauty is.” The result was one of Dostoevsky’s greatest characters—Prince Myshkin, a saintly, Christ-like, yet deeply human figure.\n\nThe story begins when Myshkin arrives on Russian soil after a stay in a Swiss sanatorium. Scorned by St. Petersburg society as an idiot for his generosity and innocence, the prince finds himself at the center of a struggle between a rich, kept woman and a beautiful, virtuous girl, who both hope to win his affection. Unfortunately, Myshkin’s very goodness seems to bring disaster to everyone he meets. The shocking denouement tragically reveals how, in a world obsessed with money, power, and sexual conquest, a sanatorium is the only place for a saint.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "A Storm of Swords",
@@ -171,7 +203,11 @@
       "bookorbit_id": 305,
       "goodreads_url": "https://www.goodreads.com/book/show/7013345",
       "cover_file": "covers/bookorbit/305-07ab2815f402.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "A Song of Ice and Fire",
+      "series_number": 3,
+      "synopsis": "Of the five contenders for power, one is dead, another in disfavor, and still the wars rage as violently as ever, as alliances are made and broken. Joffrey, of House Lannister, sits on the Iron Throne, the uneasy ruler of the land of the Seven Kingdoms. His most bitter rival, Lord Stannis, stands defeated and disgraced, the victim of the jealous sorceress who holds him in her evil thrall. But young Robb, of House Stark, still rules the North from the fortress of Riverrun. Robb plots against his despised Lannister enemies, even as they hold his sister hostage at King’s Landing, the seat of the Iron Throne. Meanwhile, making her way across a blood-drenched continent is the exiled queen, Daenerys, mistress of the only three dragons still left in the world. . . .\n\nBut as opposing forces maneuver for the final titanic showdown, an army of barbaric wildlings arrives from the outermost line of civilization. In their vanguard is a horde of mythical Others--a supernatural army of the living dead whose animated corpses are unstoppable. As the future of the land hangs in the balance, no one will rest until the Seven Kingdoms have exploded in a veritable storm of swords. . . .",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Secret History",
@@ -186,7 +222,9 @@
       "bookorbit_id": 149,
       "goodreads_url": "https://www.goodreads.com/book/show/12770997",
       "cover_file": "covers/bookorbit/149-cf1e4c1024ce.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "Under the influence of their charismatic classics professor, a group of clever, eccentric misfits at an elite New England college discover a way of thinking and living that is a world away from the humdrum existence of their contemporaries. But when they go beyond the boundaries of normal morality their lives are changed profoundly and forever, and they discover how hard it can be to truly live and how easy it is to kill.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Castle",
@@ -198,7 +236,9 @@
       "genre": ["Classics"],
       "cover_url": "https://covers.openlibrary.org/b/isbn/9780805211061-L.jpg",
       "page_count": 328,
-      "goodreads_url": "https://www.goodreads.com/search?q=The%20Castle%20Franz%20Kafka"
+      "goodreads_url": "https://www.goodreads.com/search?q=The%20Castle%20Franz%20Kafka",
+      "synopsis": "Franz Kafka’s final novel lays bare the absurdities of modern society—and perhaps even life itself.\n\nOur protagonist, K., is a land surveyor who’s been summoned to a small village somewhere in Europe. All he needs to do is speak to the Count, who resides in the nearby castle. But every attempt somehow lands K. further from his goal, entangling him in red tape, odd local taboos, and a very awkward romance. And yet, the oblivious villagers have nothing but praise for their town’s bureaucracy, even as it stymies K.’s ability to complete one simple task.\n\nThough Kafka tragically died before finishing The Castle, he cleverly presents his narrative through episodes rather than a single arc, letting his penetrating observations shine through the text even without a traditional ending.",
+      "synopsis_source": "apple"
     },
     {
       "title": "The Goldfinch",
@@ -212,7 +252,9 @@
       "bookorbit_id": 148,
       "goodreads_url": "https://www.goodreads.com/book/show/17333794",
       "cover_file": "covers/bookorbit/148-427cc26fd39c.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "Theo Decker, a 13-year-old New Yorker, miraculously survives an accident that kills his mother. Abandoned by his father, Theo is taken in by the family of a wealthy friend. Bewildered by his strange new home on Park Avenue, disturbed by schoolmates who don't know how to talk to him, and tormented above all by his longing for his mother, he clings to the one thing that reminds him of a small, mysteriously captivating painting that ultimately draws Theo into the underworld of art.\n\nAs an adult, Theo moves silkily between the drawing rooms of the rich and the dusty labyrinth of an antiques store where he works. He is alienated and in love--and at the center of a narrowing, ever more dangerous circle.\n\nThe Goldfinch is a mesmerizing, stay-up-all-night and tell-all-your-friends triumph, an old-fashioned story of loss and obsession, survival and self-invention, and the ruthless machinations of fate.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Oathbringer",
@@ -227,7 +269,11 @@
       "reread": true,
       "bookorbit_id": 327,
       "goodreads_url": "https://www.goodreads.com/book/show/51053630",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Stormlight Archive",
+      "series_number": 3,
+      "synopsis": "In Oathbringer, the third volume of the New York Times bestselling Stormlight Archive, humanity faces a new Desolation with the return of the Voidbringers, a foe with numbers as great as their thirst for vengeance.\n\nDalinar Kholin's Alethi armies won a fleeting victory at a terrible cost: The enemy Parshendi summoned the violent Everstorm, which now sweeps the world with destruction, and in its passing awakens the once peaceful and subservient parshmen to the horror of their millennia-long enslavement by humans. While on a desperate flight to warn his family of the threat, Kaladin Stormblessed must come to grips with the fact that the newly kindled anger of the parshmen may be wholly justified.\n\nNestled in the mountains high above the storms, in the tower city of Urithiru, Shallan Davar investigates the wonders of the ancient stronghold of the Knights Radiant and unearths dark secrets lurking in its depths. And Dalinar realizes that his holy mission to unite his homeland of Alethkar was too narrow in scope. Unless all the nations of Roshar can put aside Dalinar's blood-soaked past and stand together--and unless Dalinar himself can confront that past--even the restoration of the Knights Radiant will not prevent the end of civilization.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Demons",
@@ -241,7 +287,9 @@
       "bookorbit_id": 414,
       "goodreads_url": "https://www.goodreads.com/book/show/39888082",
       "cover_file": "covers/bookorbit/414-27194383520f.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "Demons, also known as The Possessed or The Devils, is a dark masterpiece that evokes a world where the lines between and good and evil long ago became blurred. This Penguin Classics edition of Fyodor Dostoyevsky's Demons is translated by Robert A. Maguire and edited by Ronald Meyer, with an introduction by Robert L. Belknap.\n\nPyotr Verkhovensky and Nikolai Stavrogin are the leaders of a Russian revolutionary cell. Their aim is to overthrow the Tsar, destroy society and seize power for themselves. Together they train terrorists who are willing to go to any lengths to achieve their goals - even if the mission means suicide. But when it seems their motley group is about to be discovered, will their recruits be willing to kill one of their own circle in order to cover their tracks? As the ensuing investigation and trial reveal the true identity of the murderer, Dostoyevsky's and everyone's faith in humanity is tested. Partly based on the real-life case of a student murdered by his fellow revolutionaries, Dostoyevsky's sprawling novel is a powerful and prophetic, yet lively and often comic depiction of nineteenth-century Russia, and a savage indictment of the madness and nihilism of those who use violence to serve their beliefs.\n\nRobert A. Maguire's superb translation captures Dostoyevsky's vigorous prose. In his introduction, Robert L. Belknap discusses Dostoyevsky's own revolutionary activities, his narrative technique and use of different genres, and the background of Radicalism in Imperial Russia. Edited by Ronald Meyer, this volume also includes a chronology, further reading, notes and a glossary.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Elantris",
@@ -254,7 +302,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15246320-L.jpg",
       "page_count": 638,
       "goodreads_url": "https://www.goodreads.com/book/show/27139551",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Elantris: gigantic, beautiful, radiant-----filled with powerful individuals who use their magical abilities to benefit all the people of Arelon. Yet each of these godlike beings was once an ordinary person until touched by the mysterious transforming power of Shaod. Then, ten years ago, without warning, the magic failed. Elantrians became wizened, feeble, leper-like creatures, and Elantris itself dark, filthy, and crumbling. The Shaod became a curse.\n\nArelon's new capital city, Kae, crouches in the shadow of Elantris, which its people do their best to ignore. Princess Sarene of Teod has come to Kae for a marriage of state with Crown Prince Raoden, hoping also to find love. Sarene learns instead that Raoden has died, and she is considered his widow.\n\nBoth Teod and Arelon are under threat from the imperial ambitions of Fjordell, a city filled with ruthless religious fanatics, and whose high priest, Hrathen, intends to convert Arelon and claim it for his emperor and his god. Now Sarene alone stands in his way.\n\nBut neither Sarene nor Hrathen suspects the truth about Prince Raoden's disappearance. Taken by the same strange malady that felled the gods of Elantris, Raoden was secretly imprisoned within the dark city. His struggle to create a society for the wretches trapped there begins a series of events that will bring hope to Arelon, and reveal the secret of Elantris itself.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "A Feast for Crows",
@@ -269,7 +319,11 @@
       "reread": true,
       "bookorbit_id": 308,
       "goodreads_url": "https://www.goodreads.com/book/show/13497",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "A Song of Ice and Fire",
+      "series_number": 4,
+      "synopsis": "It seems too good to be true. After centuries of bitter strife and fatal treachery, the seven powers dividing the land have decimated one another into an uneasy truce. Or so it appears. . . . With the death of the monstrous King Joffrey, Cersei is ruling as regent in King’s Landing. Robb Stark’s demise has broken the back of the Northern rebels, and his siblings are scattered throughout the kingdom like seeds on barren soil. Few legitimate claims to the once desperately sought Iron Throne still exist—or they are held in hands too weak or too distant to wield them effectively. The war, which raged out of control for so long, has burned itself out.\n\nBut as in the aftermath of any climactic struggle, it is not long before the survivors, outlaws, renegades, and carrion eaters start to gather, picking over the bones of the dead and fighting for the spoils of the soon-to-be dead. Now in the Seven Kingdoms, as the human crows assemble over a banquet of ashes, daring new plots and dangerous new alliances are formed, while surprising faces—some familiar, others only just appearing—are seen emerging from an ominous twilight of past struggles and chaos to take up the challenges ahead.\n\nIt is a time when the wise and the ambitious, the deceitful and the strong will acquire the skills, the power, and the magic to survive the stark and terrible times that lie before them. It is a time for nobles and commoners, soldiers and sorcerers, assassins and sages to come together and stake their fortunes . . . and their lives. For at a feast for crows, many are the guests—but only a few are the survivors.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Brothers Karamazov",
@@ -283,7 +337,9 @@
       "bookorbit_id": 170,
       "goodreads_url": "https://www.goodreads.com/book/show/264285596",
       "cover_file": "covers/bookorbit/170-bb3bb7872f05.jpg",
-      "cover_source": "bookorbit-custom"
+      "cover_source": "bookorbit-custom",
+      "synopsis": "When family rivalries turn into a shocking crime, questions of faith, guilt, and moral responsibility become impossible to ignore. Discover a profound story that challenges the deepest beliefs about human nature.\n\nIn The Brothers Karamazov, Fyodor Dostoevsky follows the lives of three brothers—Dmitri, Ivan, and Alyosha—whose contrasting personalities and beliefs shape their troubled family relationships. Their conflict with their father, Fyodor Pavlovich, leads to a dramatic murder investigation that exposes hidden resentments and complicated moral questions. As the story unfolds, each brother confronts his own understanding of faith, reason, love, and responsibility.\n\nRich in philosophical debate, psychological insight, and emotional intensity, this masterpiece explores the eternal struggle between good and evil.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Warbreaker",
@@ -297,7 +353,11 @@
       "bookorbit_id": 315,
       "goodreads_url": "https://www.goodreads.com/book/show/13343734",
       "cover_file": "covers/bookorbit/315-5a4871b2768f.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Warbreaker",
+      "series_number": 1,
+      "synopsis": "Warbreaker is the story of two sisters, who happen to be princesses, the God King one of them has to marry, a lesser god, and an immortal trying to undo the mistakes he made hundreds of years ago.\n\nTheirs is a world in which those who die in glory return as gods to live confined to a pantheon in Hallandren's capital city. A world transformed by BioChromatic magic, a power based on an essence known as breath. Using magic is arduous: breath can only be collected one unit at a time from individual people.\n\nBut the rewards are great: by using breath and drawing upon the color in everyday objects, all manner of miracles and mischief can be performed.\n\nBrandon Sanderson proves again that he is a master of what Tolkien called 'secondary creation,' the invention of whole worlds, complete with magics and myths all their own.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Dawnshard",
@@ -310,7 +370,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15206416-L.jpg",
       "page_count": 227,
       "reread": true,
-      "goodreads_url": "https://www.goodreads.com/book/show/78754547"
+      "goodreads_url": "https://www.goodreads.com/book/show/78754547",
+      "synopsis": "From Brandon Sanderson—author of the #1 New York Times bestselling Stormlight Archive and its fourth massive installment, Rhythm of War—comes a new hefty novella, Dawnshard. Taking place between Oathbringer and Rhythm of War, this tale (like Edgedancer before it) gives often-overshadowed characters their own chance to shine.\n\nWhen a ghost ship is discovered, its crew presumed dead after trying to reach the storm-shrouded island Akinah, Navani Kholin must send an expedition to make sure the island hasn't fallen into enemy hands. Knights Radiant who fly too near find their Stormlight suddenly drained, so the voyage must be by sea.\n\nShipowner Rysn Ftori lost the use of her legs but gained the companionship of Chiri-Chiri, a Stormlight-ingesting winged larkin, a species once thought extinct. Now Rysn's pet is ill, and any hope for Chiri-Chiri’s recovery can be found only at the ancestral home of the larkin: Akinah. With the help of Lopen, the formerly one-armed Windrunner, Rysn must accept Navani's quest and sail into the perilous storm from which no one has returned alive. If the crew cannot uncover the secrets of the hidden island city before the wrath of its ancient guardians falls upon them, the fate of Roshar and the entire Cosmere hangs in the balance.",
+      "synopsis_source": "apple"
     },
     {
       "title": "Dune",
@@ -325,7 +387,11 @@
       "reread": true,
       "bookorbit_id": 336,
       "goodreads_url": "https://www.goodreads.com/book/show/48905974",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "Dune",
+      "series_number": 1,
+      "synopsis": "Set on the desert planet Arrakis, Dune is the story of Paul Atreides—who would become known as Muad'Dib—and of a great family's ambition to bring to fruition mankind's most ancient and unattainable dream.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Emperor's Soul",
@@ -338,7 +404,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/15233574-L.jpg",
       "page_count": 180,
       "goodreads_url": "https://www.goodreads.com/book/show/20825295",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "WINNER, 2013 Hugo Award for Best Novella! Nominee, 2013 World Fantasy Award for Novella! From #1 New York Times bestselling author Brandon Sanderson, The Emperor's Soul showcases a fascinating magic system as the clock ticks down for a condemned criminal. When Shai is caught replacing the Moon Scepter with her nearly flawless forgery, she must bargain for her life. An assassin has left the Emperor Ashravan without consciousness, a circumstance concealed only by the death of his wife. If the emperor does not emerge after his hundred-day mourning period, the rule of the Heritage Faction will be forfeit and the empire will fall into chaos. Shai is given an impossible task: to create—to Forge—a new soul for the emperor in less than one hundred days. But her soul-Forgery is considered an abomination by her captors. She is confined to a tiny, dirty chamber, guarded by a man who hates her, spied upon by politicians, and trapped behind a door sealed in her own blood. Shai's only possible ally is the emperor's most loyal councillor, Gaotona, who struggles to understand her true talent. Time is running out for Shai. Forging, while deducing the motivations of her captors, she needs a perfect plan to escape…",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "A Dance with Dragons",
@@ -353,7 +421,11 @@
       "bookorbit_id": 312,
       "goodreads_url": "https://www.goodreads.com/book/show/985870",
       "cover_file": "covers/bookorbit/312-82968b998793.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "A Song of Ice and Fire",
+      "series_number": 5,
+      "synopsis": "In the aftermath of a colossal battle, the future of the Seven Kingdoms hangs in the balance—beset by newly emerging threats from every direction. In the east, Daenerys Targaryen, the last scion of House Targaryen, rules with her three dragons as queen of a city built on dust and death. But Daenerys has thousands of enemies, and many have set out to find her. As they gather, one young man embarks upon his own quest for the queen, with an entirely different goal in mind.\n\nFleeing from Westeros with a price on his head, Tyrion Lannister, too, is making his way to Daenerys. But his newest allies in this quest are not the rag-tag band they seem, and at their heart lies one who could undo Daenerys’s claim to Westeros forever.\n\nMeanwhile, to the north lies the mammoth Wall of ice and stone—a structure only as strong as those guarding it. There, Jon Snow, 998th Lord Commander of the Night’s Watch, will face his greatest challenge. For he has powerful foes not only within the Watch but also beyond, in the land of the creatures of ice.\n\nFrom all corners, bitter conflicts reignite, intimate betrayals are perpetrated, and a grand cast of outlaws and priests, soldiers and skinchangers, nobles and slaves, will face seemingly insurmountable obstacles. Some will fail, others will grow in the strength of darkness. But in a time of rising restlessness, the tides of destiny and politics will lead inevitably to the greatest dance of all.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Rhythm of War",
@@ -368,7 +440,11 @@
       "bookorbit_id": 325,
       "goodreads_url": "https://www.goodreads.com/book/show/49021976",
       "cover_file": "covers/bookorbit/325-59837a3c3866.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Stormlight Archive",
+      "series_number": 4,
+      "synopsis": "After forming a coalition of human resistance against the enemy invasion, Dalinar Kholin and his Knights Radiant have spent a year fighting a protracted, brutal war. Neither side has gained an advantage, and the threat of a betrayal by Dalinar's crafty ally Taravangian looms over every strategic move.\n\nNow, as new technological discoveries by Navani Kholin's scholars begin to change the face of the war, the enemy prepares a bold and dangerous operation. The arms race that follows will challenge the very core of the Radiant ideals, and potentially reveal the secrets of the ancient tower that was once the heart of their strength.\n\nAt the same time that Kaladin Stormblessed must come to grips with his changing role within the Knights Radiant, his Windrunners face their own problem: As more and more deadly enemy Fused awaken to wage war, no more honorspren are willing to bond with humans to increase the number of Radiants. Adolin and Shallan must lead the coalition’s envoy to the honorspren stronghold of Lasting Integrity and either convince the spren to join the cause against the evil god Odium, or personally face the storm of failure.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Skyward",
@@ -381,7 +457,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/8350457-L.jpg",
       "page_count": 528,
       "goodreads_url": "https://www.goodreads.com/book/show/43171452",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Now pilots are the heroes of what's left of the human race, and becoming one has always been Spensa's dream. Since she was a little girl, she has imagined soaring skyward and proving her bravery. But her fate is intertwined with her father's--a pilot himself who was killed years ago when he abruptly deserted his team, leaving Spensa the daughter of a coward, her chances of attending Flight School slim to none.\n\nNo one will let Spensa forget what her father did, yet fate works in mysterious ways. Flight school might be a long shot, but she is determined to fly. And an accidental discovery in a long-forgotten cavern might just provide her with a way to claim the stars.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Fire & Blood",
@@ -395,7 +473,11 @@
       "bookorbit_id": 301,
       "goodreads_url": "https://www.goodreads.com/book/show/39943621",
       "cover_file": "covers/bookorbit/301-0f91b9a33e52.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "A Targaryen History",
+      "series_number": 1,
+      "synopsis": "Centuries before the events of A Game of Thrones, House Targaryen—the only family of dragonlords to survive the Doom of Valyria—took up residence on Dragonstone. Fire and Blood begins their tale with the legendary Aegon the Conqueror, creator of the Iron Throne, and goes on to recount the generations of Targaryens who fought to hold that iconic seat, all the way up to the civil war that nearly tore their dynasty apart.\n\nWhat really happened during the Dance of the Dragons? Why did it become so deadly to visit Valyria after the Doom? What is the origin of Daenerys’s three dragon eggs? These are but a few of the questions answered in this essential chronicle, as related by a learned maester of the Citadel and featuring more than eighty all-new black-and-white illustrations by artist Doug Wheatley. Readers have glimpsed small parts of this narrative in such volumes as The World of Ice & Fire, but now, for the first time, the full tapestry of Targaryen history is revealed.\n\nWith all the scope and grandeur of Gibbon’s The History of the Decline and Fall of the Roman Empire, Fire and Blood is the ultimate game of thrones, giving readers a whole new appreciation for the dynamic, often bloody, and always fascinating history of Westeros.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Dune Messiah",
@@ -410,7 +492,11 @@
       "bookorbit_id": 382,
       "goodreads_url": "https://www.goodreads.com/book/show/8908723",
       "cover_file": "covers/bookorbit/382-71af32220a85.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Dune",
+      "series_number": 2,
+      "synopsis": "Dune Messiah continues the story of Paul Atreides, better known—and feared—as the man christened Muad’Dib. As Emperor of the known universe, he possesses more power than a single man was ever meant to wield. Worshipped as a religious icon by the fanatical Fremen, Paul faces the enmity of the political houses he displaced when he assumed the throne—and a conspiracy conducted within his own sphere of influence.\n\nAnd even as House Atreides begins to crumble around him from the machinations of his enemies, the true threat to Paul comes to his lover, Chani, and the unborn heir to his family’s dynasty...",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Starsight",
@@ -423,7 +509,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/10461934-L.jpg",
       "page_count": 480,
       "goodreads_url": "https://www.goodreads.com/book/show/48674618",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "ALL HER LIFE, SPENSA'S DREAMED of becoming a pilot. Of proving she's a hero like her father. She made it to the sky, but the truths she learned about her father were crushing. The rumors of his cowardice are true--he deserted his flight during battle against the Krell. Worse, though, he turned against his team and attacked them.\n\nSpensa is sure that there's more to the story. And she's sure that whatever happened to her father in his starship could happen to her. When she made it outside the protective shell of her planet, she heard the stars--and it was terrifying. Everything Spensa has been taught about her world is a lie.\n\nBut Spensa also discovered a few other things about herself--and she'll travel to the end of the galaxy to save humankind if she needs to.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Wind and Truth",
@@ -438,7 +526,11 @@
       "bookorbit_id": 330,
       "goodreads_url": "https://www.goodreads.com/book/show/203725818",
       "cover_file": "covers/bookorbit/330-04d2431ec018.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Stormlight Archive",
+      "series_number": 5,
+      "synopsis": "Dalinar Kholin challenged the evil god Odium to a contest of champions with the future of Roshar on the line. The Knights Radiant have only ten days to prepare-and the sudden ascension of the crafty and ruthless Taravangian to take Odium's place has thrown everything into disarray.\n\nDesperate fighting continues simultaneously worldwide-Adolin in Azimir, Sigzil and Venli at the Shattered Plains, and Jasnah at Thaylen City. The former assassin, Szeth, must cleanse his homeland of Shinovar from the dark influence of the Unmade. He is accompanied by Kaladin, who faces a new battle helping Szeth fight his own demons . . . and who must do the same for the insane Herald of the Almighty, Ishar.\n\nAt the same time, Shallan, Renarin, and Rlain work to unravel the mystery behind the Unmade Ba-Ado-Mishram and her involvement in the enslavement of the singer race and in the ancient Knights Radiants killing their spren. And Dalinar and Navani seek an edge against Odium's champion that can be found only in the Spiritual Realm, where memory and possibility combine in chaos. The fate of the entire Cosmere hangs in the balance.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Cytonic",
@@ -450,7 +542,9 @@
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658369-L.jpg",
       "page_count": 432,
-      "goodreads_url": "https://www.goodreads.com/book/show/59696074"
+      "goodreads_url": "https://www.goodreads.com/book/show/59696074",
+      "synopsis": "Spensa’s life as a Defiant Defense Force pilot has been far from ordinary. She proved herself one of the best starfighters in the human enclave of Detritus, and she saved her people from extermination at the hands of the Krell - the enigmatic alien species that has been holding them captive for decades. What’s more, she traveled light-years from home as an undercover spy to infiltrate the Superiority, where she learned of the galaxy beyond her small, desolate planet home.\n\nNow, the Superiority - the governing galactic alliance bent on dominating all human life - has started a galaxy-wide war. And Spensa’s seen the weapons they plan to use to end it: the Delvers. Ancient, mysterious alien forces that can wipe out entire planetary systems in an instant. Spensa knows that no matter how many pilots the DDF has, there is no defeating this predator.\n\nExcept that Spensa is Cytonic. She faced down a Delver and saw something eerily familiar about it. And maybe, if she’s able to figure out what she is, she could be more than just another pilot in this unfolding war. She could save the galaxy.\n\nThe only way she can discover what she really is, though, is to leave behind all she knows and enter the Nowhere. A place from which few ever return.\n\nTo have courage means facing fear. And this mission is terrifying.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Defiant",
@@ -462,7 +556,9 @@
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/13815273-L.jpg",
       "page_count": 480,
-      "goodreads_url": "https://www.goodreads.com/book/show/202855923"
+      "goodreads_url": "https://www.goodreads.com/book/show/202855923",
+      "synopsis": "Spensa made it out of the Nowhere, but what she saw in the space between the stars has changed her forever. She came face to face with the Delvers, and finally got answers to the questions she's had about her own strange Cytonic gifts.\n\nThe Superiority didn't stop in it's fight for galactic dominance while she was gone, though. Spensa's team, Skyward Flight, was able to hold Winzik off, and even collect allies to help with the cause, but it's only a matter of time until humanity--and the rest of the galaxy--falls.\n\nDefeating them will require all the knowledge Spensa gathered while in the Nowhere. But being Cytonic is more complicated than she ever could have imagined. Now, Spensa must ask herself: how far is she willing to go for victory, if it means losing herself--and her friends--in the process.",
+      "synopsis_source": "apple"
     },
     {
       "title": "Steelheart",
@@ -475,7 +571,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/13592765-L.jpg",
       "page_count": 416,
       "goodreads_url": "https://www.goodreads.com/book/show/28804029",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "There are no heroes, only villains. My father believed that a hero was going to step in, and he died for that belief. Steelheart killed him for seeing that he had a weakness, and no one knows I saw. Now I've spent years getting their weaknesses, and plotting my revenge.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Firefight",
@@ -488,7 +586,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/14658422-L.jpg",
       "page_count": 452,
       "goodreads_url": "https://www.goodreads.com/book/show/24393777",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "The #1 New York Times bestseller and sequel to Steelheart from Brandon Sanderson, the author of Oathbringer, coauthor of Robert Jordan’s The Wheel of Time series, and creator of the internationally bestselling Mistborn trilogy, presents the second book in the Reckoners series: Firefight. And don’t miss Calamity, the exciting conclusion to the Reckoners series! Newcago is free. They told David it was impossible, that even the Reckoners had never killed a High Epic. Yet Steelheart--invincible, immortal, unconquerable--is dead. And he died by David's hand. Eliminating Steelheart was supposed to make life simpler. Instead, it only made David realize he has questions. Big ones. And no one in Newcago can give him answers. Babylon Restored, the city formerly known as the borough of Manhattan, has possibilities, though. Ruled by the mysterious High Epic Regalia, Babylon Restored is flooded and miserable, but David is sure it's the path that will lead him to what he needs to find. Entering a city oppressed by a High Epic despot is risky, but David's willing to take the gamble. Because killing Steelheart left a hole in David's heart. A hole where his thirst for vengeance once lived. Somehow, he filled that hole with another Epic--Firefight. And now he will go on a quest darker and even more dangerous than the fight against Steelheart to find her, and to get his answers.",
+      "synopsis_source": "apple"
     },
     {
       "title": "The Final Empire",
@@ -502,7 +602,11 @@
       "page_count": 669,
       "bookorbit_id": 329,
       "goodreads_url": "https://www.goodreads.com/book/show/243272",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Mistborn Saga",
+      "series_number": 1,
+      "synopsis": "The Mists rule the night. The Lord Ruler owns the world.\n\nOnce, a hero arose to save the world. A young man with a mysterious heritage courageously challenged the darkness that strangled the land.\n\nHe failed.\n\nFor a thousand years since, the world has been a wasteland of ash and mist ruled by the immortal emperor known as the Lord Ruler. Every revolt has failed miserably.\n\nYet somehow, hope survives. Hope that dares to dream of ending the empire and even the Lord Ruler himself. A new kind of uprising is being planned, one built around the ultimate caper, one that depends on the cunning of a brilliant criminal mastermind and the determination of an unlikely heroine, a street urchin who must learn to master Allomancy, the power of a Mistborn.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Well of Ascension",
@@ -516,7 +620,11 @@
       "bookorbit_id": 317,
       "goodreads_url": "https://www.goodreads.com/book/show/2115046",
       "cover_file": "covers/bookorbit/317-c4bd90780764.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Mistborn Saga",
+      "series_number": 2,
+      "synopsis": "They did the impossible, deposing the godlike being whose brutal rule had lasted a thousand years. Now Vin, the street urchin who has grown into the most powerful Mistborn in the land, and Elend Venture, the idealistic young nobleman who loves her, must build a healthy new society in the ashes of an empire.\n\nThey have barely begun when three separate armies attack. As the siege tightens, an ancient legend seems to offer a glimmer of hope. But even if it really exists, no one knows where to find the Well of Ascension or what manner of power it bestows.\n\nIt may just be that killing the Lord Ruler was the easy part. Surviving the aftermath of his fall is going to be the real challenge.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Hero of Ages",
@@ -530,7 +638,11 @@
       "bookorbit_id": 321,
       "goodreads_url": "https://www.goodreads.com/book/show/3362870",
       "cover_file": "covers/bookorbit/321-b8e79131a770.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Mistborn Saga",
+      "series_number": 3,
+      "synopsis": "Who is the Hero of Ages?\n\nTo end the Final Empire and restore freedom, Vin killed the Lord Ruler. But as a result, the Deepness—the lethal form of the ubiquitous mists—is back, along with increasingly heavy ashfalls and ever more powerful earthquakes. Humanity appears to be doomed.\n\nHaving escaped death at the climax of The Well of Ascension only by becoming a Mistborn himself, Emperor Elend Venture hopes to find clues left behind by the Lord Ruler that will allow him to save the world. Vin is consumed with guilt at having been tricked into releasing the mystic force known as Ruin from the Well. Ruin wants to end the world, and its near omniscience and ability to warp reality make stopping it seem impossible. She can't even discuss it with Elend lest Ruin learn their plans!",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Mistborn: Secret History",
@@ -542,7 +654,10 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15244611-L.jpg",
       "goodreads_url": "https://www.goodreads.com/search?q=Mistborn%3A%20Secret%20History%20Brandon%20Sanderson",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Mistborn: Secret History is a companion story to the original Mistborn Trilogy.\n\nAs such, it contains HUGE SPOILERS for the books Mistborn (The Final Empire), The Well of Ascension, and The Hero of Ages. It also contains very minor spoilers for the book The Bands of Mourning.\n\nMistborn: Secret History builds upon the characterization, events, and worldbuilding of the original trilogy. Reading it without that background will be a confusing process at best.\n\nIn short, this isn’t the place to start your journey into Mistborn. (Though if you have read the trilogy—but it has been a while—you should be just fine, so long as you remember the characters and the general plot of the books.)\n\nSaying anything more here risks revealing too much. Even knowledge of this story’s existence is, in a way, a spoiler.\n\nThere’s always another secret.",
+      "synopsis_source": "apple",
+      "details_checked": "2026-12-24"
     },
     {
       "title": "The Alloy of Law",
@@ -556,7 +671,11 @@
       "page_count": 352,
       "bookorbit_id": 324,
       "goodreads_url": "https://www.goodreads.com/book/show/33143423",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Mistborn Saga",
+      "series_number": 4,
+      "synopsis": "Three hundred years after the events of the Mistborn trilogy, Scadrial is now on the verge of modernity, with railroads to supplement the canals, electric lighting in the streets and the homes of the wealthy, and the first steel-framed skyscrapers racing for the clouds.\n\nKelsier, Vin, Elend, Sazed, Spook, and the rest are now part of history—or religion. Yet even as science and technology are reaching new heights, the old magics of Allomancy and Feruchemy continue to play a role in this reborn world. Out in the frontier lands known as the Roughs, they are crucial tools for the brave men and women attempting to establish order and justice.\n\nOne such is Waxillium Ladrian, a rare Twinborn who can Push on metals with his Allomancy and use Feruchemy to become lighter or heavier at will.\n\nAfter twenty years in the Roughs, Wax has been forced by family tragedy to return to the metropolis of Elendel. Now he must reluctantly put away his guns and assume the duties and dignity incumbent upon the head of a noble house. Or so he thinks, until he learns the hard way that the mansions and elegant tree-lined streets of the city can be even more dangerous than the dusty plains of the Roughs.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Shadows of Self",
@@ -570,7 +689,11 @@
       "page_count": 383,
       "bookorbit_id": 326,
       "goodreads_url": "https://www.goodreads.com/book/show/23941397",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Mistborn Saga",
+      "series_number": 5,
+      "synopsis": "The trilogy's heroes are now figures of myth and legend, even objects of religious veneration. They are succeeded by wonderful new characters, chief among them Waxillium Ladrian, known as Wax, hereditary Lord of House Ladrian but also, until recently, a lawman in the ungoverned frontier region known as the Roughs. There he worked with his eccentric but effective buddy, Wayne. They are \"twinborn,\" meaning they are able to use both Allomantic and Feruchemical magic.\n\nShadows of Self shows Mistborn's society evolving as technology and magic mix, the economy grows, democracy contends with corruption, and religion becomes a growing cultural force, with four faiths competing for converts.\n\nThis bustling, optimistic, but still shaky society now faces its first instance of terrorism, crimes intended to stir up labor strife and religious conflict. Wax and Wayne, assisted by the lovely, brilliant Marasi, must unravel the conspiracy before civil strife stops Scadrial's progress in its tracks.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Bands of Mourning",
@@ -584,7 +707,11 @@
       "page_count": 448,
       "bookorbit_id": 323,
       "goodreads_url": "https://www.goodreads.com/book/show/18739426",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Mistborn Saga",
+      "series_number": 6,
+      "synopsis": "Three hundred years after the events of the Mistborn trilogy, Scadrial is now on the verge of modernity, with railroads to supplement the canals, electric lighting in the streets and the homes of the wealthy, and the first steel-framed skyscrapers racing for the clouds.\n\nThe Bands of Mourning are the mythical metal minds owned by the Lord Ruler, said to grant anyone who wears them the powers that the Lord Ruler had at his command. Hardly anyone thinks they really exist. A kandra researcher has returned to Elendel with images that seem to depict the Bands, as well as writings in a language that no one can read. Waxillium Ladrian is recruited to travel south to the city of New Seran to investigate. Along the way he discovers hints that point to the true goals of his uncle Edwarn and the shadowy organization known as The Set.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Red Rising",
@@ -598,7 +725,11 @@
       "bookorbit_id": 255,
       "goodreads_url": "https://www.goodreads.com/book/show/17934886",
       "cover_file": "covers/bookorbit/255-916ecaca2a80.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Red Rising Saga",
+      "series_number": 1,
+      "synopsis": "“I live for the dream that my children will be born free,” she says. “That they will be what they like. That they will own the land their father gave them.” “I live for you,” I say sadly. Eo kisses my cheek. “Then you must live for more.”\n\nDarrow is a Red, a member of the lowest caste in the color-coded society of the future. Like his fellow Reds, he works all day, believing that he and his people are making the surface of Mars livable for future generations. Yet he toils willingly, trusting that his blood and sweat will one day result in a better world for his children.\n\nBut Darrow and his kind have been betrayed. Soon he discovers that humanity reached the surface generations ago. Vast cities and lush wilds spread across the planet. Darrow—and Reds like him—are nothing more than slaves to a decadent ruling class.\n\nInspired by a longing for justice, and driven by the memory of lost love, Darrow sacrifices everything to infiltrate the legendary Institute, a proving ground for the dominant Gold caste, where the next generation of humanity’s overlords struggle for power. He will be forced to compete for his life and the very future of civilization against the best and most brutal of Society’s ruling class. There, he will stop at nothing to bring down his enemies . . . even if it means he has to become one of them to do so.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Lost Metal",
@@ -612,7 +743,11 @@
       "bookorbit_id": 328,
       "goodreads_url": "https://www.goodreads.com/book/show/23947089",
       "cover_file": "covers/bookorbit/328-6a179722ae78.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Mistborn Saga",
+      "series_number": 7,
+      "synopsis": "For years, frontier lawman turned big-city senator Waxillium Ladrian has hunted the shadowy organization the Set—with his late uncle and his sister among their leaders—since they started kidnapping people with the power of Allomancy in their bloodlines. When Detective Marasi Colms and her partner, Wayne, find stockpiled weapons bound for the Outer City of Bilming, this opens a new lead. Conflict between the capital, Elendel, and the Outer Cities only favors the Set, and their tendrils now reach to the Elendel Senate—whose corruption Wax and his wife, Steris, have sought to expose—and Bilming is even more entangled.\n\nAfter Wax discovers a new type of explosive that can unleash unprecedented destruction and realizes that the Set must already have it, an immortal kandra serving Scadrial's god, Harmony, reveals that Bilming has fallen under the influence of another god: Trell, worshipped by the Set. And Trell isn't the only factor at play from the larger Cosmere—Marasi is recruited by offworlders with strange abilities who claim their goal is to protect Scadrial . . . at any cost.\n\nWax must choose whether to set aside his rocky relationship with God and once again become the Sword that Harmony has groomed him to be. If no one steps forward to be the hero Scadrial needs, the planet and its millions of people will come to a sudden and calamitous ruin.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Assassin's Apprentice",
@@ -626,7 +761,11 @@
       "bookorbit_id": 333,
       "goodreads_url": "https://www.goodreads.com/book/show/892317",
       "cover_file": "covers/bookorbit/333-d55edd6038ca.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Farseer Trilogy",
+      "series_number": 1,
+      "synopsis": "Young Fitz is the bastard son of the noble Prince Chivalry, raised in the shadow of the royal court by his father's gruff stableman. He is treated like an outcast by all the royalty except the devious King Shrewd, who has him sectetly tutored in the arts of the assassin. For in Fitz's blood runs the magic Skill--and the darker knowledge of a child raised with the stable hounds and rejected by his family. As barbarous raiders ravage the coasts, Fitz is growing to manhood. Soon he will face his first dangerous, soul-shattering mission. And though some regard him as a threat to the throne, he may just be the key to the survival of the kingdom.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Royal Assassin",
@@ -640,7 +779,11 @@
       "bookorbit_id": 332,
       "goodreads_url": "https://www.goodreads.com/book/show/77198",
       "cover_file": "covers/bookorbit/332-1a798d3f5ba0.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Farseer Trilogy",
+      "series_number": 2,
+      "synopsis": "Fitz has survived his first hazardous mission as king’s assassin, but is left little more than a cripple. Battered and bitter, he vows to abandon his oath to King Shrewd, remaining in the distant mountains. But love and events of terrible urgency draw him back to the court at Buckkeep, and into the deadly intrigues of the royal family.\n\nRenewing their vicious attacks on the coast, the Red-Ship Raiders leave burned-out villages and demented victims in their wake. The kingdom is also under assault from within, as treachery threatens the throne of the ailing king. In this time of great danger, the fate of the kingdom may rest in Fitz’s hands—and his role in its salvation may require the ultimate sacrifice.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Assassin's Quest",
@@ -654,7 +797,11 @@
       "bookorbit_id": 331,
       "goodreads_url": "https://www.goodreads.com/book/show/892410",
       "cover_file": "covers/bookorbit/331-b3a597e4c6a0.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Farseer Trilogy",
+      "series_number": 3,
+      "synopsis": "King Shrewd is dead at the hands of his son Regal. As is Fitz--or so his enemies and friends believe. But with the help of his allies and his beast magic, he emerges from the grave, deeply scarred in body and soul. The kingdom also teeters toward ruin: Regal has plundered and abandoned the capital, while the rightful heir, Prince Verity, is lost to his mad quest--perhaps to death. Only Verity's return--or the heir his princess carries--can save the Six Duchies.\n\nBut Fitz will not wait. Driven by loss and bitter memories, he undertakes a quest: to kill Regal. The journey casts him into deep waters, as he discovers wild currents of magic within him--currents that will either drown him or make him something more than he was.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Ship of Magic",
@@ -668,7 +815,11 @@
       "bookorbit_id": 276,
       "goodreads_url": "https://www.goodreads.com/book/show/618211",
       "cover_file": "covers/bookorbit/276-3c8189ccece8.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Liveship Traders",
+      "series_number": 1,
+      "synopsis": "Bingtown is a hub of exotic trade and home to a merchant nobility famed for its liveships—rare vessels carved from wizardwood, which ripens magically into sentient awareness. Now the fortunes of one of Bingtown’s oldest families rest on the newly awakened liveship Vivacia.\n\nFor Althea Vestrit, the ship is her rightful legacy. For Althea’s young nephew, wrenched from his religious studies and forced to serve aboard the Vivacia, the ship is a life sentence. But the fate of the ship—and the Vestrits—may ultimately lie in the hands of an outsider: the ruthless buccaneer captain Kennit, who plans to seize power over the Pirate Isles by capturing a liveship and bending it to his will.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Mad Ship",
@@ -682,7 +833,11 @@
       "page_count": 906,
       "bookorbit_id": 275,
       "goodreads_url": "https://www.goodreads.com/book/show/353478",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "Liveship Traders",
+      "series_number": 2,
+      "synopsis": "As the ancient tradition of Bingtown’s Old Traders slowly erodes under the cold new order of a corrupt ruler, the Vestrits anxiously await the return of their liveship—a rare magic ship carved from sentient wizardwood, which bonds the ships mystically with those who sail them. And Althea Vestrit waits even more avidly, living only to reclaim the ship as her lost inheritance and captain her on the high seas.\n\nBut the Vivacia has been seized by the ruthless pirate captain Kennit, who holds Althea’s nephew and his father hostage. Althea and her onetime sea mate Brashen resolve to liberate the liveship—but their plan may prove more dangerous than leaving the Vivacia in Kennit’s ambitious grasp.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Ship of Destiny",
@@ -696,7 +851,11 @@
       "bookorbit_id": 277,
       "goodreads_url": "https://www.goodreads.com/book/show/198606612",
       "cover_file": "covers/bookorbit/277-b786c1f7b8d7.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Liveship Traders",
+      "series_number": 3,
+      "synopsis": "As Bingtown slides toward disaster, clan matriarch Ronica Vestrit, branded a traitor, searches for a way to bring the city’s inhabitants together against a momentous threat. Meanwhile, Althea Vestrit, unaware of what has befallen Bingtown and her family, continues her perilous quest to track down and recover her liveship, the Vivacia, from the ruthless pirate Kennit.\n\nBold though it is, Althea’s scheme may be in vain. For her beloved Vivacia will face the most terrible confrontation of all as the secret of the liveships is revealed. It is a truth so shattering, it may destroy the Vivacia and all who love her, including Althea’s nephew, whose life already hangs in the balance.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Fool's Errand",
@@ -710,7 +869,11 @@
       "bookorbit_id": 283,
       "goodreads_url": "https://www.goodreads.com/book/show/515814",
       "cover_file": "covers/bookorbit/283-d15ab479db48.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Tawny Man",
+      "series_number": 1,
+      "synopsis": "For fifteen years, FitzChivalry Farseer has lived in self-imposed exile, assumed to be dead by almost all who once cared about him. But now, into his isolated life, visitors begin to arrive: Fitz’s mentor from his assassin days; a hedge-witch who foresees the return of a long-lost love; and the Fool, the former White Prophet, who beckons Fitz to fulfill his destiny.\n\nThen comes the summons he cannot ignore. Prince Dutiful, the young heir to the Farseer throne, has vanished. Fitz, possessed of magical skills both royal and profane, is the only one who can retrieve him in time for his betrothal ceremony, thus sparing the Six Duchies profound political embarrassment . . . or worse. But even Fitz does not suspect the web of treachery that awaits him—or how his loyalties will be tested to the breaking point.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Golden Fool",
@@ -724,7 +887,11 @@
       "bookorbit_id": 280,
       "goodreads_url": "https://www.goodreads.com/book/show/7040877",
       "cover_file": "covers/bookorbit/280-1699aa575b75.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Tawny Man",
+      "series_number": 2,
+      "synopsis": "Prince Dutiful has been rescued from his Piebald kidnappers and the court has resumed its normal rhythms. There, FitzChivalry Farseer, gutted by the loss of his wolf bondmate, must take up residence at Buckkeep as a journeyman assassin.\n\nPosing as a bodyguard, Fitz becomes the eyes and ears behind the walls, guiding a kingdom straying closer to civil strife each day. Amid a multitude of problems, Fitz must ensure that no one betrays the Prince’s secret: that he, like Fitz, possesses the dread “Beast Magic.” Only Fitz’s friendship with the Fool brings him solace. But even that is shattered when devastating revelations from the Fool’s past are exposed. Bereft of support and adrift in intrigue, Fitz finds that his biggest challenge may be simply to survive.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Fool's Fate",
@@ -738,7 +905,11 @@
       "bookorbit_id": 281,
       "goodreads_url": "https://www.goodreads.com/book/show/6991073",
       "cover_file": "covers/bookorbit/281-3f21c06db6e1.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Tawny Man",
+      "series_number": 3,
+      "synopsis": "In the final book in the Tawny Man Trilogy, Fitz and the Fool are tested more severely than ever in a book the Monroe News-Star calls “a breathtaking ride from beginning to end.”\n\nFitzChivalry Farseer has become firmly ensconced in the queen’s court. Along with his mentor, Chade, and the simpleminded yet strongly skilled Thick, Fitz strives to aid Prince Dutiful on a quest that could secure peace with the Out Islands—and win Dutiful the hand of the Narcheska Elliania.\n\nThe Narcheska has set the prince an unfathomable task: to behead a dragon trapped in ice on the isle of Aslevjal. Yet not all the clans of the Out Islands support their effort. Are there darker forces at work behind Elliania’s demand? Knowing that the Fool has foretold he will die on the island of ice, Fitz plots to leave his dearest friend behind. But fate cannot so easily be defied.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Dragon Keeper",
@@ -752,7 +923,11 @@
       "page_count": 560,
       "bookorbit_id": 270,
       "goodreads_url": "https://www.goodreads.com/book/show/8112582",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "Rain Wild Chronicles",
+      "series_number": 1,
+      "synopsis": "With Dragon Keeper, Robin Hobb, critically acclaimed, New York Times bestselling “master fantasist” (Baltimore Sun), begins a breathtaking new series about the resurgence of dragons in a world that both needs and fears them—the world Hobb’s readers most recently visited in her immensely popular “Tawny Man” trilogy. Volume One of the Rain Wilds Chronicles, Dragon Keeper is yet another magnificent adventure from the author of The Soldier Son and Farseer Trilogies, confirming the Contra Costa Times of California’s assessment of Hobb as “one of the most important writers in 21st century fantasy.”",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Dragon Haven",
@@ -766,7 +941,11 @@
       "bookorbit_id": 268,
       "goodreads_url": "https://www.goodreads.com/book/show/7687199",
       "cover_file": "covers/bookorbit/268-b8d436ef32c1.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Rain Wild Chronicles",
+      "series_number": 2,
+      "synopsis": "One of the world’s most acclaimed fantasists, New York Times bestselling author Robin Hobb returns to the world of her popular “Tawny Man” trilogy with Dragon Haven—the second book, following Dragon Keeper (“Imaginative, literate, and compassionate from first page to last” —Booklist) in an epic fantasy adventure about the resurgence of dragons on a perilous quest for a lost city in a world that both needs and fears them. Hobb, whose Soldier Son Trilogy (Shaman’s Crossing, Forest Mage, Renegade’s Magic) has won raves from critics, fans, and peers alike, returns to the Rain Wilds with Dragon Haven, continuing the journey aboard a sentient liveship that readers of Raymond Feist, Terry Brooks, and Lois McMaster Bujold will eagerly follow.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "City of Dragons",
@@ -780,7 +959,11 @@
       "bookorbit_id": 267,
       "goodreads_url": "https://www.goodreads.com/book/show/11801463",
       "cover_file": "covers/bookorbit/267-105a1a09f244.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Rain Wild Chronicles",
+      "series_number": 3,
+      "synopsis": "New York Times bestselling author Robin Hobb returns to world of the Rain Wilds—called \"one of the most gripping settings in modern fantasy\" (Booklist)—in her epic fantasy adventure, City of Dragons. Continuing the enthralling journey she began in her acclaimed Dragon Keeper and Dragon Haven, Hobb rejoins a small group of weak, half-formed and unwanted dragons and their displaced human companions as they search for Kelsingra, a legendary sanctuary woven into the lore of the Elderlings. Now, as the misfit band approaches its final destination, dragons and keepers alike face a challenge so insurmountable that it threatens to render their long, difficult odyssey utterly meaningless. Touching, powerful, and dazzlingly inventive, Hobb’s City of Dragons is not to be missed—further proof that this author belongs alongside Raymond E. Feist, Terry Brooks, and Lois McMaster Bujold in the pantheon of fantasy fiction’s true greats.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Blood of Dragons",
@@ -794,7 +977,11 @@
       "bookorbit_id": 269,
       "goodreads_url": "https://www.goodreads.com/book/show/13109291",
       "cover_file": "covers/bookorbit/269-a8180f613f6b.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Rain Wild Chronicles",
+      "series_number": 4,
+      "synopsis": "The final volume in Robin Hobb's popular Rain Wilds fantasy series, Blood of Dragons completes the story of the dragons, their keepers, and their quest to find the lost city of Kelsingra—and the mythical silver wells that the dragons need to survive.\n\nCan Tintaglia and the Elderlings unlock the secrets of the ancient city? Or are they doomed to extinction?\n\nThe world of Robin Hobb’s Rain Wilds series has been praised by Booklist as \"one of the most gripping settings in modern fantasy,\" and Publishers Weekly called the Rain Wilds books \"a meticulously realized fantasy tale\" and \"a welcome addition to contemporary dragon lore.\"",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Fool's Assassin",
@@ -808,7 +995,11 @@
       "bookorbit_id": 265,
       "goodreads_url": "https://www.goodreads.com/book/show/18658063",
       "cover_file": "covers/bookorbit/265-7d59c341136d.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Fitz and the Fool",
+      "series_number": 1,
+      "synopsis": "Nearly twenty years ago, Robin Hobb burst upon the fantasy scene with the first of her acclaimed Farseer novels, Assassin’s Apprentice, which introduced the characters of FitzChivalry Farseer and his uncanny friend the Fool. A watershed moment in modern fantasy, this novel—and those that followed—broke exciting new ground in a beloved genre. Together with George R. R. Martin, Robin Hobb helped pave the way for such talented new voices as Scott Lynch, Brandon Sanderson, and Naomi Novik.\n\nOver the years, Hobb’s imagination has soared throughout the mythic lands of the Six Duchies in such bestselling series as the Liveship Traders Trilogy and the Rain Wilds Chronicles. But no matter how far she roamed, her heart always remained with Fitz. And now, at last, she has come home, with an astonishing new novel that opens a dark and gripping chapter in the Farseer saga.\n\nFitzChivalry—royal bastard and former king’s assassin—has left his life of intrigue behind. As far as the rest of the world knows, FitzChivalry Farseer is dead and buried. Masquerading as Tom Badgerlock, Fitz is now married to his childhood sweetheart, Molly, and leading the quiet life of a country squire.\n\nThough Fitz is haunted by the disappearance of the Fool, who did so much to shape Fitz into the man he has become, such private hurts are put aside in the business of daily life, at least until the appearance of menacing, pale-skinned strangers casts a sinister shadow over Fitz’s past . . . and his future.\n\nNow, to protect his new life, the former assassin must once again take up his old one. . . .",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Fool's Quest",
@@ -822,7 +1013,11 @@
       "bookorbit_id": 262,
       "goodreads_url": "https://www.goodreads.com/book/show/40610956",
       "cover_file": "covers/bookorbit/262-6b4b2bac69fd.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Fitz and the Fool",
+      "series_number": 2,
+      "synopsis": "The harrowing adventures of FitzChivalry Farseer and his enigmatic friend the Fool continue in Robin Hobb’s triumphant follow-up to Fool’s Assassin. But Fool’s Quest is more than just a sequel. With the artistry and imagination her fans have come to expect, Hobb builds masterfully on all that has gone before, revealing devastating secrets and shocking conspiracies that cast a dark shadow over the history of Fitz and his world—a shadow that now stretches to darken all future hope.\n\nLong ago, Fitz and the Fool changed the world, bringing back the magic of dragons and securing both the Farseer succession and the stability of the kingdom. Or so they thought. But now the Fool is near death, maimed by mysterious pale-skinned figures whose plans for world domination hinge upon the powers the Fool may share with Fitz’s own daughter.\n\nDistracted by the Fool’s perilous health, and swept up against his will in the intrigues of the royal court, Fitz lets down his guard . . . and in a horrible instant, his world is undone and his beloved daughter stolen away by those who would use her as they had once sought to use the Fool—as a weapon.\n\nBut FitzChivalry Farseer is not without weapons of his own. An ancient magic still lives in his veins. And though he may have let his skills as royal assassin diminish over the years, such things, once learned, are not so easily forgotten.\n\nNow enemies and friends alike are about to learn that nothing is more dangerous than a man who has nothing left to lose.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Assassin's Fate",
@@ -836,7 +1031,11 @@
       "bookorbit_id": 266,
       "goodreads_url": "https://www.goodreads.com/book/show/24942688",
       "cover_file": "covers/bookorbit/266-4c1e32315fa8.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Fitz and the Fool",
+      "series_number": 3,
+      "synopsis": "More than twenty years ago, the first epic fantasy novel featuring FitzChivalry Farseer and his mysterious, often maddening friend the Fool struck like a bolt of brilliant lightning. Now New York Times bestselling author Robin Hobb brings to a momentous close the third trilogy featuring these beloved characters in a novel of unsurpassed artistry that is sure to endure as one of the great masterworks of the genre.\n\nFitz’s young daughter, Bee, has been kidnapped by the Servants, a secret society whose members not only dream of possible futures but use their prophecies to add to their wealth and influence. Bee plays a crucial part in these dreams—but just what part remains uncertain.\n\nAs Bee is dragged by her sadistic captors across half the world, Fitz and the Fool, believing her dead, embark on a mission of revenge that will take them to the distant island where the Servants reside—a place the Fool once called home and later called prison. It was a hell the Fool escaped, maimed and blinded, swearing never to return.\n\nFor all his injuries, however, the Fool is not as helpless as he seems. He is a dreamer too, able to shape the future. And though Fitz is no longer the peerless assassin of his youth, he remains a man to be reckoned with—deadly with blades and poison, and adept in Farseer magic. And their goal is simple: to make sure not a single Servant survives their scourge.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Arcanum Unbounded",
@@ -848,7 +1047,9 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658368-L.jpg",
       "page_count": 672,
-      "goodreads_url": "https://www.goodreads.com/book/show/33309777"
+      "goodreads_url": "https://www.goodreads.com/book/show/33309777",
+      "synopsis": "Brandon Sanderson creates worlds, and those worlds are linked. His universe spans the Stormlight Archive, the Mistborn series, the tales of Elantris, and others, comprising a unique constellation of vividly imagined realms known as the Cosmere.\n\nNow for the first time anywhere, stories representing each of these planets, and their fully realized and distinct magic systems, have been collected in a single spectacular volume. Arcanum Unbounded: The Cosmere Collection brings together tales spanning the known limits of Sanderson's universe--including the never-before-published Edgedancer, a thrilling new novella of the Stormlight Archive--along with charts, illustrations, notes...and secrets.\n\nThe Cosmere Collection encompasses six worlds in all, explored across nine astonishing works of short fiction: Sel (\"The Hope of Elantris\" and The Emperor's Soul); Scadrial (\"The Eleventh Metal,\" \"Allomancer Jak and the Pits of Eltania, Episodes Twenty-eight Through Thirty,\" and Mistborn: Secret History); Taldain (\"White Sand\"); Threnody (Shadows for Silence in the Forests of Hell\"); First of the Sun (\"Sixth of the Dusk\"); and Roshar (Edgedancer).\n\nThese exciting tales will catapult you onto an unprecedented journey across a cosmos only Brandon Sanderson could have envisioned. Arcanum Unbounded: The Cosmere Collection is an indispensable volume no Sanderson fan can do without.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Calamity",
@@ -861,7 +1062,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/8736810-L.jpg",
       "page_count": 430,
       "goodreads_url": "https://www.goodreads.com/book/show/28963393",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Read the final book in the #1 New York Times bestselling Reckoners series by worldwide bestselling author Brandon Sanderson! When Calamity lit up the sky, the Epics were born. David’s fate has been tied to their villainy ever since that historic night. Steelheart killed his father. Firefight stole his heart. And now Regalia has turned Prof, his closest ally, into a dangerous enemy. David knew Prof’s secret, and kept it even when Prof struggled to control the effects of his Epic powers. But facing Obliteration in Babilar was too much. Once the Reckoners’ leader, Prof has now embraced his Epic destiny. He’s disappeared into those murky shadows of menace Epics are infamous for the world over, and everyone knows there’s no turning back. . . . But everyone is wrong. Redemption is possible for Epics—Megan proved it. They’re not lost. Not completely. And David is just about crazy enough to face down the most powerful High Epic of all to get his friend back. Or die trying.",
+      "synopsis_source": "apple"
     },
     {
       "title": "The Rithmatist",
@@ -873,7 +1076,9 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14658106-L.jpg",
       "page_count": 448,
-      "goodreads_url": "https://www.goodreads.com/book/show/10137823"
+      "goodreads_url": "https://www.goodreads.com/book/show/10137823",
+      "synopsis": "More than anything, Joel wants to be a Rithmatist. Chosen by the Master in a mysterious inception ceremony, Rithmatists have the power to infuse life into two-dimensional figures known as Chalklings. Rithmatists are humanity's only defense against the Wild Chalklings—merciless creatures that leave mangled corpses in their wake. Having nearly overrun the territory of Nebrask, the Wild Chalklings now threaten all of the American Isles.\n\nAs the son of a lowly chalkmaker at Armedius Academy, Joel can only watch as Rithmatist students study the magical art that he would do anything to practice. Then students start disappearing—kidnapped from their rooms at night, leaving trails of blood. Assigned to help the professor who is investigating the crimes, Joel and his friend Melody find themselves on the trail of an unexpected discovery—one that will change Rithmatics—and their world—forever.\n\nBestselling author Brandon Sanderson brings his unique brand of epic storytelling to the teen audience with an engrossing tale of danger and suspense—the first of a series. With his trademark skills in world-building, Sanderson has created a magic system that is so inventive and detailed that that readers who appreciate games of strategy and tactics just may want to bring Rithmatics to life in our world.",
+      "synopsis_source": "apple"
     },
     {
       "title": "Legion: The Many Lives of Stephen Leeds",
@@ -886,7 +1091,8 @@
       "cover_url": "https://covers.openlibrary.org/b/id/8742976-L.jpg",
       "page_count": 352,
       "goodreads_url": "https://www.goodreads.com/book/show/42098477",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "details_checked": "2026-12-24"
     },
     {
       "title": "Tress of the Emerald Sea",
@@ -900,7 +1106,11 @@
       "bookorbit_id": 316,
       "goodreads_url": "https://www.goodreads.com/book/show/60543254",
       "cover_file": "covers/bookorbit/316-caf63050c3d2.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Hoid's Travails",
+      "series_number": 1,
+      "synopsis": "The only life Tress has known on her island home in an emerald-green ocean has been a simple one, with the simple pleasures of collecting cups brought by sailors from faraway lands and listening to stories told by her friend Charlie. But when his father takes him on a voyage to find a bride and disaster strikes, Tress must stow away on a ship and seek the Sorceress of the deadly Midnight Sea. Amid the spore oceans where pirates abound, can Tress leave her simple life behind and make her own place sailing a sea where a single drop of water can mean instant death?",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Empire of the Vampire",
@@ -914,7 +1124,11 @@
       "bookorbit_id": 303,
       "goodreads_url": "https://www.goodreads.com/book/show/56269205",
       "cover_file": "covers/bookorbit/303-86cc1b9239fc.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Empire of the Vampire",
+      "series_number": 1,
+      "synopsis": "From holy cup comes holy light; The faithful hand sets world aright. And in the Seven Martyrs’ sight, Mere man shall end this endless night.\n\nIt has been twenty-seven long years since the last sunrise. For nearly three decades, vampires have waged war against humanity; building their eternal empire even as they tear down our own. Now, only a few tiny sparks of light endure in a sea of darkness.\n\nGabriel de León is a silversaint: a member of a holy brotherhood dedicated to defending realm and church from the creatures of the night. But even the Silver Order could not stem the tide once daylight failed us, and now, only Gabriel remains.\n\nImprisoned by the very monsters he vowed to destroy, the last silversaint is forced to tell his story. A story of legendary battles and forbidden love, of faith lost and friendships won, of the Wars of the Blood and the Forever King and the quest for humanity’s last remaining hope:\n\nThe Holy Grail.\n\nFrom author Jay Kristoff comes Empire of the Vampire, the first illustrated volume of an astonishing new dark fantasy saga.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Children of Dune",
@@ -929,7 +1143,11 @@
       "reread": true,
       "bookorbit_id": 244,
       "goodreads_url": "https://www.goodreads.com/book/show/44492286",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "Dune",
+      "series_number": 3,
+      "synopsis": "The Children of Dune are twin siblings Leto and Ghanima Atreides, whose father, the Emperor Paul Muad’Dib, disappeared in the desert wastelands of Arrakis nine years ago. Like their father, the twins possess supernormal abilities—making them valuable to their manipulative aunt Alia, who rules the Empire in the name of House Atreides.\n\nFacing treason and rebellion on two fronts, Alia’s rule is not absolute. The displaced House Corrino is plotting to regain the throne while the fanatical Fremen are being provoked into open revolt by the enigmatic figure known only as The Preacher. Alia believes that by obtaining the secrets of the twins’ prophetic visions, she can maintain control over her dynasty.\n\nBut Leto and Ghanima have their own plans for their visions—and their destinies....",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Frugal Wizard's Handbook for Surviving Medieval England",
@@ -941,7 +1159,9 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/14642561-L.jpg",
       "page_count": 384,
-      "goodreads_url": "https://www.goodreads.com/book/show/194864030"
+      "goodreads_url": "https://www.goodreads.com/book/show/194864030",
+      "synopsis": "A man awakes in a clearing in what appears to be medieval England with no memory of who he is, where he came from, or why he is there. Chased by a group from his own time, his sole hope for survival lies in regaining his missing memories, making allies among the locals, and perhaps even trusting in their superstitious boasts. His only help from the “real world” should have been a guidebook entitled The Frugal Wizard’s Handbook for Surviving Medieval England, except his copy exploded during transit. The few fragments he managed to save provide clues to his situation, but can he figure them out in time to survive?",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Yumi and the Nightmare Painter",
@@ -963,7 +1183,11 @@
           "rating": 4.5,
           "bookorbit_read_id": 92
         }
-      ]
+      ],
+      "series": "Hoid's Travails",
+      "series_number": 2,
+      "synopsis": "Yumi comes from a land of gardens, meditation, and spirits, while Painter lives in a world of darkness, technology, and nightmares. When their lives suddenly become intertwined in strange ways, can they put aside their differences and work together to uncover the mysteries of their situation and save each other’s communities from certain disaster?",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Sunlit Man",
@@ -975,7 +1199,9 @@
       "genre": ["Science Fiction"],
       "cover_url": "https://covers.openlibrary.org/b/id/14430747-L.jpg",
       "page_count": 400,
-      "goodreads_url": "https://www.goodreads.com/book/show/199260560"
+      "goodreads_url": "https://www.goodreads.com/book/show/199260560",
+      "synopsis": "Years ago he had comrades in arms and a cause to believe in, but now the man who calls himself Nomad knows only a life on the run. Forced to hop from world to world in the Cosmere whenever the relentless Night Brigade gets too close, Nomad lands on a new planet and is instantly caught up in the struggle between a tyrant and the rebels who want only to escape being turned into mindless slaves―all under the constant threat of a sunrise whose heat will melt the very stones. Unable to understand the language, can he navigate the conflict and gain enough power to leap offworld before his mind or body pay the ultimate price?",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "Isles of the Emberdark",
@@ -987,7 +1213,9 @@
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/15169904-L.jpg",
       "page_count": 481,
-      "goodreads_url": "https://www.goodreads.com/book/isbn/9781399634526"
+      "goodreads_url": "https://www.goodreads.com/book/isbn/9781399634526",
+      "synopsis": "All his life, Sixth of the Dusk has been a traditional trapper of Aviar - the supernatural birds his people bond with - on the deadly island of Patji. Then one fateful night he propels his people into a race to modernize before they can be conquered by the Ones Above, invaders from the stars who want to exploit the Aviar.\n\nBut it's a race they're losing, and Dusk fears his people will lose themselves in the effort. When a chance comes to sail into the expanse of the emberdark beyond a mystical portal, Dusk sets off to find his people's salvation with only a canoe, his birds, and all the grit and canniness of a Patji trapper.\n\nElsewhere in the emberdark is a young dragon chained in human form: Starling of the starship Dynamic. She and her ragtag crew of exiles are deep in debt and on the brink of losing their freedom. So when she finds an ancient map to a hidden portal between the emberdark and the physical realm, she seizes the chance at a lucrative discovery.\n\nThese unlikely allies might just be the solution to each other's crises. In their search for independence, Dusk and Starling face perilous bargains, poisonous politics, and the destructive echo of a dead god.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "The Lions of Al-Rassan",
@@ -998,7 +1226,11 @@
       "cover_url": "https://covers.openlibrary.org/b/id/477414-L.jpg",
       "page_count": 586,
       "bookorbit_id": 504,
-      "goodreads_url": "https://www.goodreads.com/book/show/104101"
+      "goodreads_url": "https://www.goodreads.com/book/show/104101",
+      "series": "Sarantine Universe",
+      "series_number": 4,
+      "synopsis": "The ruling Asharites of Al-Rassan have come from the desert sands, but over centuries, seduced by the sensuous pleasures of their new land, their stern piety has eroded. The Asharite empire has splintered into decadent city-states led by warring petty kings. King Almalik of Cartada is on the ascendancy, aided always by his friend and advisor, the notorious Ammar ibn Khairan — poet, diplomat, soldier — until a summer afternoon of savage brutality changes their relationship forever.\n\nMeanwhile, in the north, the conquered Jaddites' most celebrated — and feared — military leader, Rodrigo Belmonte, driven into exile, leads his mercenary company south.\n\nIn the dangerous lands of Al-Rassan, these two men from different worlds meet and serve — for a time — the same master. Sharing their interwoven fate — and increasingly torn by her feelings — is Jehane, the accomplished court physician, whose own skills play an increasing role as Al-Rassan is swept to the brink of holy war, and beyond.\n\nHauntingly evocative of medieval Spain, The Lions of Al-Rassan is both a brilliant adventure and a deeply compelling story of love, divided loyalties, and what happens to men and women when hardening beliefs begin to remake — or destroy — a world.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Pillars of the Earth",
@@ -1012,7 +1244,11 @@
       "bookorbit_id": 203,
       "goodreads_url": "https://www.goodreads.com/book/show/43796654",
       "cover_file": "covers/bookorbit/203-1504d99b71d3.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Kingsbridge",
+      "series_number": 1,
+      "synopsis": "“Follett risks all and comes out a clear winner,” extolled Publishers Weekly on the release of The Pillars of the Earth. A departure for the bestselling thriller writer, the historical epic stunned readers and critics alike with its ambitious scope and gripping humanity. Today, it stands as a testament to Follett’s unassailable command of the written word and to his universal appeal.\n\nThe Pillars of the Earth tells the story of Philip, prior of Kingsbridge, a devout and resourceful monk driven to build the greatest Gothic cathedral the world has known . . . of Tom, the mason who becomes his architect—a man divided in his soul . . . of the beautiful, elusive Lady Aliena, haunted by a secret shame . . . and of a struggle between good and evil that will turn church against state and brother against brother.\n\nA spellbinding epic tale of ambition, anarchy, and absolute power set against the sprawling medieval canvas of twelfth-century England, this is Ken Follett’s historical masterpiece.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Lies of Locke Lamora",
@@ -1024,7 +1260,11 @@
       "page_count": 544,
       "bookorbit_id": 393,
       "goodreads_url": "https://www.goodreads.com/book/show/6425904",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "Gentleman Bastard",
+      "series_number": 1,
+      "synopsis": "An orphan’s life is harsh—and often short—in the mysterious island city of Camorr. But young Locke Lamora dodges relentless danger, becoming a thief under the tutelage of a gifted con artist. As leader of the band of light-fingered brothers known as the Gentlemen Bastards, Locke is soon infamous, fooling even the underworld’s most feared ruler. But in the shadows lurks someone still more ambitious and deadly. Faced with a bloody coup that threatens to destroy everyone and everything that holds meaning in his mercenary life, Locke vows to beat the enemy at his own brutal game—or die trying.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "11/22/63",
@@ -1039,7 +1279,9 @@
       "bookorbit_id": 334,
       "goodreads_url": "https://www.goodreads.com/book/show/10644930",
       "cover_file": "covers/bookorbit/334-de4d5ff88299.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "On November 22, 1963, three shots rang out in Dallas, President Kennedy died, and the world changed. What if you could change it back? Stephen King’s heart-stoppingly dramatic new novel is about a man who travels back in time to prevent the JFK assassination—a thousand page tour de force.\n\nFollowing his massively successful novel Under the Dome, King sweeps readers back in time to another moment—a real life moment—when everything went wrong: the JFK assassination. And he introduces readers to a character who has the power to change the course of history.\n\nJake Epping is a thirty-five-year-old high school English teacher in Lisbon Falls, Maine, who makes extra money teaching adults in the GED program. He receives an essay from one of the students—a gruesome, harrowing first person story about the night 50 years ago when Harry Dunning’s father came home and killed his mother, his sister, and his brother with a hammer. Harry escaped with a smashed leg, as evidenced by his crooked walk.\n\nNot much later, Jake’s friend Al, who runs the local diner, divulges a secret: his storeroom is a portal to 1958. He enlists Jake on an insane—and insanely possible—mission to try to prevent the Kennedy assassination. So begins Jake’s new life as George Amberson and his new world of Elvis and JFK, of big American cars and sock hops, of a troubled loner named Lee Harvey Oswald and a beautiful high school librarian named Sadie Dunhill, who becomes the love of Jake’s life—a life that transgresses all the normal rules of time.\n\nA tribute to a simpler era and a devastating exercise in escalating suspense, 11/22/63 is Stephen King at his epic best.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "A Christmas Carol",
@@ -1054,7 +1296,9 @@
       "date_started": "2025-09-21",
       "bookorbit_id": 173,
       "goodreads_url": "https://www.goodreads.com/book/show/59545171",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "A Christmas Carol is a novella by English author Charles Dickens. It was first published by Chapman & Hall on 19 December 1843. It tells the story of a bitter old miser named Ebenezer Scrooge and his transformation resulting from a supernatural visit by the ghost of his former business partner Jacob Marley and the Ghosts of Christmases Past, Present and Yet to Come.\n\nThe novella met with instant success and critical acclaim. The book was written and published in early Victorian era Britain, a period when there was strong nostalgia for old Christmas traditions together with the introduction of new customs, such as Christmas trees and greeting cards. Dickens' sources for the tale appear to be many and varied, but are, principally, the humiliating experiences of his childhood, his sympathy for the poor, and various Christmas stories and fairy tales.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "A Knight of the Seven Kingdoms",
@@ -1069,7 +1313,10 @@
       "bookorbit_id": 307,
       "goodreads_url": "https://www.goodreads.com/book/show/18635622",
       "cover_file": "covers/bookorbit/307-47991a827924.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Tales of Dunk and Egg",
+      "synopsis": "These never-before-collected adventures recount an age when the Targaryen line still holds the Iron Throne, and the memory of the last dragon has not yet passed from living consciousness. Before Tyrion Lannister and Podrick Payne, there was Dunk and Egg. A young, naïve but ultimately courageous hedge knight, Ser Duncan the Tall towers above his rivals—in stature if not experience. Tagging along is his diminutive squire, a boy called Egg—whose true name is hidden from all he and Dunk encounter. Though more improbable heroes may not be found in all of Westeros, great destinies lay ahead for these two . . . as do powerful foes, royal intrigue, and outrageous exploits.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Anna Karenina",
@@ -1084,7 +1331,9 @@
       "bookorbit_id": 167,
       "goodreads_url": "https://www.goodreads.com/book/show/254958398",
       "cover_source": "covers.json",
-      "date_started": "2026-01-01"
+      "date_started": "2026-01-01",
+      "synopsis": "A timeless masterpiece exploring passion, family, and the complexities of human relationships.\n\nAnna Karenina's life changes when love, desire, and social expectations collide in ways that challenge her place in society. Alongside her story, the novel presents deeply human portraits of marriage, ambition, and personal fulfillment.\n\nRich in emotional depth and psychological realism, the novel examines themes of love, morality, happiness, and the search for meaning.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Ariel",
@@ -1099,7 +1348,9 @@
       "goodreads_url": "https://www.goodreads.com/book/show/14739035",
       "cover_file": "covers/bookorbit/238-61d0b44e9057.jpg",
       "cover_source": "bookorbit",
-      "date_started": "2025-04-26"
+      "date_started": "2025-04-26",
+      "synopsis": "\"A restored edition of Sylvia Plath's collection of poems that were published after her death that restores the selection and arrangement of the poems as Plath left them at the point of her death.\"\n\nUpon the publication of her posthumous volume of poetry, Ariel, in the mid-1960s, Sylvia Plath became a household name. Readers may be surprised to learn that the draft of Ariel left behind by Sylvia Plath when she died in 1963 is different from the volume of poetry eventually published to worldwide acclaim. This facsimile edition restores, for the first time, the selection and arrangement of the poems as Sylvia Plath left them at the point of her death. In addition to the facsimile pages of Sylvia Plath's manuscript, this edition also includes in facsimile the complete working drafts of the title poem, \"Ariel,\" in order to offer a sense of Plath's creative process, as well as notes the author made for the BBC about some of the manuscript's poems. In her insightful foreword to this volume, Frieda Hughes, Sylvia Plath's daughter, explains the reasons for the differences between the previously published edition of Ariel as edited by her father, Ted Hughes, and her mother's original version published here. With this publication, Sylvia Plath's legacy and vision will be re-evaluated in the light of her original working draft.",
+      "synopsis_source": "openlibrary"
     },
     {
       "title": "East of Eden",
@@ -1114,7 +1365,9 @@
       "bookorbit_id": 164,
       "goodreads_url": "https://www.goodreads.com/book/show/883438",
       "cover_source": "covers.json",
-      "date_started": "2025-01-02"
+      "date_started": "2025-01-02",
+      "synopsis": "A masterpiece of Biblical scope, and the magnum opus of one of America’s most enduring authors, in a commemorative hardcover edition\n\nIn his journal, Nobel Prize winner John Steinbeck called East of Eden \"the first book,\" and indeed it has the primordial power and simplicity of myth. Set in the rich farmland of California's Salinas Valley, this sprawling and often brutal novel follows the intertwined destinies of two families—the Trasks and the Hamiltons—whose generations helplessly reenact the fall of Adam and Eve and the poisonous rivalry of Cain and Abel.\n\nThe masterpiece of Steinbeck’s later years, East of Eden is a work in which Steinbeck created his most mesmerizing characters and explored his most enduring themes: the mystery of identity, the inexplicability of love, and the murderous consequences of love's absence. Adapted for the 1955 film directed by Elia Kazan introducing James Dean, and read by thousands as the book that brought Oprah’s Book Club back, East of Eden has remained vitally present in American culture for over half a century.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Of Mice and Men",
@@ -1129,7 +1382,9 @@
       "bookorbit_id": 166,
       "goodreads_url": "https://www.goodreads.com/book/show/44501437",
       "cover_source": "covers.json",
-      "date_started": "2025-01-07"
+      "date_started": "2025-01-07",
+      "synopsis": "A controversial tale of friendship and tragedy during the Great Depression\n\nOver seventy-five years since its first publication, Steinbeck’s tale of commitment, loneliness, hope, and loss remains one of America’s most widely read and taught novels. An unlikely pair, George and Lennie, two migrant workers in California during the Great Depression, grasp for their American Dream. They hustle work when they can, living a hand-to-mouth existence. For George and Lennie have a plan: to own an acre of land and a shack they can call their own. When they land jobs on a ranch in the Salinas Valley, the fulfillment of their dream seems to be within their grasp. But even George cannot guard Lennie from the provocations, nor predict the consequences of Lennie's unswerving obedience to the things George taught him.\n\nOf Mice and Men represents an experiment in form, which Steinbeck described as “a kind of playable novel, written in a novel form but so scened and set that it can be played as it stands.” A rarity in American letters, it achieved remarkable success as a novel, a Broadway play, and three acclaimed films. This edition features an introduction by Susan Shillinglaw, one of today’s leading Steinbeck scholars.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Prince Caspian",
@@ -1144,7 +1399,11 @@
       "date_started": "2025-05-22",
       "bookorbit_id": 352,
       "goodreads_url": "https://www.goodreads.com/book/show/164782122",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Chronicles of Narnia",
+      "series_number": 2,
+      "synopsis": "The four Pevensies help Caspian battle Miraz and ascend his rightful throne.\n\nNARNIA... the land between the lamp-post and the castle of Cair Paravel, where animals talk, where magical things happen... and where the adventure begins.\n\nPeter, Susan, Edmund, and Lucy are returning to boarding school when they are summoned from the dreary train station (by Susan's own magic horn) to return to the land of Narnia—the land where they had ruled as kings and queens and where their help is desperately needed.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Surely You're Joking, Mr. Feynman!",
@@ -1159,7 +1418,9 @@
       "date_started": "2025-08-27",
       "bookorbit_id": 237,
       "goodreads_url": "https://www.goodreads.com/book/show/5544",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Richard Feynman (1918-1988), winner of the Nobel Prize in physics, thrived on outrageous adventures. Here he recounts in his inimitable voice his experience trading ideas on atomic physics with Einstein and Bohr and ideas on gambling with Nick the Greek; cracking the uncrackable safes guarding the most deeply held nuclear secrets; painting a naked female toreador—and much else of an eyebrow-raising nature.\n\nIn short, here is Feynman's life in all its eccentric glory—a combustible mixture of high intelligence, unlimited curiosity, and raging chutzpah.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Bell Jar",
@@ -1174,7 +1435,9 @@
       "bookorbit_id": 187,
       "goodreads_url": "https://www.goodreads.com/book/show/6359209",
       "cover_file": "covers/bookorbit/187-78510a895c18.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "When Esther Greenwood wins an internship with a New York fashion magazine in 1953, she is elated, believing she will finally realize her dream of becoming a writer. Instead, she finds herself spiraling into a mental breakdown, as she grapples with issues of identity and societal norms.\n\nIn this acclaimed and enduring masterwork, Sylvia Plath draws the reader into Esther's breakdown with such intensity that her insanity becomes palpably real, even rational—as accessible an experience as going to the movies. A deep penetration into the darkest and most harrowing corners of the human psyche, The Bell Jar is an extraordinary accomplishment and a haunting American classic.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Book Thief",
@@ -1189,7 +1452,9 @@
       "goodreads_url": "https://www.goodreads.com/book/show/34303350",
       "cover_file": "covers/bookorbit/211-f5281a8f969e.jpg",
       "cover_source": "bookorbit",
-      "date_started": "2026-01-18"
+      "date_started": "2026-01-18",
+      "synopsis": "The extraordinary, beloved novel about the ability of books to feed the soul even in the darkest of times.\n\nWhen Death has a story to tell, you listen.\n\nIt is 1939. Nazi Germany. The country is holding its breath. Death has never been busier, and will become busier still.\n\nLiesel Meminger is a foster girl living outside of Munich, who scratches out a meager existence for herself by stealing when she encounters something she can’t resist–books. With the help of her accordion-playing foster father, she learns to read and shares her stolen books with her neighbors during bombing raids as well as with the Jewish man hidden in her basement.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Grapes of Wrath",
@@ -1204,7 +1469,9 @@
       "bookorbit_id": 165,
       "goodreads_url": "https://www.goodreads.com/book/show/18114322",
       "cover_source": "covers.json",
-      "date_started": "2025-02-10"
+      "date_started": "2025-02-10",
+      "synopsis": "First published in 1939, Steinbeck’s Pulitzer Prize-winning epic of the Great Depression chronicles the Dust Bowl migration of the 1930s and tells the story of one Oklahoma farm family, the Joads—driven from their homestead and forced to travel west to the promised land of California. Out of their trials and their repeated collisions against the hard realities of an America divided into Haves and Have-Nots evolves a drama that is intensely human yet majestic in its scale and moral vision, elemental yet plainspoken, tragic but ultimately stirring in its human dignity. A portrait of the conflict between the powerful and the powerless, of one man’s fierce reaction to injustice, and of one woman’s stoical strength, the novel captures the horrors of the Great Depression and probes into the very nature of equality and justice in America. At once a naturalistic epic, captivity narrative, road novel, and transcendental gospel, Steinbeck’s powerful landmark novel is perhaps the most American of American Classics.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Lion, the Witch and the Wardrobe",
@@ -1219,7 +1486,11 @@
       "date_started": "2025-05-02",
       "bookorbit_id": 351,
       "goodreads_url": "https://www.goodreads.com/book/show/44791584",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Chronicles of Narnia",
+      "series_number": 1,
+      "synopsis": "In the never-ending war between good and evil, The Chronicles of Narnia set the stage for battles of epic proportions. Some take place in vast fields, where the forces of light and darkness clash. But other battles occur within the small chambers of the heart and are equally decisive.\n\nJourneys to the ends of the world, fantastic creatures, betrayals, heroic deeds and friendships won and lost -- all come together in an unforgettable world of magic. So join the battle to end all battles.\n\nNarnia .... a land frozen in eternal winter ... a country waiting to be set free.\n\nFour adventurers step through a wardrobe door and into the land of Narnia -- a land enslaved by the power of the White Witch. But when almost all hope is lost, the return of the Great Lion, Aslan, signals a great change ... and a great sacrifice.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Midnight Library",
@@ -1234,7 +1505,11 @@
       "bookorbit_id": 394,
       "goodreads_url": "https://www.goodreads.com/book/show/53568397",
       "cover_file": "covers/bookorbit/394-27de83b562f9.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "The Midnight World",
+      "series_number": 1,
+      "synopsis": "Somewhere out beyond the edge of the universe there is a library that contains an infinite number of books, each one the story of another reality. One tells the story of your life as it is, along with another book for the other life you could have lived if you had made a different choice at any point in your life. While we all wonder how our lives might have been, what if you had the chance to go to the library and see for yourself? Would any of these other lives truly be better?\n\nIn The Midnight Library, Matt Haig's enchanting blockbuster novel, Nora Seed finds herself faced with this decision. Faced with the possibility of changing her life for a new one, following a different career, undoing old breakups, realizing her dreams of becoming a glaciologist; she must search within herself as she travels through the Midnight Library to decide what is truly fulfilling in life, and what makes it worth living in the first place.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Shadow of the Wind",
@@ -1249,7 +1524,11 @@
       "cover_url": "https://covers.openlibrary.org/b/id/10107706-L.jpg",
       "bookorbit_id": 220,
       "goodreads_url": "https://www.goodreads.com/book/show/628036",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Cemetery of Forgotten Books",
+      "series_number": 1,
+      "synopsis": "\"I still remember the day my father took me to the Cemetary of Forgotten Books for the first time...\"\n\nBarcelona, 1945: A city slowly heals in the aftermath of the Spanish Civil War, and Daniel, an antiquarian book dealer’s son who mourns the loss of his mother, finds solace in a mysterious book entitled The Shadow of the Wind, by one Julián Carax. But when he sets out to find the author’s other works, he makes a shocking discovery: someone has been systematically destroying every copy of every book Carax has written. In fact, Daniel may have the last of Carax’s books in existence. Soon Daniel’s seemingly innocent quest opens a door into one of Barcelona’s darkest secrets—an epic story of murder, madness, and doomed love.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Silver Chair",
@@ -1264,7 +1543,11 @@
       "date_started": "2025-08-21",
       "bookorbit_id": 349,
       "goodreads_url": "https://www.goodreads.com/book/show/1254570",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Chronicles of Narnia",
+      "series_number": 4,
+      "synopsis": "Narnia . . . where giants wreak havoc . . . where evil weaves a spell . . . where enchantment rules.\n\nThrough dangers untold and caverns deep and dark, a noble band of friends is sent to rescue a prince held captive. But their mission to Underland brings them face-to-face with an evil more beautiful and more deadly than they ever expected.\n\nThe Silver Chair is the sixth book in C. S. Lewis’s The Chronicles of Narnia, a series that has become part of the canon of classic literature, drawing readers of all ages into a magical land with unforgettable characters for over seventy-five years. This is a complete stand-alone read, but if you want to discover what happens in the final days of Narnia, read The Last Battle, the seventh and concluding book in The Chronicles of Narnia.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Two Towers",
@@ -1279,7 +1562,11 @@
       "date_started": "2025-10-25",
       "bookorbit_id": 319,
       "goodreads_url": "https://www.goodreads.com/book/show/92118711",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Lord of the Rings",
+      "series_number": 2,
+      "synopsis": "The Two Towers. Book Two in J.R.R. Tolkien's acclaimed trilogy, a masterpiece of high fantasy.\n\nFrodo and his Companions of the Ring have been beset by danger during their quest to prevent the Ruling Ring from falling into the hands of the Dark Lord by destroying it in the Cracks of Doom. They have lost the wizard, Gandalf, in a battle in the Mines of Moria. And Boromir, seduced by the power of the Ring, tried to seize it by force. While Frodo and Sam made their escape, the rest of the company was attacked by Orcs.\n\nNow they continue the journey alone down the great River Anduin -- alone, that is, save for the mysterious creeping figure that follows wherever they go.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Unabridged Journals of Sylvia Plath",
@@ -1294,7 +1581,9 @@
       "cover_url": "https://covers.openlibrary.org/b/id/12373710-L.jpg",
       "bookorbit_id": 233,
       "goodreads_url": "https://www.goodreads.com/book/show/11623",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "synopsis": "Sylvia Plath’s journals were originally published in 1982 in a heavily abridged version authorized by Plath’s husband, Ted Hughes. This new edition is an exact and complete transcription of the diaries Plath kept during the last twelve years of her life. Sixty percent of the book is material that has never before been made public, more fully revealing the intensity of the poet’s personal and literary struggles, and providing fresh insight into both her frequent desperation and the bravery with which she faced down her demons.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Voyage of the Dawn Treader",
@@ -1309,7 +1598,11 @@
       "date_started": "2025-10-25",
       "bookorbit_id": 372,
       "goodreads_url": "https://www.goodreads.com/book/show/7806771",
-      "cover_source": "covers.json"
+      "cover_source": "covers.json",
+      "series": "The Chronicles of Narnia",
+      "series_number": 3,
+      "synopsis": "Narnia . . . where a dragon awakens . . . where stars walk the earth . . . where anything can happen.\n\nA king and some unexpected companions embark on a voyage that will take them beyond all known lands. As they sail farther and farther from charted waters, they discover that their quest is more than they imagined and that the world's end is only the beginning.\n\nThe Voyage of the Dawn Treader is the fifth book in C. S. Lewis’s The Chronicles of Narnia, a series that has become part of the canon of classic literature, drawing readers of all ages into a magical land with unforgettable characters for over seventy-five years. This is a novel that stands on its own, but if you would like to continue to the journey, read The Silver Chair, the sixth book in The Chronicles of Narnia.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "This Is How You Lose the Time War",
@@ -1324,7 +1617,9 @@
       "bookorbit_id": 509,
       "goodreads_url": "https://www.goodreads.com/book/show/43352954",
       "cover_file": "covers/bookorbit/509-4a261d986210.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "Among the ashes of a dying world, an agent of the Commandant finds a letter. It reads: Burn before reading. Thus begins an unlikely correspondence between two rival agents hellbent on securing the best possible future for their warring factions. Now, what began as a taunt, a battlefield boast, grows into something more. Something epic. Something romantic. Something that could change the past and the future.\n\nExcept the discovery of their bond would mean death for each of them. There's still a war going on, after all. And someone has to win that war.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "White Nights",
@@ -1339,7 +1634,9 @@
       "bookorbit_id": 182,
       "goodreads_url": "https://www.goodreads.com/book/show/249705141",
       "cover_file": "covers/bookorbit/182-90e788594056.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "\"I am a dreamer; I have so little real life...\"\n\nSet against the luminous midnight sun of 19th-century St. Petersburg, this \"sentimental story\" follows a lonely dreamer and his fleeting, life-altering encounter with the radiant Nastenka. Over four nights of intense conversation, a bond is forged that explores the heights of hope and the depths of unrequited love.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Hyperion",
@@ -1352,7 +1649,11 @@
       "bookorbit_id": 515,
       "goodreads_url": "https://www.goodreads.com/book/show/23450476",
       "cover_file": "covers/bookorbit/515-5600a58ab8cf.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "series": "Hyperion Cantos",
+      "series_number": 1,
+      "synopsis": "The Hugo Award-winning novel that reinvented Space Opera. It is the 29th century and the universe of the Human Hegemony is under threat. Invasion by the warlike Ousters looms, and the mysterious schemes of the secessionist AI TechnoCore bring chaos ever closer.\n\nOn the eve of disaster, with the entire galaxy at war, seven pilgrims set fourth on a final voyage to the legendary Time Tombs on Hyperion, home to the Shrike, a lethal creature, part god and part killing machine, whose powers transcend the limits of time and space. The pilgrims have resolved to die before discovering anything less than the secrets of the universe itself.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "If We Were Villains",
@@ -1365,7 +1666,9 @@
       "bookorbit_id": 227,
       "goodreads_url": "https://www.goodreads.com/book/show/32076630",
       "cover_file": "covers/bookorbit/227-3e4a567c6b2a.jpg",
-      "cover_source": "bookorbit"
+      "cover_source": "bookorbit",
+      "synopsis": "Oliver Marks has just served ten years in jail—for a murder he may or may not have committed. On the day he's released, he's greeted by the man who put him in prison. Detective Colborne is retiring, but before he does, he wants to know what really happened a decade ago.\n\nAs one of seven young actors studying Shakespeare at an elite arts college, Oliver and his friends play the same roles onstage and off: hero, villain, tyrant, temptress, ingenue, extra. But when the casting changes, and the secondary characters usurp the stars, the plays spill dangerously over into life, and one of them is found dead. The rest face their greatest acting challenge yet: convincing the police, and themselves, that they are blameless.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Strange the Dreamer",
@@ -1380,7 +1683,11 @@
       "cover_file": "covers/bookorbit/505-8ed6ca4ab2d1.jpg",
       "cover_source": "bookorbit",
       "date_finished": "2026-12-24",
-      "rating": 4.5
+      "rating": 4.5,
+      "series": "Strange the Dreamer",
+      "series_number": 1,
+      "synopsis": "The dream chooses the dreamer, not the other way around—and Lazlo Strange, war orphan and junior librarian, has always feared that his dream chose poorly. Since he was five years old he’s been obsessed with the mythic lost city of Weep, but it would take someone bolder than he to cross half the world in search of it. Then a stunning opportunity presents itself, in the person of a hero called the Godslayer and a band of legendary warriors, and he has to seize his chance or lose his dream forever.\n\nWhat happened in Weep two hundred years ago to cut it off from the rest of the world? What exactly did the Godslayer slay that went by the name of god? And what is the mysterious problem he now seeks help in solving?\n\nThe answers await in Weep, but so do more mysteries—including the blue-skinned goddess who appears in Lazlo’s dreams. How did he dream her before he knew she existed? And if all the gods are dead, why does she seem so real?\n\nWelcome to Weep.",
+      "synopsis_source": "bookorbit"
     }
   ],
   "up_next": [
@@ -1392,7 +1699,11 @@
       "bookorbit_id": 507,
       "cover_file": "covers/bookorbit/507-10fb3903c827.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/10964"
+      "goodreads_url": "https://www.goodreads.com/book/show/10964",
+      "series": "Outlander",
+      "series_number": 1,
+      "synopsis": "Claire Randall is leading a double life. She has a husband in one century, and a lover in another...\n\nIn 1945, Claire Randall, a former combat nurse, is back from the war and reunited with her husband on a second honeymoon—when she innocently touches a boulder in one of the ancient stone circles that dot the British Isles. Suddenly she is a Sassenach—an \"outlander\"--in a Scotland torn by war and raiding border clans in the year of our Lord...1743.\n\nHurled back in time by forces she cannot understand, Claire's destiny in soon inextricably intertwined with Clan MacKenzie and the forbidden Castle Leoch. She is catapulted without warning into the intrigues of lairds and spies that may threaten her life ...and shatter her heart. For here, James Fraser, a gallant young Scots warrior, shows her a passion so fierce and a love so absolute that Claire becomes a woman torn between fidelity and desire...and between two vastly different men in two irreconcilable lives.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Howl's Moving Castle",
@@ -1402,7 +1713,11 @@
       "bookorbit_id": 506,
       "cover_file": "covers/bookorbit/506-5cb2fcb3c636.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/2294528"
+      "goodreads_url": "https://www.goodreads.com/book/show/2294528",
+      "series": "Howl's Moving Castle",
+      "series_number": 1,
+      "synopsis": "Diana Wynne Jones's entrancing, classic fantasy novel is filled with surprises at every turn.\n\nSophie has the great misfortune of being the eldest of three daughters, destined to fail miserably should she ever leave home to seek her fate. But when she unwittingly attracts the ire of the Witch of the Waste, Sophie finds herself under a horrid spell that transforms her into an old lady. Her only chance at breaking it lies in the ever-moving castle in the hills: the Wizard Howl's castle. To untangle the enchantment, Sophie must handle the heartless Howl, strike a bargain with a fire demon, and meet the Witch of the Waste head-on. Along the way, she discovers that there's far more to Howl—and herself—than first meets the eye.\n\nIn this giant jigsaw puzzle of a fantasy, people and things are never quite what they seem. Destinies are intertwined, identities exchanged, lovers confused. The Witch has placed a spell on Howl. Does the clue to breaking it lie in a famous poem? And what will happen to Sophie Hatter when she enters Howl's castle?",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Cascade Failure",
@@ -1412,7 +1727,11 @@
       "bookorbit_id": 380,
       "cover_file": "covers/bookorbit/380-c8d9e46cd9f0.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/127283781"
+      "goodreads_url": "https://www.goodreads.com/book/show/127283781",
+      "series": "Ambit's Run",
+      "series_number": 1,
+      "synopsis": "L. M. Sagas's debut, Cascade Failure, is a high-octane, sci-fi adventure blending J. S. Dewes's Divide series with Firefly. It features a fierce, messy, chaotic space family, vibrant worlds, and an exploration of the many ways to be—and not to be—human.\n\nThere are only three real powers in the Spiral: the corporate power of the Trust versus the Union's labor's leverage. Between them the Guild tries to keep everyone's hands above the table. It ain't easy.\n\nBranded a Guild deserter, Jal \"accidentally\" lands a ride on a Guild ship. Helmed by an AI, with a ship's engineer/medic who doesn't see much of a difference between the two jobs, and a \"don't make me shoot you\" XO, the Guild crew of the Ambit is a little . . . different.\n\nThey're also in over their heads. Responding to a distress call from an abandoned planet, they find a mass grave, and a live programmer who knows how it happened. The Trust has plans. This isn't the first dead planet, and it's not going to be the last.\n\nUnless the crew of the Ambit can stop it.\n\nAmbit's Run series Cascade Failure",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Fellowship of the Ring",
@@ -1422,7 +1741,11 @@
       "bookorbit_id": 322,
       "cover_file": "covers/bookorbit/322-c2d6c5a22fde.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/58516058"
+      "goodreads_url": "https://www.goodreads.com/book/show/58516058",
+      "series": "The Lord of the Rings",
+      "series_number": 1,
+      "synopsis": "In ancient times the Rings of Power were crafted by the Elven-smiths, and Sauron, the Dark Lord, forged the One Ring, filling it with his own power so that he could rule all others. But the One Ring was taken from him, and though he sought it throughout Middle-earth, it remained lost to him. After many ages it fell into the hands of Bilbo Baggins, as told in The Hobbit.\n\nIn a sleepy village in the Shire, young Frodo Baggins is faced with an immense task, as the elderly Bilbo entrusts the ring to his care. Frodo must make a perilous journey across Middle-earth to the Cracks of Doom, there to destroy the Ring and foil the Dark Lord in his evil purpose.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Empire of the Dawn",
@@ -1432,7 +1755,11 @@
       "bookorbit_id": 302,
       "cover_file": "covers/bookorbit/302-0ce1e9ae773e.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/242403937"
+      "goodreads_url": "https://www.goodreads.com/book/show/242403937",
+      "series": "Empire of the Vampire",
+      "series_number": 3,
+      "synopsis": "From holy cup comes holy light; The faithful hands sets world aright. And in the Seven Martyrs’ sight, Mere man shall end this endless night.\n\nGabriel de León has lost his family, his faith, and the last hope of ending the endless night—his surrogate daughter, Dior. With no thought left but vengeance, he and a band of loyal brothers journey into the war-torn heart of Elidaen to claim the life of the Forever King.\n\nUnbeknownst to the Last Silversaint, the Grail still lives—speeding towards the besieged capital of Augustin in the frail hope of ending Daysdeath. But deadly treachery awaits within the halls of power, and the Forever King’s legions march ever closer. Gabriel and Dior will be drawn into a final battle that will shape the very fate of the Empire, but as the sun sets for what may the last time, there will be no one left for them to trust.\n\nNot even each other.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Morning Star",
@@ -1442,7 +1769,11 @@
       "bookorbit_id": 254,
       "cover_file": "covers/bookorbit/254-2bea864b08de.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/24685115"
+      "goodreads_url": "https://www.goodreads.com/book/show/24685115",
+      "series": "Red Rising Saga",
+      "series_number": 3,
+      "synopsis": "Darrow would have lived in peace, but his enemies brought him war. The Gold overlords demanded his obedience, hanged his wife, and enslaved his people. But Darrow is determined to fight back. Risking everything to transform himself and breach Gold society, Darrow has battled to survive the cutthroat rivalries that breed Society’s mightiest warriors, climbed the ranks, and waited patiently to unleash the revolution that will tear the hierarchy apart from within.\n\nFinally, the time has come.\n\nBut devotion to honor and hunger for vengeance run deep on both sides. Darrow and his comrades-in-arms face powerful enemies without scruple or mercy. Among them are some Darrow once considered friends. To win, Darrow will need to inspire those shackled in darkness to break their chains, unmake the world their cruel masters have built, and claim a destiny too long denied—and too glorious to surrender.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "Lonesome Dove",
@@ -1452,7 +1783,11 @@
       "bookorbit_id": 215,
       "cover_file": "covers/bookorbit/215-11d5b5017f9e.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/249078407"
+      "goodreads_url": "https://www.goodreads.com/book/show/249078407",
+      "series": "Lonesome Dove",
+      "series_number": 1,
+      "synopsis": "An epic of the frontier, Lonesome Dove is the grandest novel ever written about the last defiant wilderness.\n\nJourney to the dusty little town of Lonesome Dove, where retired Texas Rangers Augustus McCrae and Woodrow Call undertake a perilous cattle drive to the untamed plains of Montana. Along the way, they face danger, adventure, and an unforgettable cast of characters. Richly authentic and beautifully written, Lonesome Dove is a story of love, loss, and the unyielding spirit of the American West.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "The Catcher in the Rye",
@@ -1462,7 +1797,9 @@
       "bookorbit_id": 189,
       "cover_file": "covers/bookorbit/189-c9fb3b067568.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/5107"
+      "goodreads_url": "https://www.goodreads.com/book/show/5107",
+      "synopsis": "It's Christmas time and Holden Caulfield has just been expelled from yet another school...\n\nFleeing the crooks at Pencey Prep, he pinballs around New York City seeking solace in fleeting encounters—shooting the bull with strangers in dive hotels, wandering alone round Central Park, getting beaten up by pimps and cut down by erstwhile girlfriends. The city is beautiful and terrible, in all its neon loneliness and seedy glamour, its mingled sense of possibility and emptiness. Holden passes through it like a ghost, thinking always of his kid sister Phoebe, the only person who really understands him, and his determination to escape the phonies and find a life of true meaning.\n\nThe Catcher in the Rye is an all-time classic in coming-of-age literature- an elegy to teenage alienation, capturing the deeply human need for connection and the bewildering sense of loss as we leave childhood behind.\n\nJ.D. Salinger's (1919–2010) classic novel of teenage angst and rebellion was first published in 1951. The novel was included on Time's 2005 list of the 100 best English-language novels written since 1923. It was named by Modern Library and its readers as one of the 100 best English-language novels of the 20th century. It has been frequently challenged in the court for its liberal use of profanity and portrayal of sexuality and in the 1950's and 60's it was the novel that every teenage boy wants to read.",
+      "synopsis_source": "bookorbit"
     },
     {
       "title": "On Earth We’re Briefly Gorgeous",
@@ -1472,7 +1809,9 @@
       "bookorbit_id": 154,
       "cover_file": "covers/bookorbit/154-d1fbd8b098c5.jpg",
       "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/41955384"
+      "goodreads_url": "https://www.goodreads.com/book/show/41955384",
+      "synopsis": "On Earth We’re Briefly Gorgeous is a letter from a son to a mother who cannot read. Written when the speaker, Little Dog, is in his late twenties, the letter unearths a family’s history that began before he was born — a history whose epicenter is rooted in Vietnam — and serves as a doorway into parts of his life his mother has never known, all of it leading to an unforgettable revelation. At once a witness to the fraught yet undeniable love between a single mother and her son, it is also a brutally honest exploration of race, class, and masculinity. Asking questions central to our American moment, immersed as we are in addiction, violence, and trauma, but undergirded by compassion and tenderness, On Earth We’re Briefly Gorgeous is as much about the power of telling one’s own story as it is about the obliterating silence of not being heard.\n\nWith stunning urgency and grace, Ocean Vuong writes of people caught between disparate worlds, and asks how we heal and rescue one another without forsaking who we are. The question of how to survive, and how to make of it a kind of joy, powers the most important debut novel of many years.",
+      "synopsis_source": "bookorbit"
     }
   ]
 }
