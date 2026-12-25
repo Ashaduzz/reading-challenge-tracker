@@ -21,7 +21,7 @@
     },
     {
       "id": "next",
-      "show": true
+      "show": false
     },
     {
       "id": "favourites",
