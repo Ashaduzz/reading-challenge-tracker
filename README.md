@@ -111,7 +111,7 @@ npm run preview   # serves dist/ on http://localhost:4173
 ## How it is put together
 
 - `site/` is the page itself: `index.html`, `styles.css`, `js/` (plain ES
-  modules) and self-hosted Literata fonts (SIL Open Font License).
+  modules) and self-hosted Archivo and Literata fonts (SIL Open Font License).
 - `scripts/build.mjs` checks every field of `books.json`
   (`scripts/site-data.mjs`), downloads each cover and serves it from this
   site, and writes `dist/data.json` for the page to read.
