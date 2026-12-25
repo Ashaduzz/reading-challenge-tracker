@@ -3,7 +3,7 @@
 // save goes through cleanSettings(), the same checks the build and the worker
 // run.
 
-import { $, append, clear, h } from "./dom.js";
+import { $, append, clear, h, svg } from "./dom.js";
 import { load, save, SaveConflict, session, signIn, signOut, SignedOut } from "./backend.js";
 import { bookKey, cleanSettings, formatSettings, SECTIONS, SETTINGS_LIMITS, THEMES } from "./lib/site-settings.js";
 
@@ -26,7 +26,7 @@ const TABS = [
   { id: "goals", name: "Goals" },
   { id: "books", name: "Books" },
   { id: "favourites", name: "Favourites" },
-  { id: "add", name: "Add a book" },
+  { id: "add", name: "Add", label: "Add a book" },
 ];
 
 // ------------------------------------------------------------- helpers
@@ -90,6 +90,53 @@ function button(text, onClick, { quiet = false, small = false, label, disabled =
     on: { click: onClick },
     text,
   });
+}
+
+const ICONS = {
+  up: "M12 19V6M6 12l6-6 6 6",
+  down: "M12 5v13M6 12l6 6 6-6",
+  remove: "M7 7l10 10M17 7L7 17",
+  star: "M12 3.8l2.5 5.3 5.8.7-4.3 4 1.2 5.7L12 16.6l-5.2 2.9L8 13.8l-4.3-4 5.8-.7z",
+  eye: "M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6z",
+  eyeOff: "M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12zM4.5 19.5l15-15",
+};
+
+// A square button with a picture on it, so a row of controls fits beside a
+// title on a phone. `label` says what it does, aloud and on hover.
+function iconButton(icon, label, onClick, { disabled = false, on = null } = {}) {
+  return h(
+    "button",
+    { type: "button", class: ["icon-button", on && "is-on"], "aria-label": label, title: label, disabled, on: { click: onClick } },
+    svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, svg("path", { d: ICONS[icon] }))
+  );
+}
+
+// One block of settings: what it is on the left, the controls on the right
+// (or below, when there isn't room for both).
+function panel(title, note, ...children) {
+  return h(
+    "section",
+    { class: "panel" },
+    h("div", { class: "panel-head" }, h("h2", { text: title }), note ? h("p", { class: "muted", text: note }) : null),
+    h("div", { class: "panel-body" }, children)
+  );
+}
+
+// Redraws part of the page without losing your place. The focus goes back to
+// the control with the same name (so it follows a book you move), or else to
+// the one now in the same spot.
+function keepFocus(root, draw) {
+  const controls = () => [...root.querySelectorAll("button, input, select, textarea")];
+  const was = document.activeElement;
+  const spot = controls().indexOf(was);
+  const name = was?.getAttribute("aria-label");
+  draw();
+  if (spot < 0) return;
+  const now = controls();
+  let target = (name && now.find((el) => el.getAttribute("aria-label") === name)) || now[Math.min(spot, now.length - 1)];
+  // At the top or bottom of a list the button you pressed is switched off.
+  if (target?.disabled) target = target.closest(".row-actions")?.querySelector("button:not(:disabled)");
+  target?.focus({ preventScroll: true });
 }
 
 function changed() {
@@ -211,7 +258,8 @@ function renderSite(root) {
     },
     { quiet: true, small: true }
   );
-  const drawSections = () => {
+  const drawSections = () => keepFocus(sections, listSections);
+  const listSections = () => {
     clear(sections);
     s.sections.forEach((section, i) => {
       const name = SECTIONS.find((x) => x.id === section.id)?.name || section.id;
@@ -229,13 +277,12 @@ function renderSite(root) {
         h(
           "li",
           { class: "row" },
-          h("label", { class: "check" }, box, h("span", { text: name })),
-          h("span", { class: "scope", text: SECTION_SCOPE[section.id] || "" }),
+          h("label", { class: "check row-main" }, box, h("span", { class: "row-text" }, h("span", { text: name }), h("span", { class: "muted small", text: SECTION_SCOPE[section.id] || "" }))),
           h(
             "span",
             { class: "row-actions" },
-            button("Up", () => (move(s.sections, i, -1), drawSections(), changed()), { quiet: true, small: true, label: `Move ${name} up`, disabled: i === 0 }),
-            button("Down", () => (move(s.sections, i, 1), drawSections(), changed()), { quiet: true, small: true, label: `Move ${name} down`, disabled: i === s.sections.length - 1 })
+            iconButton("up", `Move ${name} up`, () => (move(s.sections, i, -1), drawSections(), changed()), { disabled: i === 0 }),
+            iconButton("down", `Move ${name} down`, () => (move(s.sections, i, 1), drawSections(), changed()), { disabled: i === s.sections.length - 1 })
           )
         )
       );
@@ -246,10 +293,9 @@ function renderSite(root) {
 
   append(
     root,
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "Words" }),
+    panel(
+      "Words",
+      "Your site’s name, and anything you want to say about yourself.",
       field("Site title", textInput(s.text.title, { max: SETTINGS_LIMITS.title, onInput: (v) => ((s.text.title = v), changed()) })),
       field(
         "Tagline",
@@ -262,17 +308,14 @@ function renderSite(root) {
         "Shown at the bottom of the page. Leave a blank line between paragraphs. Leave it empty to hide it."
       )
     ),
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "Colours" }),
+    panel(
+      "Colours",
+      "The editor changes with your pick, so you can see it before you save.",
       h("fieldset", { class: "themes" }, h("legend", { class: "visually-hidden", text: "Colour theme" }), THEMES.map(themeChoice))
     ),
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "Sections" }),
-      h("p", { class: "muted", text: "The usual order goes from this year, to what you’re reading now, to every book. Untick a section to hide it. Reading now, Up next, Favourites and Reviews also hide themselves when they’re empty." }),
+    panel(
+      "Sections",
+      "The usual order goes from this year, to what you’re reading now, to every book. Untick a section to hide it. Reading now, Up next, Favourites and Reviews also hide themselves when they’re empty.",
       sections,
       h("div", null, reset),
       field(
@@ -284,6 +327,7 @@ function renderSite(root) {
           step: 1,
           inputmode: "numeric",
           value: s.up_next_count,
+          class: "short",
           on: {
             input: (e) => {
               const n = Number(e.target.value);
@@ -330,8 +374,8 @@ function renderGoals(root) {
         "li",
         { class: "row" },
         h("span", { class: "goal-year", text: year }),
-        h("span", { class: "goal-input" }, input, h("span", { class: "muted", text: "books" })),
-        button("Remove", () => (delete goals[year], render(), changed()), { quiet: true, small: true, label: `Remove the ${year} goal` })
+        h("span", { class: "goal-input row-main" }, input, h("span", { class: "muted", text: "books" })),
+        iconButton("remove", `Remove the ${year} goal`, () => (delete goals[year], render(), changed()))
       )
     );
   }
@@ -365,8 +409,8 @@ function renderGoals(root) {
 
   append(
     root,
-    h("section", { class: "panel" }, h("h2", { text: "Reading goals" }), h("p", { class: "muted", text: "How many books you want to finish each year. The shelf marks where the goal falls, and the headline says how you’re doing against it." }), list),
-    h("section", { class: "panel" }, h("h2", { text: "Add a year" }), add, error)
+    panel("Reading goals", "How many books you want to finish each year. The shelf marks where the goal falls, and the headline says how you’re doing against it.", list),
+    panel("Add a year", null, add, error)
   );
 }
 
@@ -536,7 +580,6 @@ function bookRow(book) {
   ].filter(Boolean);
   const badges = [
     hidden && "Hidden",
-    fav && "Favourite",
     edited && "Edited here",
     book.kind === "added" && "Added by you",
     book.review && !("review" in (editFor(book) || {})) && "Has a review",
@@ -552,27 +595,28 @@ function bookRow(book) {
         "div",
         { class: "book-text" },
         h("cite", { class: "book-title", text: book.title }),
-        h("span", { class: "muted", text: meta.join(" · ") }),
+        h("span", { class: "muted", text: meta.join(", ") }),
         badges.length ? h("span", { class: "badges" }, badges.map((b) => h("span", { class: "badge", text: b }))) : null
       ),
       h(
         "span",
         { class: "row-actions" },
         book.kind !== "hidden-only"
-          ? button(fav ? "Unfavourite" : "Favourite", (e) => {
+          ? iconButton("star", `${fav ? "Remove" : "Add"} ${book.title} ${fav ? "from" : "to"} favourites`, () => {
               if (!toggleFavourite(book)) {
-                e.currentTarget.textContent = `Favourites is full (${SETTINGS_LIMITS.favourites})`;
+                updateSaveBar(`Favourites is full. It holds ${SETTINGS_LIMITS.favourites} books, so remove one first.`);
                 return;
               }
               render();
               changed();
-            }, { quiet: true, small: true, label: `${fav ? "Remove" : "Add"} ${book.title} ${fav ? "from" : "to"} favourites` })
+            }, { on: fav })
           : null,
-        button(hidden ? "Show" : "Hide", () => (toggleHidden(book), render(), changed()), { quiet: true, small: true, label: `${hidden ? "Show" : "Hide"} ${book.title}` }),
+        iconButton(hidden ? "eyeOff" : "eye", hidden ? `Show ${book.title} on the site` : `Hide ${book.title} from the site`, () => (toggleHidden(book), render(), changed())),
         book.kind === "library"
           ? h("button", {
               type: "button",
-              class: "button button-small",
+              class: "button button-quiet button-small",
+              "aria-label": `${open ? "Close" : "Edit"} ${book.title}`,
               "aria-expanded": String(open),
               on: { click: () => ((state.openEdit = open ? null : key), render()) },
               text: open ? "Close" : "Edit",
@@ -646,14 +690,9 @@ function renderBooks(root) {
 
   append(
     root,
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "Books" }),
-      h(
-        "p",
-        { class: "muted", text: "Dates, ratings and read status come from BookOrbit, so change those there. Here you can write reviews, hide books or single rereads, pick favourites and fix covers or links." }
-      ),
+    panel(
+      "Books",
+      "Dates, ratings and read status come from BookOrbit, so change those there. Here you can write reviews and fix covers or links with Edit, add a book to your favourites with the star, and hide it with the eye.",
       h("div", { class: "toolbar" }, field("Search", search), field("Show", filter)),
       count,
       list
@@ -672,24 +711,22 @@ function renderFavourites(root) {
         "li",
         { class: "row" },
         h("span", { class: "fav-rank", text: String(i + 1) }),
-        h("span", { class: "book-text" }, h("cite", { class: "book-title", text: ref.title }), h("span", { class: "muted", text: ref.author })),
+        h("span", { class: "book-text row-main" }, h("cite", { class: "book-title", text: ref.title }), h("span", { class: "muted small", text: ref.author })),
         h(
           "span",
           { class: "row-actions" },
-          button("Up", () => (move(favs, i, -1), render(), changed()), { quiet: true, small: true, label: `Move ${ref.title} up`, disabled: i === 0 }),
-          button("Down", () => (move(favs, i, 1), render(), changed()), { quiet: true, small: true, label: `Move ${ref.title} down`, disabled: i === favs.length - 1 }),
-          button("Remove", () => (favs.splice(i, 1), render(), changed()), { quiet: true, small: true, label: `Remove ${ref.title} from favourites` })
+          iconButton("up", `Move ${ref.title} up`, () => (move(favs, i, -1), render(), changed()), { disabled: i === 0 }),
+          iconButton("down", `Move ${ref.title} down`, () => (move(favs, i, 1), render(), changed()), { disabled: i === favs.length - 1 }),
+          iconButton("remove", `Remove ${ref.title} from favourites`, () => (favs.splice(i, 1), render(), changed()))
         )
       )
     );
   });
   append(
     root,
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "All-time favourites" }),
-      h("p", { class: "muted", text: `Shown on the site in this order, up to ${SETTINGS_LIMITS.favourites} books. Add books from the Books tab.` }),
+    panel(
+      "All-time favourites",
+      `Shown on the site in this order, up to ${SETTINGS_LIMITS.favourites} books. Add more with the star in the Books tab.`,
       favs.length ? list : h("p", { class: "empty" }, "No favourites yet. ", button("Pick some in Books", () => selectTab("books"), { quiet: true, small: true }))
     )
   );
@@ -774,11 +811,9 @@ function renderAdd(root) {
 
   append(
     root,
-    h(
-      "section",
-      { class: "panel" },
-      h("h2", { text: "Add a book by hand" }),
-      h("p", { class: "muted", text: "For books that aren’t in BookOrbit. If you later mark the same book in BookOrbit, the BookOrbit copy is used and this one steps aside." }),
+    panel(
+      "Add a book by hand",
+      "For books that aren’t in BookOrbit. If you later mark the same book in BookOrbit, the BookOrbit copy is used and this one steps aside.",
       form
     )
   );
@@ -794,35 +829,37 @@ function selectTab(id) {
 }
 
 function render() {
-  const root = clear(app());
-  const nav = h(
-    "nav",
-    { class: "tabs", "aria-label": "Editor sections" },
-    TABS.map((t) =>
+  const tabs = $("#tabs");
+  tabs.hidden = false;
+  tabs.replaceChildren(
+    ...TABS.map((t) =>
       h("button", {
         type: "button",
         id: `tab-${t.id}`,
         class: "tab",
+        "aria-label": t.label || null,
         "aria-current": state.tab === t.id ? "page" : null,
         on: { click: () => selectTab(t.id) },
         text: t.name,
       })
     )
   );
-  const body = h("div", { class: "tab-body" });
-  root.append(nav, body);
-  ({ site: renderSite, goals: renderGoals, books: renderBooks, favourites: renderFavourites, add: renderAdd })[state.tab](body);
+  const root = app();
+  keepFocus(root, () =>
+    ({ site: renderSite, goals: renderGoals, books: renderBooks, favourites: renderFavourites, add: renderAdd })[state.tab](clear(root))
+  );
 }
 
 function showSignIn(note) {
   const root = clear(app());
   $("#sign-out").hidden = true;
+  $("#tabs").hidden = true;
   $("#who").textContent = "";
   append(
     root,
     h(
       "section",
-      { class: "panel sign-in" },
+      { class: "notice" },
       h("h1", { text: "Sign in to change your site" }),
       h("p", { text: note || "Only your GitHub accounts can sign in here. Changes are saved to the site’s settings file and show up on the site about two minutes later." }),
       button("Sign in with GitHub", signIn)
@@ -831,10 +868,12 @@ function showSignIn(note) {
 }
 
 function showError(message) {
-  append(clear(app()), h("section", { class: "panel" }, h("h1", { text: "The editor didn’t open" }), h("p", { text: message }), button("Try again", () => location.reload())));
+  append(clear(app()), h("section", { class: "notice" }, h("h1", { text: "The editor didn’t open" }), h("p", { text: message }), button("Try again", () => location.reload())));
 }
 
 async function start() {
+  // The header wears this year's paint, like the site's.
+  document.documentElement.dataset.paint = String(new Date().getFullYear() % 6);
   $("#save").addEventListener("click", doSave);
   $("#discard").addEventListener("click", discard);
   $("#sign-out").addEventListener("click", async () => {
@@ -878,7 +917,7 @@ async function start() {
     return;
   }
 
-  $("#who").replaceChildren(`Signed in as ${state.login}`, state.siteUrl ? " · " : "", state.siteUrl ? outLink(state.siteUrl, "View the site") : "");
+  $("#who").replaceChildren(h("span", { class: "who-name", text: `Signed in as ${state.login}` }), state.siteUrl ? outLink(state.siteUrl, "View the site") : "");
   $("#sign-out").hidden = false;
   render();
   updateSaveBar();

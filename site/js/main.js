@@ -16,6 +16,7 @@ import {
   yearStory,
   yearsOf,
 } from "./books.js";
+import { fitSpines, fontsReady, packTimeline } from "./fit.js";
 
 const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const moving = () => motion.matches;
@@ -24,6 +25,16 @@ const today = todayIso();
 let data = null;
 let byId = new Map();
 let currentYear = null;
+
+// Every year is painted its own colour, taken in turn from the six in
+// styles.css. It colours the header, the wall behind the shelf and the footer.
+const PAINTS = 6;
+function paint(year) {
+  const root = document.documentElement;
+  root.dataset.paint = String(Number(year) % PAINTS);
+  $('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).getPropertyValue("--wall").trim());
+}
+paint(today.slice(0, 4));
 
 // ------------------------------------------------------------ small pieces
 
@@ -74,6 +85,12 @@ function cover(book, { eager = false, cls = "" } = {}) {
     { class: ["cover", cls], style: { "--cloth": book.cloth, "--ratio": book.coverRatio || 0.66 } },
     coverArt(book, { eager })
   );
+}
+
+// The same cover standing on the floor of a fixed 2:3 space, so a row of
+// books lines up along the bottom and no cover is ever cropped.
+function standing(book, opts) {
+  return h("span", { class: "stand" }, cover(book, opts));
 }
 
 function countUp(el, to, duration, decimals = 0) {
@@ -213,6 +230,7 @@ function renderShelf(story, { animate }) {
   const { lines, count } = headline(story);
   append(head, lines);
 
+  paint(story.year);
   const shelf = clear($("#bookcase"));
   shelf.classList.remove("is-waiting", "is-arriving");
   story.books.forEach((book, i) => {
@@ -227,13 +245,12 @@ function renderShelf(story, { animate }) {
           "--hf": book.spineHeight,
           "--cloth": book.cloth,
           "--cloth-dark": book.clothDark,
-          "--len": Math.max(6, book.title.length),
           "--i": i,
         },
         on: {
           click: (e) => openBook(book, { list: story.books, from: e.currentTarget }),
-          pointerenter: () => caption(book),
-          focus: () => caption(book),
+          pointerenter: () => pullOut(book, story),
+          focus: () => pullOut(book, story),
         },
       },
       h("span", { class: "spine-band", "aria-hidden": "true" }),
@@ -274,8 +291,9 @@ function renderShelf(story, { animate }) {
     shelfObserver.observe(shelf);
   }
 
+  fitSpines(shelf);
   countUp(count, story.count, Math.min(1600, 300 + story.count * 22));
-  caption(null, story);
+  pullOut(story.books[story.books.length - 1], story);
 }
 
 function goalMark(story, n) {
@@ -286,27 +304,33 @@ function goalMark(story, n) {
   );
 }
 
-function caption(book, story) {
-  const el = clear($("#shelf-caption"));
-  if (!book) {
-    el.append(
-      h(
-        "span",
-        { class: "caption-hint" },
-        story && story.count === 0
-          ? "Finished books will line up here."
-          : "Point at a spine to see the book, or select it to open it."
-      )
-    );
-    return;
-  }
+// The book beside the headline: the last one finished, until you point at (or
+// tab to) another on the shelf.
+function pullOut(book, story) {
+  const el = $("#pulled");
+  el.hidden = !book;
+  if (!book) return;
+  const last = book === story.books[story.books.length - 1];
   append(
-    el,
-    h("cite", { class: "caption-title", text: book.title }),
-    h("span", { class: "caption-author", text: book.author }),
-    book.rating != null ? stars(book.rating, { size: "sm" }) : null,
-    h("span", { class: "caption-date", text: `Finished ${formatDay(book.finished, { year: false })}` }),
-    book.reread ? h("span", { class: "caption-tag", text: "Reread" }) : null
+    clear(el),
+    h(
+      "button",
+      {
+        type: "button",
+        class: "pulled-cover",
+        "aria-label": `Open ${book.title}`,
+        on: { click: (e) => openBook(book, { list: story.books, from: e.currentTarget.querySelector(".cover") }) },
+      },
+      standing(book, { eager: true })
+    ),
+    h(
+      "div",
+      { class: "pulled-text" },
+      h("p", { class: "pulled-when", text: `${last ? "Last finished, " : "Finished "}${formatDay(book.finished, { year: false })}` }),
+      h("cite", { class: ["pulled-title", book.title.length > 34 && "is-long"], text: book.title }),
+      h("p", { class: "pulled-author", text: book.author }),
+      h("p", { class: "pulled-meta" }, book.rating != null ? stars(book.rating, { size: "sm" }) : null, book.reread ? h("span", { class: "tag", text: "Reread" }) : null)
+    )
   );
 }
 
@@ -379,7 +403,7 @@ function renderFavourites() {
             "aria-label": bookLabel(book),
             on: { click: (e) => openBook(book, { list: favourites, from: e.currentTarget.querySelector(".cover") }) },
           },
-          cover(book)
+          standing(book)
         ),
         h("cite", { class: "favourite-title", text: book.title }),
         h("span", { class: "favourite-author", text: book.author }),
@@ -402,7 +426,7 @@ function renderNow() {
     const button = h(
       "button",
       { type: "button", class: "now-book", "aria-label": `${book.title} by ${book.author}, reading now`, on: { click: (e) => openBook(book, { list: reading, from: e.currentTarget.querySelector(".cover") }) } },
-      cover(book)
+      standing(book)
     );
     list.append(
       reveal(h(
@@ -425,30 +449,29 @@ function renderNow() {
 
 // ---------------------------------------------------------------- up next
 
-// Books I want to read next, from BookOrbit. They link to Goodreads.
+// Books I want to read next, from BookOrbit.
 function renderUpNext() {
-  const upNext = Array.isArray(data.upNext) ? data.upNext : [];
+  const upNext = data.upNext;
   showSection("next", upNext.length > 0);
   const list = clear($("#next-list"));
   for (const book of upNext) {
-    const inner = [
-      cover(book),
-      h("cite", { class: "next-title", text: book.title }),
-      h("span", { class: "next-author", text: book.author }),
-    ];
     list.append(
       reveal(
         h(
           "li",
           { class: "next" },
-          book.goodreads
-            ? h(
-                "a",
-                { class: "next-link", href: book.goodreads, target: "_blank", rel: "noopener noreferrer external" },
-                inner,
-                h("span", { class: "visually-hidden", text: " on Goodreads (opens in a new tab)" })
-              )
-            : h("div", { class: "next-link" }, inner)
+          h(
+            "button",
+            {
+              type: "button",
+              class: "card-button",
+              "aria-label": `${book.title} by ${book.author}, up next`,
+              on: { click: (e) => openBook(book, { list: upNext, from: e.currentTarget.querySelector(".cover") }) },
+            },
+            standing(book),
+            h("span", { class: "card-title", text: book.title }),
+            h("span", { class: "card-author", text: book.author })
+          )
         )
       )
     );
@@ -462,6 +485,7 @@ let numbersObserver = null;
 function renderNumbers(story) {
   $("#numbers-title").textContent = `${story.year} in numbers`;
   const body = clear($("#numbers-body"));
+  packed = null;
   body.classList.remove("is-waiting", "is-dropping");
   if (!story.count) {
     body.append(h("p", { class: "empty", text: "Numbers show up once the first book of the year is finished." }));
@@ -567,6 +591,7 @@ function renderNumbers(story) {
     ),
     timeline(story)
   );
+  if (packed) packTimeline(packed.list, packed.rows);
 
   numbersObserver?.disconnect();
   if (moving()) {
@@ -585,62 +610,59 @@ function renderNumbers(story) {
 }
 
 // The year as bars: each book from the day I started it to the day I
-// finished it, so books read side by side overlap. Rows grow in from the
-// left as they scroll into view.
+// finished it, with its title beside it. Bars share a line wherever they and
+// their titles don't touch (packTimeline works out which), so the whole year
+// fits any screen with every title readable.
 function timeline(story) {
   const rows = timelineRows(data, story.year, today);
   if (!rows.length) return null;
-  const list = h("ol", { class: "timeline", "aria-label": `Books read in ${story.year}, from start to finish` });
-  const months = h(
-    "div",
-    { class: "tl-months", "aria-hidden": "true" },
-    Array.from({ length: 12 }, (_, m) =>
-      h("span", null, h("span", { class: "m-long", text: monthName(m) }), h("span", { class: "m-short", text: monthName(m)[0] }))
-    )
-  );
   const span = (r) =>
     r.book.started
       ? `${formatDay(r.book.started, { year: r.clipped })} to ${r.open ? "now" : formatDay(r.book.finished, { year: false })}`
       : `finished ${formatDay(r.book.finished, { year: false })}`;
-  rows.forEach((r, i) => {
+  const inYear = daysBetween(`${story.year}-01-01`, `${Number(story.year) + 1}-01-01`);
+  const at = (iso) => daysBetween(`${story.year}-01-01`, iso) / inYear;
+
+  const list = h("ol", { class: "timeline", "aria-label": `Books read in ${story.year}, from start to finish` });
+  for (const r of rows) {
+    const title = r.book.firstRead ? `${r.book.title} (reread)` : r.book.title;
     list.append(
-      reveal(
+      h(
+        "li",
+        { class: "tl-item" },
         h(
-          "li",
-          { class: "tl-row" },
-          h("span", { class: "tl-title", text: r.book.firstRead ? `${r.book.title} (reread)` : r.book.title }),
-          h(
-            "span",
-            { class: "tl-track" },
-            h("button", {
-              type: "button",
-              class: ["tl-bar", r.clipped && "is-clipped", r.open && "is-open"],
-              "aria-label": `${r.book.title}, ${span(r)}`,
-              title: `${r.book.title}: ${span(r)}`,
-              style: { "--from": r.from, "--to": r.to, "--cloth": r.book.cloth, "--r": i % 12 },
-              on: { click: (e) => openBook(r.book, { list: rows.map((x) => x.book), from: e.currentTarget }) },
-            })
-          )
+          "button",
+          {
+            type: "button",
+            class: "tl-book",
+            "aria-label": `${title}, ${span(r)}`,
+            title: `${title}: ${span(r)}`,
+            style: { "--cloth": r.book.cloth },
+            on: { click: (e) => openBook(r.book, { list: rows.map((x) => x.book), from: e.currentTarget.querySelector(".tl-bar") }) },
+          },
+          h("span", { class: ["tl-bar", r.clipped && "is-clipped", r.open && "is-open"] }),
+          h("span", { class: "tl-title", text: title })
         )
       )
     );
-  });
-  const todayMark =
-    story.state === "current"
-      ? h("span", {
-          class: "tl-today",
-          "aria-hidden": "true",
-          style: { "--at": (daysBetween(`${story.year}-01-01`, today) + 0.5) / (daysBetween(`${story.year}-01-01`, `${Number(story.year) + 1}-01-01`)) },
-        })
-      : null;
+  }
+  const months = Array.from({ length: 12 }, (_, m) =>
+    h("span", { class: "tl-month", style: { "--at": at(`${story.year}-${String(m + 1).padStart(2, "0")}-01`) } }, h("span", { class: "m-long", text: monthName(m) }), h("span", { class: "m-short", text: monthName(m)[0] }))
+  );
+  const todayMark = story.state === "current" ? h("span", { class: "tl-today", "aria-hidden": "true", style: { "--at": at(today) + 0.5 / inYear } }) : null;
+  const frame = h("div", { class: "tl-frame" }, h("div", { class: "tl-months", "aria-hidden": "true" }, months), todayMark, list);
+  packed = { list, rows };
   return h(
     "figure",
     { class: "timeline-figure" },
-    reveal(h("h3", { class: "side-title", text: "When I read them" })),
-    h("div", { class: "tl-frame" }, months, list, todayMark),
+    h("h3", { class: "side-title", text: "When I read them" }),
+    reveal(frame),
     h("figcaption", { text: "Each bar runs from the day I started a book to the day I finished it. Select one to open the book." })
   );
 }
+
+// The timeline on the page and its rows, to pack again when the width changes.
+let packed = null;
 
 // ---------------------------------------------------------------- reviews
 
@@ -672,6 +694,10 @@ function renderReviews() {
 
 const libraryState = { q: "", genre: "", year: "", sort: "recent" };
 
+// The list opens with the first few rows, and a button shows the rest.
+const FIRST_BOOKS = 24;
+let showAll = false;
+
 function setupLibrary() {
   const genres = [...new Set(data.books.flatMap((b) => b.genres || []))].sort();
   const years = [...new Set(data.books.map(yearOf).filter(Boolean))].sort().reverse();
@@ -696,6 +722,11 @@ function setupLibrary() {
     });
   }
   $("#library-form").addEventListener("submit", (e) => e.preventDefault());
+  $("#library-more").addEventListener("click", () => {
+    showAll = true;
+    renderLibrary();
+    $("#library-grid").children[FIRST_BOOKS]?.querySelector("button")?.focus({ preventScroll: true });
+  });
 }
 
 function libraryBooks() {
@@ -726,6 +757,10 @@ function renderLibrary() {
     list.length === data.books.length
       ? `${plural(list.length, "book")}${first ? ` since ${first}` : ""}`
       : `${plural(list.length, "book")} match`;
+  const shown = showAll ? list : list.slice(0, FIRST_BOOKS);
+  const more = $("#library-more");
+  more.hidden = shown.length === list.length;
+  more.textContent = `Show all ${number(list.length)} books`;
   if (!list.length) {
     grid.append(
       h(
@@ -737,7 +772,7 @@ function renderLibrary() {
     );
     return;
   }
-  for (const book of list) {
+  for (const book of shown) {
     grid.append(
       reveal(h(
         "li",
@@ -745,7 +780,7 @@ function renderLibrary() {
         h(
           "button",
           { type: "button", class: "card-button", "aria-label": bookLabel(book), on: { click: (e) => openBook(book, { list, from: e.currentTarget.querySelector(".card-cover") }) } },
-          cover(book, { cls: "card-cover" }),
+          standing(book, { cls: "card-cover" }),
           h("span", { class: "card-title", text: book.title }),
           h("span", { class: "card-author", text: book.author }),
           h(
@@ -773,9 +808,17 @@ let dialogList = [];
 let dialogBook = null;
 let pushedHash = false;
 
+const paragraphs = (value) => (Array.isArray(value) ? value.filter((p) => typeof p === "string" && p) : []);
+
+function dialogPart(title, cls, text) {
+  return text.length ? h("section", { class: ["dialog-part", cls] }, h("h3", { class: "dialog-part-title", text: title }), text.map((p) => h("p", { text: p }))) : null;
+}
+
 function fillDialog(book) {
   dialogBook = book;
   const body = clear($("#dialog-body"));
+  body.scrollTop = 0;
+  dialog().style.setProperty("--cloth", book.cloth);
 
   const facts = h("dl", { class: "facts" });
   const fact = (label, value) => facts.append(h("div", null, h("dt", { text: label }), h("dd", { text: value })));
@@ -808,13 +851,15 @@ function fillDialog(book) {
       h(
         "div",
         { class: "dialog-rating" },
-        book.status === "reading"
-          ? h("span", { class: "tag", text: "Reading now" })
+        book.status !== "read"
+          ? h("span", { class: "tag", text: book.status === "reading" ? "Reading now" : "Up next" })
           : book.rating != null
             ? [stars(book.rating, { size: "lg" }), h("span", { class: "rating-number", text: ratingText(book.rating) })]
             : h("span", { class: "muted", text: "Not rated" }),
         book.reread ? h("span", { class: "tag", text: "Reread" }) : null
       ),
+      dialogPart("What it’s about", "dialog-synopsis", paragraphs(book.synopsis)),
+      dialogPart("What I thought", "dialog-review", paragraphs(book.review)),
       facts,
       book.goodreads
         ? h(
@@ -827,24 +872,22 @@ function fillDialog(book) {
               h("span", { class: "visually-hidden", text: " (opens in a new tab)" })
             )
           )
-        : null,
-      h(
-        "section",
-        { class: "dialog-review", "aria-label": "My review" },
-        book.review
-          ? book.review.map((p) => h("p", { text: p }))
-          : h("p", { class: "muted", text: book.status === "reading" ? "Still reading. Thoughts to follow." : "No review written for this one yet." })
-      ),
-      dialogList.length > 1
-        ? h(
-            "nav",
-            { class: "dialog-nav", "aria-label": "More books" },
-            h("button", { type: "button", class: "text-button", disabled: !prev, on: { click: () => prev && showBook(prev) } }, "Previous book"),
-            h("button", { type: "button", class: "text-button", disabled: !next, on: { click: () => next && showBook(next) } }, "Next book")
-          )
         : null
     )
   );
+  $(".dialog-info", body).scrollTop = 0;
+
+  // Always in reach at the foot of the window, however long the text above.
+  const nav = clear($("#dialog-nav"));
+  nav.hidden = dialogList.length < 2;
+  const step = (to, word) =>
+    h(
+      "button",
+      { type: "button", class: "dialog-step", disabled: !to, "aria-label": to ? `${word} book: ${to.title}` : `${word} book`, on: { click: () => showBook(to) } },
+      h("span", { class: "dialog-step-word", text: word }),
+      to ? h("span", { class: "dialog-step-title", text: to.title }) : null
+    );
+  append(nav, step(prev, "Previous"), step(next, "Next"));
 }
 
 function showBook(book) {
@@ -918,8 +961,9 @@ function route() {
   const book = /^#\/book\/([a-z0-9-]{1,80})$/.exec(hash);
   if (book && byId.has(book[1])) {
     if (!dialog().open || dialogBook?.id !== book[1]) {
-      dialogList = data.books;
-      fillDialog(byId.get(book[1]));
+      const opened = byId.get(book[1]);
+      dialogList = data.upNext.includes(opened) ? data.upNext : data.books;
+      fillDialog(opened);
       if (!dialog().open) dialog().showModal();
     }
     return;
@@ -953,11 +997,6 @@ function watchScroll() {
       a.toggleAttribute("aria-current", false);
       if (!on) continue;
       a.setAttribute("aria-current", "true");
-      // On a phone the links scroll sideways: bring the current one into view.
-      if (nav.scrollWidth > nav.clientWidth) {
-        const left = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 4;
-        nav.scrollTo({ left, behavior: moving() ? "smooth" : "auto" });
-      }
     }
   };
   const spy = new IntersectionObserver(
@@ -968,6 +1007,43 @@ function watchScroll() {
     { rootMargin: "-40% 0px -55% 0px" }
   );
   for (const section of $("main").children) spy.observe(section);
+}
+
+// On small screens the section links open from a Menu button.
+function setupMenu() {
+  const menu = $("#menu-button");
+  const nav = $("#site-nav");
+  const set = (open) => {
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("is-open", open);
+  };
+  menu.addEventListener("click", () => set(menu.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => e.target.closest("a") && set(false));
+  document.addEventListener("click", (e) => !e.target.closest(".masthead") && set(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    set(false);
+    menu.focus();
+  });
+}
+
+// Spine lettering and the timeline are measured to fit, so measure them again
+// when the page changes width.
+function watchWidth() {
+  let width = $("main").clientWidth;
+  let queued = 0;
+  new ResizeObserver(() => {
+    if ($("main").clientWidth === width) return;
+    width = $("main").clientWidth;
+    cancelAnimationFrame(queued);
+    queued = requestAnimationFrame(refit);
+  }).observe($("main"));
+}
+
+function refit() {
+  fitSpines($("#bookcase"));
+  if (packed) packTimeline(packed.list, packed.rows);
 }
 
 function watchMotion() {
@@ -994,7 +1070,7 @@ function renderFooter() {
 async function start() {
   let res;
   try {
-    res = await fetch("data.json", { cache: "no-cache" });
+    [res] = await Promise.all([fetch("data.json", { cache: "no-cache" }), fontsReady()]);
     if (!res.ok) throw new Error(String(res.status));
     data = await res.json();
     if (!data || !Array.isArray(data.books)) throw new Error("bad data");
@@ -1007,16 +1083,18 @@ async function start() {
   if (!Array.isArray(data.upNext)) data.upNext = [];
   // Together, so a series on the shelf and in Up next keeps one colour.
   assignCloth([...data.books, ...data.upNext]);
-  byId = new Map(data.books.map((b) => [b.id, b]));
+  for (const [i, book] of data.upNext.entries()) book.id = `up-next-${i + 1}`;
+  byId = new Map([...data.books, ...data.upNext].map((b) => [b.id, b]));
 
   applySite(data.site);
   for (const id of ["shelf", "numbers", "library"]) showSection(id);
 
   watchMotion();
+  setupMenu();
   setupDialog();
   setupLibrary();
   watchScroll();
-  for (const el of document.querySelectorAll(".rule")) reveal(el);
+  for (const el of document.querySelectorAll(".section-title")) reveal(el);
   renderNow();
   renderUpNext();
   renderFavourites();
@@ -1028,6 +1106,9 @@ async function start() {
   const years = yearsOf(data, today);
   selectYear(fromHash && years.includes(fromHash[1]) ? fromHash[1] : defaultYear(data, today));
   document.body.classList.add("is-ready");
+  watchWidth();
+  // Fonts that arrive late change how wide the lettering is.
+  document.fonts?.addEventListener?.("loadingdone", refit);
   route();
   window.addEventListener("popstate", route);
   window.addEventListener("hashchange", route);

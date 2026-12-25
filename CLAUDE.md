@@ -23,7 +23,10 @@ ashadsbooks.site. No server, no database, no npm dependencies.
   and author). Only a custom cover set in BookOrbit beats them.
 - `covers/bookorbit/`: covers the sync downloaded from BookOrbit (it needs the
   API key, so they are committed). The sync deletes files no book uses.
-- `site/`: the page (`index.html`, `styles.css`, `js/*.js`, `fonts/`).
+- `site/`: the page (`index.html`, `styles.css`, `js/*.js`, `fonts/`). Each
+  year has its own wall colour (`--paint`, by year modulo 6; `editor.css` keeps
+  a copy). `js/fit.js` sizes spine titles and packs the timeline so nothing is
+  cut off; keep it that way from 320px wide up.
 - `scripts/build.mjs`: validates data (`site-data.mjs`), self-hosts covers,
   writes `dist/`.
 - `scripts/bookorbit-sync.mjs`: pulls read/reading books and Joy's edits
