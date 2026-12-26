@@ -5,7 +5,7 @@
     "tagline": "",
     "about": ""
   },
-  "theme": "ember",
+  "theme": "paper",
   "sections": [
     {
       "id": "shelf",
