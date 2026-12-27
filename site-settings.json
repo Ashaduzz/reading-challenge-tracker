@@ -99,16 +99,20 @@
       "author": "Robin Hobb"
     },
     {
+      "title": "A Game of Thrones",
+      "author": "George R.R. Martin"
+    },
+    {
+      "title": "The Hero of Ages",
+      "author": "Brandon Sanderson"
+    },
+    {
       "title": "Assassin's Fate",
       "author": "Robin Hobb"
     },
     {
       "title": "Ship of Destiny",
       "author": "Robin Hobb"
-    },
-    {
-      "title": "The Hero of Ages",
-      "author": "Brandon Sanderson"
     },
     {
       "title": "Words of Radiance",
@@ -123,6 +127,10 @@
       "author": "Ken Follett"
     },
     {
+      "title": "East of Eden",
+      "author": "John Steinbeck"
+    },
+    {
       "title": "The Unabridged Journals of Sylvia Plath",
       "author": "Sylvia Plath"
     },
@@ -131,20 +139,12 @@
       "author": "Robin Hobb"
     },
     {
-      "title": "A Game of Thrones",
-      "author": "George R.R. Martin"
-    },
-    {
-      "title": "East of Eden",
-      "author": "John Steinbeck"
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy"
     },
     {
       "title": "Assassin's Quest",
       "author": "Robin Hobb"
-    },
-    {
-      "title": "Anna Karenina",
-      "author": "Leo Tolstoy"
     },
     {
       "title": "Dune",
