@@ -1728,7 +1728,7 @@
       "author": "Fyodor Dostoevsky",
       "status": "read",
       "date_finished": "2026-12-28",
-      "rating": 3,
+      "rating": 3.5,
       "genre": ["Classics"],
       "page_count": 188,
       "source": "bookorbit",
@@ -1737,7 +1737,23 @@
       "cover_file": "covers/bookorbit/179-3ceddedb062c.jpg",
       "cover_source": "bookorbit",
       "synopsis": "In the fictional town of Roulettenberg, Germany, a Russian tutor to the children of a seemingly wealthy general is enticed to play roulette at the local casino. First playing for others (including his beloved Polina Alexandrovna), he soon gets a taste for the experience himself, which can lead in only one direction.\n\nDostoevsky wrote this story based at least partially on personal experience. After his second marriage (and the successful publication of Crime and Punishment) he and his wife took a honeymoon in Baden-Baden, where Dostoevsky lost large quantities of money at the roulette table. To get his financial situation back to normal he then set up a wager with his publisher: they’d have the right to publish his work for free for nine years if he couldn’t deliver this novel by November 1866. He succeeded in this, and was able to move on to writing The Idiot.\n\nThe Gambler has been translated to screen and radio, and was even turned into an opera by Prokofiev. This edition is the 1915 translation by Hogarth.",
-      "synopsis_source": "apple"
+      "synopsis_source": "apple",
+      "date_started": "2026-12-27"
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "status": "reading",
+      "date_started": "2026-12-28",
+      "genre": ["Classics"],
+      "page_count": 277,
+      "source": "bookorbit",
+      "bookorbit_id": 189,
+      "goodreads_url": "https://www.goodreads.com/book/show/5107",
+      "cover_file": "covers/bookorbit/189-c9fb3b067568.jpg",
+      "cover_source": "bookorbit",
+      "synopsis": "It's Christmas time and Holden Caulfield has just been expelled from yet another school...\n\nFleeing the crooks at Pencey Prep, he pinballs around New York City seeking solace in fleeting encounters—shooting the bull with strangers in dive hotels, wandering alone round Central Park, getting beaten up by pimps and cut down by erstwhile girlfriends. The city is beautiful and terrible, in all its neon loneliness and seedy glamour, its mingled sense of possibility and emptiness. Holden passes through it like a ghost, thinking always of his kid sister Phoebe, the only person who really understands him, and his determination to escape the phonies and find a life of true meaning.\n\nThe Catcher in the Rye is an all-time classic in coming-of-age literature- an elegy to teenage alienation, capturing the deeply human need for connection and the bewildering sense of loss as we leave childhood behind.\n\nJ.D. Salinger's (1919–2010) classic novel of teenage angst and rebellion was first published in 1951. The novel was included on Time's 2005 list of the 100 best English-language novels written since 1923. It was named by Modern Library and its readers as one of the 100 best English-language novels of the 20th century. It has been frequently challenged in the court for its liberal use of profanity and portrayal of sexuality and in the 1950's and 60's it was the novel that every teenage boy wants to read.",
+      "synopsis_source": "bookorbit"
     }
   ],
   "up_next": [
@@ -1823,18 +1839,6 @@
       "cover_source": "bookorbit",
       "goodreads_url": "https://www.goodreads.com/book/show/24685115",
       "synopsis": "Darrow would have lived in peace, but his enemies brought him war. The Gold overlords demanded his obedience, hanged his wife, and enslaved his people. But Darrow is determined to fight back. Risking everything to transform himself and breach Gold society, Darrow has battled to survive the cutthroat rivalries that breed Society’s mightiest warriors, climbed the ranks, and waited patiently to unleash the revolution that will tear the hierarchy apart from within.\n\nFinally, the time has come.\n\nBut devotion to honor and hunger for vengeance run deep on both sides. Darrow and his comrades-in-arms face powerful enemies without scruple or mercy. Among them are some Darrow once considered friends. To win, Darrow will need to inspire those shackled in darkness to break their chains, unmake the world their cruel masters have built, and claim a destiny too long denied—and too glorious to surrender.",
-      "synopsis_source": "bookorbit"
-    },
-    {
-      "title": "The Catcher in the Rye",
-      "author": "J.D. Salinger",
-      "genre": ["Classics"],
-      "page_count": 277,
-      "bookorbit_id": 189,
-      "cover_file": "covers/bookorbit/189-c9fb3b067568.jpg",
-      "cover_source": "bookorbit",
-      "goodreads_url": "https://www.goodreads.com/book/show/5107",
-      "synopsis": "It's Christmas time and Holden Caulfield has just been expelled from yet another school...\n\nFleeing the crooks at Pencey Prep, he pinballs around New York City seeking solace in fleeting encounters—shooting the bull with strangers in dive hotels, wandering alone round Central Park, getting beaten up by pimps and cut down by erstwhile girlfriends. The city is beautiful and terrible, in all its neon loneliness and seedy glamour, its mingled sense of possibility and emptiness. Holden passes through it like a ghost, thinking always of his kid sister Phoebe, the only person who really understands him, and his determination to escape the phonies and find a life of true meaning.\n\nThe Catcher in the Rye is an all-time classic in coming-of-age literature- an elegy to teenage alienation, capturing the deeply human need for connection and the bewildering sense of loss as we leave childhood behind.\n\nJ.D. Salinger's (1919–2010) classic novel of teenage angst and rebellion was first published in 1951. The novel was included on Time's 2005 list of the 100 best English-language novels written since 1923. It was named by Modern Library and its readers as one of the 100 best English-language novels of the 20th century. It has been frequently challenged in the court for its liberal use of profanity and portrayal of sexuality and in the 1950's and 60's it was the novel that every teenage boy wants to read.",
       "synopsis_source": "bookorbit"
     },
     {
