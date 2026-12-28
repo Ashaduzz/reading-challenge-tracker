@@ -765,7 +765,15 @@
       "series": "The Farseer Trilogy",
       "series_number": 1,
       "synopsis": "Young Fitz is the bastard son of the noble Prince Chivalry, raised in the shadow of the royal court by his father's gruff stableman. He is treated like an outcast by all the royalty except the devious King Shrewd, who has him sectetly tutored in the arts of the assassin. For in Fitz's blood runs the magic Skill--and the darker knowledge of a child raised with the stable hounds and rejected by his family. As barbarous raiders ravage the coasts, Fitz is growing to manhood. Soon he will face his first dangerous, soul-shattering mission. And though some regard him as a threat to the throne, he may just be the key to the survival of the kingdom.",
-      "synopsis_source": "bookorbit"
+      "synopsis_source": "bookorbit",
+      "rereads": [
+        {
+          "date_started": "2026-12-01",
+          "date_finished": "2026-12-04",
+          "rating": 5,
+          "bookorbit_read_id": 102
+        }
+      ]
     },
     {
       "title": "Royal Assassin",
@@ -783,7 +791,15 @@
       "series": "The Farseer Trilogy",
       "series_number": 2,
       "synopsis": "Fitz has survived his first hazardous mission as king’s assassin, but is left little more than a cripple. Battered and bitter, he vows to abandon his oath to King Shrewd, remaining in the distant mountains. But love and events of terrible urgency draw him back to the court at Buckkeep, and into the deadly intrigues of the royal family.\n\nRenewing their vicious attacks on the coast, the Red-Ship Raiders leave burned-out villages and demented victims in their wake. The kingdom is also under assault from within, as treachery threatens the throne of the ailing king. In this time of great danger, the fate of the kingdom may rest in Fitz’s hands—and his role in its salvation may require the ultimate sacrifice.",
-      "synopsis_source": "bookorbit"
+      "synopsis_source": "bookorbit",
+      "rereads": [
+        {
+          "date_started": "2026-12-04",
+          "date_finished": "2026-12-08",
+          "rating": 5,
+          "bookorbit_read_id": 103
+        }
+      ]
     },
     {
       "title": "Assassin's Quest",
@@ -801,7 +817,15 @@
       "series": "The Farseer Trilogy",
       "series_number": 3,
       "synopsis": "King Shrewd is dead at the hands of his son Regal. As is Fitz--or so his enemies and friends believe. But with the help of his allies and his beast magic, he emerges from the grave, deeply scarred in body and soul. The kingdom also teeters toward ruin: Regal has plundered and abandoned the capital, while the rightful heir, Prince Verity, is lost to his mad quest--perhaps to death. Only Verity's return--or the heir his princess carries--can save the Six Duchies.\n\nBut Fitz will not wait. Driven by loss and bitter memories, he undertakes a quest: to kill Regal. The journey casts him into deep waters, as he discovers wild currents of magic within him--currents that will either drown him or make him something more than he was.",
-      "synopsis_source": "bookorbit"
+      "synopsis_source": "bookorbit",
+      "rereads": [
+        {
+          "date_started": "2026-12-07",
+          "date_finished": "2026-12-10",
+          "rating": 5,
+          "bookorbit_read_id": 104
+        }
+      ]
     },
     {
       "title": "Ship of Magic",
