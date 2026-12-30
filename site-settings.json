@@ -90,6 +90,10 @@
     {
       "title": "The Frugal Wizard's Handbook for Surviving Medieval England",
       "author": "Brandon Sanderson"
+    },
+    {
+      "title": "The Two Towers",
+      "author": "J.R.R. Tolkien"
     }
   ],
   "hidden_rereads": [],
@@ -131,10 +135,6 @@
       "author": "John Steinbeck"
     },
     {
-      "title": "The Unabridged Journals of Sylvia Plath",
-      "author": "Sylvia Plath"
-    },
-    {
       "title": "Royal Assassin",
       "author": "Robin Hobb"
     },
@@ -153,8 +153,32 @@
     {
       "title": "A Storm of Swords",
       "author": "George R.R. Martin"
+    },
+    {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath"
+    },
+    {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky"
     }
   ],
-  "book_edits": [],
+  "book_edits": [
+    {
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "reread": true
+    },
+    {
+      "title": "A Knight of the Seven Kingdoms",
+      "author": "George R.R. Martin",
+      "reread": true
+    },
+    {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "reread": true
+    }
+  ],
   "added_books": []
 }
