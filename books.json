@@ -1285,7 +1285,7 @@
     {
       "title": "The Lies of Locke Lamora",
       "author": "Scott Lynch",
-      "status": "reading",
+      "status": "read",
       "date_started": "2026-11-24",
       "genre": ["Fantasy"],
       "cover_url": "https://covers.openlibrary.org/b/id/373479-L.jpg",
@@ -1296,7 +1296,9 @@
       "series": "Gentleman Bastard",
       "series_number": 1,
       "synopsis": "An orphan’s life is harsh—and often short—in the mysterious island city of Camorr. But young Locke Lamora dodges relentless danger, becoming a thief under the tutelage of a gifted con artist. As leader of the band of light-fingered brothers known as the Gentlemen Bastards, Locke is soon infamous, fooling even the underworld’s most feared ruler. But in the shadows lurks someone still more ambitious and deadly. Faced with a bloody coup that threatens to destroy everyone and everything that holds meaning in his mercenary life, Locke vows to beat the enemy at his own brutal game—or die trying.",
-      "synopsis_source": "bookorbit"
+      "synopsis_source": "bookorbit",
+      "date_finished": "2026-12-30",
+      "rating": 4.5
     },
     {
       "title": "11/22/63",
