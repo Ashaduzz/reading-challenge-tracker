@@ -237,7 +237,6 @@ function themeChoice(theme) {
 // Which part of the page each section belongs to, as the site groups them.
 const SECTION_SCOPE = {
   shelf: "Follows the year picked",
-  numbers: "Follows the year picked",
   now: "Right now",
   next: "Right now",
   favourites: "All years",

@@ -976,11 +976,23 @@ button:focus-visible > .stand .cover {
 
 /* --------------------------------------------------------------- numbers */
 
-.stats {
+/* The other half of the year's section. What the shelf adds up to stays on
+   the wall with it, under the last board; the charts follow on the page. */
+.figures {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 24px;
-  margin-bottom: clamp(48px, 6vw, 80px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.figures .stat-note {
+  color: var(--wall-ink-2);
+}
+
+.numbers-body {
+  width: var(--page);
+  margin-inline: auto;
+  padding-top: clamp(40px, 6vw, 72px);
 }
 
 .stat {
@@ -1798,10 +1810,6 @@ button:focus-visible > .stand .cover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .filters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1826,6 +1834,21 @@ button:focus-visible > .stand .cover {
     --thick: 9px;
     --scale: 0.95;
     padding: 0 6px;
+  }
+
+  /* The three figures stay side by side, down to a 320px screen. */
+  .figures {
+    gap: 12px;
+  }
+
+  .figures .stat-value {
+    font-size: clamp(1.75rem, 9vw, 2.75rem);
+  }
+
+  .figures dt {
+    font-size: 0.9375rem;
+    font-stretch: 84%;
+    line-height: 1.25;
   }
 
   .spine-band {

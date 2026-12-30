@@ -26,7 +26,6 @@
         <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <nav id="site-nav" class="site-nav" aria-label="Sections">
           <a href="#shelf">Shelf</a>
-          <a href="#numbers">Numbers</a>
           <a href="#now">Reading now</a>
           <a href="#next" hidden>Up next</a>
           <a href="#favourites" hidden>Favourites</a>
@@ -39,26 +38,23 @@
     <p id="tagline" class="tagline" hidden></p>
 
     <main>
-      <section id="shelf" class="wall" aria-labelledby="year-head">
-        <div class="hero">
-          <div class="hero-words">
-            <nav id="year-tabs" class="year-tabs" aria-label="Years"></nav>
-            <div id="year-head" class="year-head">
-              <h1 class="year-line">Loading the shelf…</h1>
+      <!-- One year: its shelf, what it adds up to, and the charts. -->
+      <section id="shelf" aria-labelledby="year-head">
+        <div class="wall">
+          <div class="hero">
+            <div class="hero-words">
+              <nav id="year-tabs" class="year-tabs" aria-label="Years"></nav>
+              <div id="year-head" class="year-head">
+                <h1 class="year-line">Loading the shelf…</h1>
+              </div>
             </div>
+            <div id="pulled" class="pulled" hidden></div>
           </div>
-          <div id="pulled" class="pulled" hidden></div>
+          <ol id="bookcase" class="bookcase"></ol>
+          <noscript><p class="noscript">This bookshelf needs JavaScript turned on to show the books.</p></noscript>
+          <dl id="figures" class="figures" hidden></dl>
         </div>
-        <ol id="bookcase" class="bookcase"></ol>
-        <noscript><p class="noscript">This bookshelf needs JavaScript turned on to show the books.</p></noscript>
-      </section>
-
-      <section id="numbers" class="section numbers-section" aria-labelledby="numbers-title">
-        <div class="section-head">
-          <h2 id="numbers-title" class="section-title">The year in numbers</h2>
-          <nav class="year-tabs year-tabs-inline" aria-label="Years for the numbers"></nav>
-        </div>
-        <div id="numbers-body" class="numbers-body"></div>
+        <div id="numbers" class="numbers-body" hidden></div>
       </section>
 
       <section id="now" class="section now-section" aria-labelledby="now-title" hidden>

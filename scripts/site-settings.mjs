@@ -43,8 +43,7 @@ export const THEMES = [
 
 export const SECTIONS = [
   // This year first, then what's on the go, then everything ever read.
-  { id: "shelf", name: "Bookshelf (this year)" },
-  { id: "numbers", name: "Numbers (this year)" },
+  { id: "shelf", name: "Bookshelf and numbers (this year)" },
   { id: "now", name: "Reading now" },
   { id: "next", name: "Up next" },
   { id: "favourites", name: "All-time favourites" },
