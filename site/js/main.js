@@ -161,21 +161,18 @@ function bookLabel(book) {
 
 // ------------------------------------------------------------------- shelf
 
-// The year tabs show at the top of the shelf and again beside the numbers,
-// so the switch is always next to what it changes.
+// One year switch for the whole section: the shelf and its numbers.
 function renderYearTabs(years) {
-  for (const nav of document.querySelectorAll(".year-tabs")) {
-    clear(nav);
-    for (const y of years) {
-      nav.append(
-        h("a", {
-          class: "year-tab",
-          href: `#/year/${y}`,
-          "aria-current": y === currentYear ? "true" : null,
-          text: y,
-        })
-      );
-    }
+  const nav = clear($("#year-tabs"));
+  for (const y of years) {
+    nav.append(
+      h("a", {
+        class: "year-tab",
+        href: `#/year/${y}`,
+        "aria-current": y === currentYear ? "true" : null,
+        text: y,
+      })
+    );
   }
 }
 
@@ -211,6 +208,11 @@ function headline(story) {
       goalText = `The goal was ${story.goal}. I got ${Math.round((story.count / story.goal) * 100)}% of the way.`;
     }
   }
+  // The count is already in the headline, so how it compares with last year
+  // follows it in words, not in a figure of its own. It goes before the goal,
+  // so "that" can only mean the count.
+  const versus = comparedWithLastYear(data, story, today)?.books;
+  if (versus) goalText = `That’s ${versus.replace(/^Same/, "the same")}. ${goalText}`.trim();
   if (goalText) lines.push(h("p", { class: "year-goal", text: goalText }));
   return { lines, count };
 }
@@ -341,7 +343,7 @@ function pullOut(book, story) {
 // sections. The build bakes the title and theme into the HTML; this repeats
 // them so a stale cached page still matches its data.
 
-const SECTION_IDS = ["shelf", "numbers", "now", "next", "favourites", "reviews", "library"];
+const SECTION_IDS = ["shelf", "now", "next", "favourites", "reviews", "library"];
 const sectionWanted = new Map(SECTION_IDS.map((id) => [id, true]));
 
 function applySite(site) {
@@ -482,15 +484,15 @@ function renderUpNext() {
 
 let numbersObserver = null;
 
+// The rest of the year's section: figures on the wall under the shelf, then
+// the charts. A year with nothing finished is just its shelf.
 function renderNumbers(story) {
-  $("#numbers-title").textContent = `${story.year} in numbers`;
-  const body = clear($("#numbers-body"));
+  const figures = clear($("#figures"));
+  const body = clear($("#numbers"));
   packed = null;
   body.classList.remove("is-waiting", "is-dropping");
-  if (!story.count) {
-    body.append(h("p", { class: "empty", text: "Numbers show up once the first book of the year is finished." }));
-    return;
-  }
+  figures.hidden = body.hidden = !story.count;
+  if (!story.count) return;
   const n = yearNumbers(story.books);
 
   const tallest = Math.max(...n.months.map((m) => m.length));
@@ -531,10 +533,9 @@ function renderNumbers(story) {
   });
 
   // The headline figures, which count up as they scroll into view.
-  const stats = h("dl", { class: "stats" });
   const vs = comparedWithLastYear(data, story, today) || {};
   const stat = (label, value, note, decimals = 0) =>
-    stats.append(
+    figures.append(
       reveal(
         h(
           "div",
@@ -549,7 +550,6 @@ function renderNumbers(story) {
         )
       )
     );
-  stat(story.count === 1 ? "Book finished" : "Books finished", story.count, vs.books);
   stat("Pages read", n.pages, vs.pages);
   if (n.averageRating != null) stat("Average rating", n.averageRating, vs.rating, 2);
   if (n.averageDays != null) stat("Days per book", n.averageDays, vs.days, 1);
@@ -577,16 +577,15 @@ function renderNumbers(story) {
 
   append(
     body,
-    stats,
     h(
       "div",
       { class: "numbers-grid" },
-      reveal(h("figure", { class: "months-figure" }, h("h3", { class: "side-title", text: "Books by month" }), months, h("figcaption", { text: "Each block is a book, in the month I finished it. Longer books are wider." }))),
+      reveal(h("figure", { class: "months-figure" }, h("h2", { class: "side-title", text: "Books by month" }), months, h("figcaption", { text: "Each block is a book, in the month I finished it. Longer books are wider." }))),
       h(
         "div",
         { class: "numbers-side" },
         ledger.childElementCount ? reveal(ledger) : null,
-        reveal(h("div", null, h("h3", { class: "side-title", text: "By genre" }), genres))
+        reveal(h("div", null, h("h2", { class: "side-title", text: "By genre" }), genres))
       )
     ),
     timeline(story)
@@ -655,7 +654,7 @@ function timeline(story) {
   return h(
     "figure",
     { class: "timeline-figure" },
-    h("h3", { class: "side-title", text: "When I read them" }),
+    h("h2", { class: "side-title", text: "When I read them" }),
     reveal(frame),
     h("figcaption", { text: "Each bar runs from the day I started a book to the day I finished it. Select one to open the book." })
   );
@@ -1087,7 +1086,7 @@ async function start() {
   byId = new Map([...data.books, ...data.upNext].map((b) => [b.id, b]));
 
   applySite(data.site);
-  for (const id of ["shelf", "numbers", "library"]) showSection(id);
+  for (const id of ["shelf", "library"]) showSection(id);
 
   watchMotion();
   setupMenu();

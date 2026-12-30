@@ -16,7 +16,19 @@ test("the repository's site-settings.json is valid as it stands", async () => {
   const raw = JSON.parse(await readFile(new URL("../site-settings.json", import.meta.url), "utf8"));
   const { settings, warnings } = cleanSettings(raw);
   assert.deepEqual(warnings, []);
-  assert.deepEqual(settings, raw);
+  // An editor page from before the numbers joined the shelf can still save
+  // the old section, which mustn't stop the site from publishing.
+  const sections = raw.sections.filter((s) => s.id !== "numbers");
+  assert.deepEqual(settings, { ...raw, sections });
+});
+
+test("settings saved when Numbers was its own section still load", () => {
+  const { settings, warnings } = cleanSettings({
+    sections: [{ id: "shelf" }, { id: "numbers", show: false }, { id: "now", show: false }],
+  });
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(settings.sections.slice(0, 2), [{ id: "shelf", show: true }, { id: "now", show: false }]);
+  assert.equal(settings.sections.length, SECTIONS.length);
 });
 
 test("a missing or broken settings file gives the defaults", () => {
@@ -40,7 +52,7 @@ test("unknown keys, themes and sections are dropped and text is cleaned", () => 
   assert.equal(settings.theme, "paper");
   assert.ok(warnings.some((w) => w.startsWith("theme")));
   // Listed sections first, in order, then the rest where they usually go.
-  assert.deepEqual(settings.sections.map((s) => s.id), ["library", "shelf", "numbers", "now", "next", "favourites", "reviews"]);
+  assert.deepEqual(settings.sections.map((s) => s.id), ["library", "shelf", "now", "next", "favourites", "reviews"]);
   assert.equal(settings.sections.find((s) => s.id === "shelf").show, false);
   assert.equal(settings.sections.length, SECTIONS.length);
 });
