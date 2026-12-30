@@ -1778,6 +1778,20 @@
   ],
   "up_next": [
     {
+      "title": "Red Seas Under Red Skies",
+      "author": "Scott Lynch",
+      "genre": ["Fantasy"],
+      "page_count": 763,
+      "bookorbit_id": 513,
+      "goodreads_url": "https://www.goodreads.com/book/show/2171498",
+      "cover_file": "covers/bookorbit/513-c9f1fda9dc55.jpg",
+      "cover_source": "bookorbit",
+      "series": "Gentleman Bastard",
+      "series_number": 2,
+      "synopsis": "In his highly acclaimed debut, Scott Lynch took us on an adrenaline-fueled adventure with a band of daring thieves led by con artist extraordinaire Locke Lamora. Now Lynch brings back his outrageous hero for a caper so death-defying, nothing short of a miracle will pull it off.\n\nAfter a brutal battle with the underworld, Locke and his sidekick, Jean, fled to the exotic shores of Tal Verrar to nurse their wounds. But they are soon back to what they do best--stealing from the rich and pocketing the proceeds. Now, however, they have targeted the grandest prize of all: the Sinspire, the world's most exclusive, most heavily guarded gambling house. But there is one cardinal rule: it is death to cheat at any game.\n\nBrazenly undeterred, Locke and Jean have orchestrated an elaborate plan to lie, trick, and swindle their way straight to the Sunspire's teeming vault. But someone knows the duo's secret--and has every intention of making them pay for their sins.",
+      "synopsis_source": "bookorbit"
+    },
+    {
       "title": "Outlander",
       "author": "Diana Gabaldon",
       "genre": ["Fiction"],
