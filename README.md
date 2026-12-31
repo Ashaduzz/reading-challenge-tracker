@@ -24,10 +24,12 @@ the automatic one is not what you want.
 - **Reading now** and **Up next**, the books in progress and the ones marked
   “want to read” in BookOrbit.
 - **Favourites**, the books picked in the editor, and **Reviews**.
-- **All books**, with search, genre and year filters and sorting.
+- **All books**, each book once, with search, genre and year filters and
+  sorting.
 
 Selecting a book opens what is known about it: synopsis, review, dates, pace
-and a Goodreads link. Sections with nothing to show are left off, and the
+and a Goodreads link. A book read more than once lists every read there, with
+its own dates and rating. Sections with nothing to show are left off, and the
 editor can reorder or hide any of them.
 
 ## The owner editor
@@ -68,8 +70,8 @@ Each book in `books.json` looks like this:
   book is opened, under “What I thought”, and in the Reviews section.
 - `rereads` is an optional list of later reads, each with its own
   `date_finished` and optional `date_started` and `rating`. The book's own
-  dates stay those of the first read; each reread shows as a book of its own
-  with a “Reread” tag and counts toward that year's goal. The sync fills the
+  dates stay those of the first read; each reread has its own place on the
+  shelf and timeline and counts toward that year's goal. The sync fills the
   list from BookOrbit's attempts.
 - `synopsis` is what the book is about, as plain text. The sync fills it in
   (see below); one you type yourself, without a `synopsis_source`, is never

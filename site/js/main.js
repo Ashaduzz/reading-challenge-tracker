@@ -1,15 +1,20 @@
 import { $, append, clear, h, svg } from "./dom.js";
 import {
   assignCloth,
+  bookKey,
   comparedWithLastYear,
   daysBetween,
   defaultYear,
   formatDay,
+  latestRating,
   monthName,
   number,
+  oncePerBook,
   plural,
   ratingText,
+  readsByBook,
   timelineRows,
+  timesRead,
   todayIso,
   yearNumbers,
   yearOf,
@@ -24,6 +29,7 @@ const today = todayIso();
 
 let data = null;
 let byId = new Map();
+let bookReads = new Map();
 let currentYear = null;
 
 // Every year is painted its own colour, taken in turn from the six in
@@ -149,12 +155,16 @@ function seriesText(book) {
   return Number.isInteger(book.series.n) ? `${name}, book ${book.series.n}` : name;
 }
 
-function bookLabel(book) {
+// Every read of a book, for the places that show it once.
+const readsOf = (book) => bookReads.get(bookKey(book)) || [book];
+
+function bookLabel(book, { rating = book.rating, times = 1 } = {}) {
   const bits = [`${book.title} by ${book.author}`];
   if (seriesText(book)) bits.push(seriesText(book));
   if (book.status === "reading") bits.push("reading now");
-  if (book.reread) bits.push("reread");
-  if (book.rating != null) bits.push(`rated ${ratingText(book.rating)} of 5`);
+  if (times > 1) bits.push(timesRead(times).toLowerCase());
+  else if (book.reread) bits.push("reread");
+  if (rating != null) bits.push(`rated ${ratingText(rating)} of 5`);
   if (book.finished) bits.push(`finished ${formatDay(book.finished)}`);
   return bits.join(", ");
 }
@@ -393,6 +403,7 @@ function renderFavourites() {
   showSection("favourites", favourites.length > 0);
   const list = clear($("#favourite-list"));
   for (const book of favourites) {
+    const rating = latestRating(readsOf(book));
     list.append(
       reveal(h(
         "li",
@@ -402,14 +413,14 @@ function renderFavourites() {
           {
             type: "button",
             class: "favourite-book",
-            "aria-label": bookLabel(book),
+            "aria-label": bookLabel(book, { rating, times: readsOf(book).length }),
             on: { click: (e) => openBook(book, { list: favourites, from: e.currentTarget.querySelector(".cover") }) },
           },
           standing(book)
         ),
         h("cite", { class: "favourite-title", text: book.title }),
         h("span", { class: "favourite-author", text: book.author }),
-        book.rating != null ? stars(book.rating, { size: "sm" }) : null
+        rating != null ? stars(rating, { size: "sm" }) : null
       ))
     );
   }
@@ -666,12 +677,13 @@ let packed = null;
 // ---------------------------------------------------------------- reviews
 
 function renderReviews() {
-  const reviewed = data.books
-    .filter((b) => b.review && !b.firstRead) // a reread shares the book's review
+  const reviewed = oncePerBook(data.books)
+    .filter((b) => b.review)
     .sort((a, b) => (b.finished || b.started || "").localeCompare(a.finished || a.started || ""));
   showSection("reviews", reviewed.length > 0);
   const list = clear($("#review-list"));
   for (const book of reviewed) {
+    const rating = latestRating(readsOf(book));
     list.append(
       reveal(h(
         "li",
@@ -681,7 +693,7 @@ function renderReviews() {
           "article",
           { class: "review-body" },
           h("h3", { class: "review-title" }, h("cite", { text: book.title })),
-          h("p", { class: "review-meta" }, h("span", { text: book.author }), book.rating != null ? stars(book.rating, { size: "sm" }) : null),
+          h("p", { class: "review-meta" }, h("span", { text: book.author }), rating != null ? stars(rating, { size: "sm" }) : null),
           h("blockquote", { class: "review-text" }, book.review.map((p) => h("p", { text: p })))
         )
       ))
@@ -728,15 +740,18 @@ function setupLibrary() {
   });
 }
 
+// One card for each book. With a year picked, the card is that year's read.
 function libraryBooks() {
   const q = libraryState.q.trim().toLowerCase();
-  let list = data.books.filter((b) => {
-    if (q && !`${b.title} ${b.author}`.toLowerCase().includes(q)) return false;
-    if (libraryState.genre && !(b.genres || []).includes(libraryState.genre)) return false;
-    if (libraryState.year === "reading") return b.status === "reading";
-    if (libraryState.year && yearOf(b) !== libraryState.year) return false;
-    return true;
-  });
+  let list = oncePerBook(
+    data.books.filter((b) => {
+      if (q && !`${b.title} ${b.author}`.toLowerCase().includes(q)) return false;
+      if (libraryState.genre && !(b.genres || []).includes(libraryState.genre)) return false;
+      if (libraryState.year === "reading") return b.status === "reading";
+      if (libraryState.year && yearOf(b) !== libraryState.year) return false;
+      return true;
+    })
+  );
   const by = {
     recent: (a, b) => (b.finished || "9999").localeCompare(a.finished || "9999"),
     rating: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || (b.finished || "").localeCompare(a.finished || ""),
@@ -753,7 +768,7 @@ function renderLibrary() {
   const grid = clear($("#library-grid"));
   const first = data.books.map(yearOf).filter(Boolean).sort()[0];
   $("#library-count").textContent =
-    list.length === data.books.length
+    list.length === bookReads.size
       ? `${plural(list.length, "book")}${first ? ` since ${first}` : ""}`
       : `${plural(list.length, "book")} match`;
   const shown = showAll ? list : list.slice(0, FIRST_BOOKS);
@@ -772,20 +787,28 @@ function renderLibrary() {
     return;
   }
   for (const book of shown) {
+    const times = readsOf(book).length;
+    const rating = book.rating ?? latestRating(readsOf(book));
     grid.append(
       reveal(h(
         "li",
         { class: "card" },
         h(
           "button",
-          { type: "button", class: "card-button", "aria-label": bookLabel(book), on: { click: (e) => openBook(book, { list, from: e.currentTarget.querySelector(".card-cover") }) } },
+          { type: "button", class: "card-button", "aria-label": bookLabel(book, { rating, times }), on: { click: (e) => openBook(book, { list, from: e.currentTarget.querySelector(".card-cover") }) } },
           standing(book, { cls: "card-cover" }),
           h("span", { class: "card-title", text: book.title }),
           h("span", { class: "card-author", text: book.author }),
           h(
             "span",
             { class: "card-meta" },
-            book.status === "reading" ? h("span", { class: "tag", text: "Reading now" }) : [book.rating != null ? stars(book.rating, { size: "sm" }) : null, h("span", { class: "card-date", text: formatDay(book.finished) }), book.reread ? h("span", { class: "tag", text: "Reread" }) : null]
+            book.status === "reading"
+              ? h("span", { class: "tag", text: "Reading now" })
+              : [
+                  rating != null ? stars(rating, { size: "sm" }) : null,
+                  h("span", { class: "card-date", text: formatDay(book.finished) }),
+                  times > 1 || book.reread ? h("span", { class: "tag", text: times > 1 ? timesRead(times) : "Reread" }) : null,
+                ]
           )
         )
       ))
@@ -813,24 +836,75 @@ function dialogPart(title, cls, text) {
   return text.length ? h("section", { class: ["dialog-part", cls] }, h("h3", { class: "dialog-part-title", text: title }), text.map((p) => h("p", { text: p }))) : null;
 }
 
+// "Oct 25 to Nov 15, 2026", or as much of that as is known.
+function readDates(read) {
+  if (!read.finished) return read.started ? `Since ${formatDay(read.started)}` : "Reading now";
+  if (!read.started) return `Finished ${formatDay(read.finished)}`;
+  if (read.started === read.finished) return formatDay(read.finished);
+  const sameYear = read.started.slice(0, 4) === read.finished.slice(0, 4);
+  return `${formatDay(read.started, { year: !sameYear })} to ${formatDay(read.finished)}`;
+}
+
+function readPace(read) {
+  if (!read.started) return "";
+  const days = daysBetween(read.started, read.finished || today) + 1;
+  if (!read.finished) return `${plural(days, "day")} so far`;
+  return [plural(days, "day"), read.pages && `${number(Math.round(read.pages / days))} pages a day`].filter(Boolean).join(", ");
+}
+
+// The pop-up of a book read more than once: one row for each read.
+function readList(reads) {
+  return h(
+    "section",
+    { class: "dialog-part" },
+    h("h3", { class: "dialog-part-title", text: "When I read it" }),
+    h(
+      "ol",
+      { class: "reads" },
+      reads.map((read, i) =>
+        h(
+          "li",
+          null,
+          h("span", { class: "read-name", text: i || read.reread ? "Reread" : "First read" }),
+          read.status === "reading"
+            ? h("span", { class: "tag", text: "Reading now" })
+            : read.rating != null
+              ? stars(read.rating, { size: "md" })
+              : h("span", { class: "muted", text: "Not rated" }),
+          h("span", { class: "read-dates", text: readDates(read) }),
+          readPace(read) ? h("span", { class: "read-pace", text: readPace(read) }) : null
+        )
+      )
+    )
+  );
+}
+
 function fillDialog(book) {
   dialogBook = book;
   const body = clear($("#dialog-body"));
   body.scrollTop = 0;
   dialog().style.setProperty("--cloth", book.cloth);
 
+  // Whichever read was picked, the pop-up is about the book: the rating is the
+  // latest one, and each read has its own row.
+  const reads = readsOf(book);
+  const latest = reads[reads.length - 1];
+  const again = reads.length > 1;
+  const rating = latestRating(reads);
+
   const facts = h("dl", { class: "facts" });
   const fact = (label, value) => facts.append(h("div", null, h("dt", { text: label }), h("dd", { text: value })));
-  if (book.started) fact("Started", formatDay(book.started));
-  if (book.finished) fact("Finished", formatDay(book.finished));
-  if (book.started && book.finished) {
-    const days = daysBetween(book.started, book.finished) + 1;
-    fact("Took", plural(days, "day"));
-    if (book.pages) fact("Pace", `${number(Math.round(book.pages / days))} pages a day`);
-  } else if (book.started) {
-    fact("Reading for", plural(daysBetween(book.started, today) + 1, "day"));
+  if (!again) {
+    if (book.started) fact("Started", formatDay(book.started));
+    if (book.finished) fact("Finished", formatDay(book.finished));
+    if (book.started && book.finished) {
+      const days = daysBetween(book.started, book.finished) + 1;
+      fact("Took", plural(days, "day"));
+      if (book.pages) fact("Pace", `${number(Math.round(book.pages / days))} pages a day`);
+    } else if (book.started) {
+      fact("Reading for", plural(daysBetween(book.started, today) + 1, "day"));
+    }
   }
-  if (book.firstRead) fact("First finished", formatDay(book.firstRead));
   if (book.pages) fact("Length", `${number(book.pages)} pages`);
   if (book.genres) fact(book.genres.length > 1 ? "Genres" : "Genre", book.genres.join(", "));
 
@@ -850,15 +924,16 @@ function fillDialog(book) {
       h(
         "div",
         { class: "dialog-rating" },
-        book.status !== "read"
-          ? h("span", { class: "tag", text: book.status === "reading" ? "Reading now" : "Up next" })
-          : book.rating != null
-            ? [stars(book.rating, { size: "lg" }), h("span", { class: "rating-number", text: ratingText(book.rating) })]
+        latest.status !== "read"
+          ? h("span", { class: "tag", text: latest.status === "reading" ? "Reading now" : "Up next" })
+          : rating != null
+            ? [stars(rating, { size: "lg" }), h("span", { class: "rating-number", text: ratingText(rating) })]
             : h("span", { class: "muted", text: "Not rated" }),
-        book.reread ? h("span", { class: "tag", text: "Reread" }) : null
+        again || book.reread ? h("span", { class: "tag", text: again ? timesRead(reads.length) : "Reread" }) : null
       ),
       dialogPart("What it’s about", "dialog-synopsis", paragraphs(book.synopsis)),
       dialogPart("What I thought", "dialog-review", paragraphs(book.review)),
+      again ? readList(reads) : null,
       facts,
       book.goodreads
         ? h(
@@ -895,7 +970,10 @@ function showBook(book) {
 }
 
 function openBook(book, { list, from } = {}) {
-  dialogList = list && list.includes(book) ? list : data.books;
+  // Previous and Next step through books, not reads, starting from where this
+  // one was picked.
+  const source = list && list.includes(book) ? list : data.books;
+  dialogList = oncePerBook(source.filter((b) => b === book || bookKey(b) !== bookKey(book)));
   const dlg = dialog();
   const reveal = () => {
     fillDialog(book);
@@ -961,8 +1039,8 @@ function route() {
   if (book && byId.has(book[1])) {
     if (!dialog().open || dialogBook?.id !== book[1]) {
       const opened = byId.get(book[1]);
-      dialogList = data.upNext.includes(opened) ? data.upNext : data.books;
-      fillDialog(opened);
+      dialogList = data.upNext.includes(opened) ? data.upNext : oncePerBook(data.books);
+      fillDialog(dialogList.find((b) => bookKey(b) === bookKey(opened)) || opened);
       if (!dialog().open) dialog().showModal();
     }
     return;
@@ -1082,6 +1160,7 @@ async function start() {
   if (!Array.isArray(data.upNext)) data.upNext = [];
   // Together, so a series on the shelf and in Up next keeps one colour.
   assignCloth([...data.books, ...data.upNext]);
+  bookReads = readsByBook(data.books);
   for (const [i, book] of data.upNext.entries()) book.id = `up-next-${i + 1}`;
   byId = new Map([...data.books, ...data.upNext].map((b) => [b.id, b]));
 

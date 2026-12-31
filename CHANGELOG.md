@@ -4,6 +4,12 @@ Changes to the site, the editor and the sync, newest first. Dates are Edmonton
 time. Changes to the books themselves (synced, edited or hidden) are not listed;
 the commit history has every one.
 
+## 2026-12-31
+
+- All books shows each book once. A book read more than once is tagged “Read
+  twice” and lists every read, with its dates, pace and rating, when opened.
+  Rereads still have their own place on the shelf and timeline.
+
 ## 2026-12-30
 
 - The bookshelf and the numbers are one section with one year switch. Pages
