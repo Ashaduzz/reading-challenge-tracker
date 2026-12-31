@@ -28,6 +28,30 @@ export function daysBetween(fromIso, toIso) {
 
 export const yearOf = (book) => (book.finished || "").slice(0, 4);
 
+// A book read more than once is several entries in data.books, one per read,
+// so the shelf and the timeline show each read in its own place. All books
+// and the book pop-up show the book once, with its reads listed.
+export const bookKey = (book) => `${book.title}\n${book.author}`.toLowerCase();
+
+// Each book's reads, oldest first (data.books is in the order read).
+export function readsByBook(books) {
+  const all = new Map();
+  for (const b of books) {
+    const key = bookKey(b);
+    if (!all.has(key)) all.set(key, []);
+    all.get(key).push(b);
+  }
+  return all;
+}
+
+// A list with each book in it once: its last entry, where its first one was.
+export const oncePerBook = (books) => [...new Map(books.map((b) => [bookKey(b), b])).values()];
+
+// The rating from the latest read that has one.
+export const latestRating = (reads) => reads.findLast((r) => r.rating != null)?.rating ?? null;
+
+export const timesRead = (n) => (n === 2 ? "Read twice" : `Read ${n} times`);
+
 export const number = (n) => new Intl.NumberFormat("en").format(n);
 
 export function plural(n, one, many = `${one}s`) {
