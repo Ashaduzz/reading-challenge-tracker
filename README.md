@@ -15,6 +15,21 @@ dependencies. The whole site is built from three files in this repository:
 A fourth file, `series.json`, corrects the series or number of a book when
 the automatic one is not what you want.
 
+## What is on the page
+
+- **Bookshelf and numbers**, one year at a time, switched by the year tabs: how
+  many books were finished, against the goal and last year; a spine for each
+  one; pages read, average rating and days per book; then books by month, the
+  longest book, quickest read and most read author, genres and a timeline.
+- **Reading now** and **Up next**, the books in progress and the ones marked
+  “want to read” in BookOrbit.
+- **Favourites**, the books picked in the editor, and **Reviews**.
+- **All books**, with search, genre and year filters and sorting.
+
+Selecting a book opens what is known about it: synopsis, review, dates, pace
+and a Goodreads link. Sections with nothing to show are left off, and the
+editor can reorder or hide any of them.
+
 ## The owner editor
 
 The site's owner signs in with GitHub on the editor page (a free Cloudflare
@@ -49,8 +64,8 @@ Each book in `books.json` looks like this:
 
 - `status` is `read` or `reading`. A read book needs `date_finished`.
 - `rating` is 0.25 to 5 in quarter steps.
-- `review` is optional plain text (up to 4,000 characters). It shows on the
-  book and in the “What I thought” section.
+- `review` is optional plain text (up to 4,000 characters). It shows when the
+  book is opened, under “What I thought”, and in the Reviews section.
 - `rereads` is an optional list of later reads, each with its own
   `date_finished` and optional `date_started` and `rating`. The book's own
   dates stay those of the first read; each reread shows as a book of its own
@@ -69,13 +84,13 @@ Pushing to `main` rebuilds and republishes the site.
 
 ## BookOrbit sync
 
-`.github/workflows/bookorbit-sync.yml` pulls books marked read or reading in
-BookOrbit (books.ashadsbooks.site) into `books.json`, then republishes the
-site. It needs the `BOOKORBIT_API_KEY` repository secret. Run it from
-Actions → “Sync books from BookOrbit” → Run workflow. See the comment at the
-top of `scripts/bookorbit-sync.mjs` for exactly what it changes. The sync
-never touches `site-settings.json`, and reviews typed into `books.json` are
-never replaced.
+Every hour, `.github/workflows/bookorbit-sync.yml` pulls books marked read or
+reading in BookOrbit (books.ashadsbooks.site) into `books.json`, then
+republishes the site if anything changed. It needs the `BOOKORBIT_API_KEY`
+repository secret. Run it from Actions → “Sync books from BookOrbit” → Run
+workflow. See the comment at the top of `scripts/bookorbit-sync.mjs` for
+exactly what it changes. The sync never touches `site-settings.json`, and
+reviews typed into `books.json` are never replaced.
 
 ### What a new book gets by itself
 
@@ -84,7 +99,7 @@ and author into the owner editor, and the next hourly sync finds the rest:
 
 | Detail           | Where it comes from, first match wins                         |
 | ---------------- | ------------------------------------------------------------- |
-| Cover            | BookOrbit, `covers.json`, Open Library                        |
+| Cover            | One set in BookOrbit, `covers.json`, your ebook, Open Library |
 | Goodreads link   | The Goodreads ID in BookOrbit, the ISBN, Open Library         |
 | Synopsis         | BookOrbit's description, Open Library, Apple Books            |
 | Series           | BookOrbit (`series.json` corrects it)                         |
@@ -115,6 +130,8 @@ npm run preview   # serves dist/ on http://localhost:4173
 - `scripts/build.mjs` checks every field of `books.json`
   (`scripts/site-data.mjs`), downloads each cover and serves it from this
   site, and writes `dist/data.json` for the page to read.
+- `editor/` is the owner editor page, and `worker/` the Cloudflare Worker that
+  serves it and saves `site-settings.json`.
 - `.github/workflows/pages.yml` tests, builds and deploys to GitHub Pages.
   `check.yml` runs the same tests and build on pull requests.
 
@@ -141,4 +158,11 @@ GitHub Pages cannot set custom response headers, so the policy is delivered
 by a `<meta>` tag. That covers everything above except `frame-ancestors`,
 which only works as a header; the site has nothing to click-jack.
 
-Licensed under the MIT license (see `LICENSE`).
+## History and license
+
+[CHANGELOG.md](CHANGELOG.md) lists what changed and when.
+
+This repository began as a fork of
+[uxjulia/reading-challenge-tracker](https://github.com/uxjulia/reading-challenge-tracker),
+an Express and React app by Julia Nguyen. The site has since been rebuilt from
+scratch as a static page. Licensed under the MIT license (see `LICENSE`).
