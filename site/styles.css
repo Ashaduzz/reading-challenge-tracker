@@ -1552,7 +1552,7 @@ button:focus-visible > .stand .cover {
   margin-top: 0.8em;
 }
 
-/* A book read more than once: each read, its stars on the right. */
+/* Each time a book was read, its stars on the right. */
 .reads li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
