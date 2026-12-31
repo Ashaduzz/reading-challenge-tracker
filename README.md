@@ -27,9 +27,8 @@ the automatic one is not what you want.
 - **All books**, each book once, with search, genre and year filters and
   sorting.
 
-Selecting a book opens what is known about it: synopsis, review, dates, pace
-and a Goodreads link. A book read more than once lists every read there, with
-its own dates and rating. Sections with nothing to show are left off, and the
+Selecting a book opens what is known about it: synopsis, review, a Goodreads
+link and each time it was read, with that read's dates, pace and rating. Sections with nothing to show are left off, and the
 editor can reorder or hide any of them.
 
 ## The owner editor

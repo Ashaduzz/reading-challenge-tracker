@@ -852,7 +852,7 @@ function readPace(read) {
   return [plural(days, "day"), read.pages && `${number(Math.round(read.pages / days))} pages a day`].filter(Boolean).join(", ");
 }
 
-// The pop-up of a book read more than once: one row for each read.
+// One row for each read, the same for a book read once or many times.
 function readList(reads) {
   return h(
     "section",
@@ -867,7 +867,7 @@ function readList(reads) {
           null,
           h("span", { class: "read-name", text: i || read.reread ? "Reread" : "First read" }),
           read.status === "reading"
-            ? h("span", { class: "tag", text: "Reading now" })
+            ? null // the tag under the title already says so
             : read.rating != null
               ? stars(read.rating, { size: "md" })
               : h("span", { class: "muted", text: "Not rated" }),
@@ -886,7 +886,7 @@ function fillDialog(book) {
   dialog().style.setProperty("--cloth", book.cloth);
 
   // Whichever read was picked, the pop-up is about the book: the rating is the
-  // latest one, and each read has its own row.
+  // latest one, and each read has its own row. An Up next book has no reads.
   const reads = readsOf(book);
   const latest = reads[reads.length - 1];
   const again = reads.length > 1;
@@ -894,17 +894,6 @@ function fillDialog(book) {
 
   const facts = h("dl", { class: "facts" });
   const fact = (label, value) => facts.append(h("div", null, h("dt", { text: label }), h("dd", { text: value })));
-  if (!again) {
-    if (book.started) fact("Started", formatDay(book.started));
-    if (book.finished) fact("Finished", formatDay(book.finished));
-    if (book.started && book.finished) {
-      const days = daysBetween(book.started, book.finished) + 1;
-      fact("Took", plural(days, "day"));
-      if (book.pages) fact("Pace", `${number(Math.round(book.pages / days))} pages a day`);
-    } else if (book.started) {
-      fact("Reading for", plural(daysBetween(book.started, today) + 1, "day"));
-    }
-  }
   if (book.pages) fact("Length", `${number(book.pages)} pages`);
   if (book.genres) fact(book.genres.length > 1 ? "Genres" : "Genre", book.genres.join(", "));
 
@@ -933,7 +922,7 @@ function fillDialog(book) {
       ),
       dialogPart("What it’s about", "dialog-synopsis", paragraphs(book.synopsis)),
       dialogPart("What I thought", "dialog-review", paragraphs(book.review)),
-      again ? readList(reads) : null,
+      latest.status === "read" || latest.status === "reading" ? readList(reads) : null,
       facts,
       book.goodreads
         ? h(
