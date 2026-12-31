@@ -9,7 +9,7 @@ the commit history has every one.
 - All books shows each book once. A book read more than once is tagged “Read
   twice” and lists every read, with its dates, pace and rating, when opened.
   Rereads still have their own place on the shelf and timeline. ([#26])
-- Every book’s pop-up shows its reads the same way, whether read once or more.
+- Every book’s pop-up shows its reads the same way, whether read once or more. ([#27])
 
 ## 2026-12-30
 
@@ -95,3 +95,4 @@ the commit history has every one.
 [#23]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/23
 [#24]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/24
 [#26]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/26
+[#27]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/27
