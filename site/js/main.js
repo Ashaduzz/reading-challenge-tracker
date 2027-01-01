@@ -20,7 +20,7 @@ import {
   yearOf,
   yearStory,
   yearsOf,
-  isWrapDay,
+  wrapIsOut,
 } from "./books.js";
 import { fitSpines, fontsReady, packTimeline } from "./fit.js";
 import { setupWrap } from "./wrap.js";
@@ -1018,8 +1018,6 @@ function setupDialog() {
 let wrap = null;
 let pushedWrap = false;
 
-// On the last day of the year there is a button for that year's wrap-up. The
-// address it goes to (#/wrapped/2026) keeps working on every other day.
 function setupWrapUp() {
   wrap = setupWrap({
     data,
@@ -1032,15 +1030,19 @@ function setupWrapUp() {
       pushedWrap = false;
     },
   });
-  const year = today.slice(0, 4);
-  if (!isWrapDay(today) || !data.books.some((b) => yearOf(b) === year)) return;
-  const cta = $("#wrap-cta");
-  cta.hidden = false;
+}
+
+// From its last day on, a year's tab has a button for that year's wrap-up, at
+// the address #/wrapped/2026.
+function renderWrapButton(story) {
+  const cta = clear($("#wrap-cta"));
+  cta.hidden = !(story.count && wrapIsOut(story.year, today));
+  if (cta.hidden) return;
   cta.append(
     h("a", {
       class: "button",
-      href: `#/wrapped/${year}`,
-      text: `See my ${year} wrap-up`,
+      href: `#/wrapped/${story.year}`,
+      text: `See my ${story.year} wrap-up`,
       on: { click: () => (pushedWrap = true) },
     })
   );
@@ -1054,6 +1056,7 @@ function selectYear(year, { animate = true } = {}) {
   renderYearTabs(years);
   const story = yearStory(data, year, today);
   renderShelf(story, { animate });
+  renderWrapButton(story);
   renderNumbers(story);
 }
 
@@ -1218,7 +1221,7 @@ async function start() {
   renderLibrary();
   renderFooter();
 
-  const fromHash = /^#\/year\/(\d{4})$/.exec(location.hash);
+  const fromHash = /^#\/(?:year|wrapped)\/(\d{4})$/.exec(location.hash);
   const years = yearsOf(data, today);
   selectYear(fromHash && years.includes(fromHash[1]) ? fromHash[1] : defaultYear(data, today));
   document.body.classList.add("is-ready");

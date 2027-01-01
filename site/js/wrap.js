@@ -168,14 +168,13 @@ function cards(w, site) {
   if (w.goal && w.reachedOn) notes.push(`My goal of ${w.goal} was done on ${formatDay(w.reachedOn, { year: false, long: true })}.`);
   else if (w.goal) notes.push(`My goal was ${w.goal}.`);
   const again = w.rereads ? `, ${number(w.rereads)} of them ${w.rereads === 1 ? "a reread" : "rereads"}` : "";
-  const opening = w.over ? `In ${year} I finished` : `So far in ${year} I’ve finished`;
 
   list.push({
     name: "books",
-    alt: `${opening} ${plural(w.count, "book")}${again}, ${number(w.pages)} pages. ${notes.join(" ")}`,
+    alt: `In ${year} I finished ${plural(w.count, "book")}${again}, ${number(w.pages)} pages. ${notes.join(" ")}`,
     books: [],
     draw(ctx, images, colours) {
-      line(ctx, opening, EDGE, 330, 66, { weight: 750, narrow: true });
+      line(ctx, `In ${year} I finished`, EDGE, 330, 66, { weight: 750, narrow: true });
       line(ctx, number(w.count), EDGE - 10, 650, 340, { weight: 800, narrow: true });
       line(ctx, `${w.count === 1 ? "book" : "books"}${again}`, EDGE, 740, 66, { weight: 750, narrow: true });
       if (w.pages) line(ctx, `${number(w.pages)} pages`, EDGE, 815, 56, { weight: 500 });
@@ -467,7 +466,7 @@ export function setupWrap({ data, today, onClose }) {
       return dialog.open;
     },
     close: () => dialog.close(),
-    // False when there is nothing to wrap up for that year.
+    // False when that year has no wrap-up (yet).
     show(wanted) {
       if (dialog.open && year === wanted) return true;
       const story = wrapUp(data, wanted, today);
