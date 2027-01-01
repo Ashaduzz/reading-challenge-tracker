@@ -7,7 +7,7 @@ the commit history has every one.
 ## 2026-12-31
 
 - Each year’s wrap-up button now stays: it comes out on 31 December in that
-  year’s tab and is there from then on, so 2025 has one too.
+  year’s tab and is there from then on, so 2025 has one too. ([#29])
 - A year wrap-up: on 31 December a button under the headline opens
   story-sized pictures of the year, each one to share or save. Its address,
   `#/wrapped/2026`, works on any day. ([#28])
@@ -102,3 +102,4 @@ the commit history has every one.
 [#26]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/26
 [#27]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/27
 [#28]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/28
+[#29]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/29
