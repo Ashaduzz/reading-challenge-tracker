@@ -282,3 +282,41 @@ export function timelineRows(data, year, today) {
   rows.sort((a, b) => a.startIso.localeCompare(b.startIso) || a.to - b.to);
   return rows;
 }
+
+// ------------------------------------------------------------ year wrap-up
+
+// The wrap-up button is only on the page on the last day of the year, by the
+// reader's own clock.
+export const isWrapDay = (today) => today.slice(5) === "12-31";
+
+// Everything the year's wrap-up says, or null when nothing was finished.
+// Counts are of reads, as on the shelf, so a reread counts again; the lists
+// of books and covers have each book once.
+export function wrapUp(data, year, today) {
+  const story = yearStory(data, year, today);
+  if (!story.count) return null;
+  const numbers = yearNumbers(story.books);
+  const all = readsByBook(data.books);
+  const books = oncePerBook(story.books);
+  const most = Math.max(...numbers.months.map((m) => m.length));
+  const author = numbers.topAuthor;
+  // On the last day the year counts as done, so it is set against the whole of
+  // the one before and spoken of in the past.
+  const over = story.state === "past" || isWrapDay(today);
+  const versus = comparedWithLastYear(data, story, today)?.books;
+  return {
+    over,
+    year,
+    count: story.count,
+    reads: story.books,
+    books,
+    rereads: story.books.filter((b) => b.reread || all.get(bookKey(b)).indexOf(b) > 0).length,
+    goal: story.goal,
+    reachedOn: story.reachedOn || null,
+    versus: (over ? versus?.replace(" by this date in ", " in ") : versus) || null,
+    ...numbers,
+    topAuthor: author ? { ...author, books: books.filter((b) => b.author === author.name) } : null,
+    fiveStars: oncePerBook(story.books.filter((b) => b.rating === 5)),
+    busiest: { month: numbers.months.findIndex((m) => m.length === most), count: most },
+  };
+}

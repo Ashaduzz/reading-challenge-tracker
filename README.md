@@ -21,6 +21,9 @@ the automatic one is not what you want.
   many books were finished, against the goal and last year; a spine for each
   one; pages read, average rating and days per book; then books by month, the
   longest book, quickest read and most read author, genres and a timeline.
+- **The year’s wrap-up**, behind a button that is on the page only on
+  31 December: story-sized pictures of the year to share or save as PNGs.
+  `ashadsbooks.site/#/wrapped/2026` opens it on any day.
 - **Reading now** and **Up next**, the books in progress and the ones marked
   “want to read” in BookOrbit.
 - **Favourites**, the books picked in the editor, and **Reviews**.

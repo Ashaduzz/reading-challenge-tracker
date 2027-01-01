@@ -47,6 +47,7 @@
               <div id="year-head" class="year-head">
                 <h1 class="year-line">Loading the shelf…</h1>
               </div>
+              <p id="wrap-cta" class="wrap-cta" hidden></p>
             </div>
             <div id="pulled" class="pulled" hidden></div>
           </div>
@@ -128,6 +129,27 @@
       </button>
       <div id="dialog-body" class="dialog-body"></div>
       <nav id="dialog-nav" class="dialog-nav" aria-label="More books" hidden></nav>
+    </dialog>
+
+    <dialog id="wrap-dialog" class="wrap-dialog" aria-labelledby="wrap-title" autofocus>
+      <div class="wrap-head">
+        <h2 id="wrap-title"></h2>
+        <button id="wrap-close" class="dialog-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div id="wrap-stage" class="wrap-stage"></div>
+      <div class="wrap-turn">
+        <button id="wrap-prev" type="button">Previous</button>
+        <p id="wrap-count" aria-live="polite"></p>
+        <button id="wrap-next" type="button">Next</button>
+      </div>
+      <div class="wrap-actions">
+        <button id="wrap-share" class="button" type="button">Share</button>
+        <button id="wrap-save" class="button" type="button">Save image</button>
+      </div>
+      <p id="wrap-hint" class="wrap-note"></p>
+      <p id="wrap-status" class="wrap-note" role="status"></p>
     </dialog>
   </body>
 </html>

@@ -27,6 +27,9 @@ ashadsbooks.site. No server, no database, no npm dependencies.
   year has its own wall colour (`--paint`, by year modulo 6; `editor.css` keeps
   a copy). `js/fit.js` sizes spine titles and packs the timeline so nothing is
   cut off; keep it that way from 320px wide up.
+- `site/js/wrap.js`: the year wrap-up, drawn on 1080×1920 canvases and shared
+  or saved as PNGs. `wrapUp` in `books.js` works out what it says. The button
+  shows only on 31 December (`isWrapDay`); `#/wrapped/<year>` always works.
 - `scripts/build.mjs`: validates data (`site-data.mjs`), self-hosts covers,
   writes `dist/`.
 - `scripts/bookorbit-sync.mjs`: pulls read/reading books and Joy's edits

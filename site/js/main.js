@@ -20,8 +20,10 @@ import {
   yearOf,
   yearStory,
   yearsOf,
+  isWrapDay,
 } from "./books.js";
 import { fitSpines, fontsReady, packTimeline } from "./fit.js";
+import { setupWrap } from "./wrap.js";
 
 const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const moving = () => motion.matches;
@@ -1011,6 +1013,39 @@ function setupDialog() {
   });
 }
 
+// ---------------------------------------------------------------- wrap-up
+
+let wrap = null;
+let pushedWrap = false;
+
+// On the last day of the year there is a button for that year's wrap-up. The
+// address it goes to (#/wrapped/2026) keeps working on every other day.
+function setupWrapUp() {
+  wrap = setupWrap({
+    data,
+    today,
+    onClose() {
+      if (location.hash.startsWith("#/wrapped/")) {
+        if (pushedWrap) history.back();
+        else history.replaceState(null, "", location.pathname + location.search);
+      }
+      pushedWrap = false;
+    },
+  });
+  const year = today.slice(0, 4);
+  if (!isWrapDay(today) || !data.books.some((b) => yearOf(b) === year)) return;
+  const cta = $("#wrap-cta");
+  cta.hidden = false;
+  cta.append(
+    h("a", {
+      class: "button",
+      href: `#/wrapped/${year}`,
+      text: `See my ${year} wrap-up`,
+      on: { click: () => (pushedWrap = true) },
+    })
+  );
+}
+
 // ---------------------------------------------------------------- routing
 
 function selectYear(year, { animate = true } = {}) {
@@ -1024,6 +1059,19 @@ function selectYear(year, { animate = true } = {}) {
 
 function route() {
   const hash = location.hash;
+  const wrapped = /^#\/wrapped\/(\d{4})$/.exec(hash);
+  if (wrapped) {
+    if (dialog().open) {
+      pushedHash = false;
+      closeBook();
+    }
+    wrap.show(wrapped[1]);
+    return;
+  }
+  if (wrap.open) {
+    pushedWrap = false;
+    wrap.close();
+  }
   const book = /^#\/book\/([a-z0-9-]{1,80})$/.exec(hash);
   if (book && byId.has(book[1])) {
     if (!dialog().open || dialogBook?.id !== book[1]) {
@@ -1160,6 +1208,7 @@ async function start() {
   setupMenu();
   setupDialog();
   setupLibrary();
+  setupWrapUp();
   watchScroll();
   for (const el of document.querySelectorAll(".section-title")) reveal(el);
   renderNow();
