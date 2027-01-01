@@ -8,7 +8,7 @@ the commit history has every one.
 
 - A year wrap-up: on 31 December a button under the headline opens
   story-sized pictures of the year, each one to share or save. Its address,
-  `#/wrapped/2026`, works on any day.
+  `#/wrapped/2026`, works on any day. ([#28])
 - All books shows each book once. A book read more than once is tagged “Read
   twice” and lists every read, with its dates, pace and rating, when opened.
   Rereads still have their own place on the shelf and timeline. ([#26])
@@ -99,3 +99,4 @@ the commit history has every one.
 [#24]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/24
 [#26]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/26
 [#27]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/27
+[#28]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/28
