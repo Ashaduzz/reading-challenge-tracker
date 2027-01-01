@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { latestRating, oncePerBook, readsByBook, timesRead } from "../site/js/books.js";
+import { isWrapDay, latestRating, oncePerBook, readsByBook, timesRead, wrapUp } from "../site/js/books.js";
 
 const books = [
   { title: "Fool's Errand", author: "Robin Hobb", finished: "2026-08-28", rating: 4.5 },
@@ -27,4 +27,32 @@ test("a book's rating is from the latest read that has one", () => {
 test("how often a book was read, in words", () => {
   assert.equal(timesRead(2), "Read twice");
   assert.equal(timesRead(3), "Read 3 times");
+});
+
+test("the wrap-up button is only for 31 December", () => {
+  assert.equal(isWrapDay("2026-12-31"), true);
+  assert.equal(isWrapDay("2026-12-30"), false);
+  assert.equal(isWrapDay("2027-01-01"), false);
+});
+
+test("a wrap-up counts every read and shows each book once", () => {
+  const data = { books, goals: { 2026: 2 } };
+  const w = wrapUp(data, "2026", "2026-12-31");
+  assert.equal(w.count, 3);
+  assert.equal(w.books.length, 2);
+  assert.equal(w.rereads, 1);
+  assert.equal(w.over, true);
+  assert.equal(w.reachedOn, "2026-09-01");
+  assert.deepEqual(w.busiest, { month: 7, count: 1 }); // the first of the tied months
+  assert.equal(w.topAuthor.name, "Robin Hobb");
+  assert.equal(w.topAuthor.books.length, 1);
+  assert.deepEqual(w.fiveStars, []);
+});
+
+test("a year with nothing finished has no wrap-up", () => {
+  assert.equal(wrapUp({ books, goals: {} }, "2024", "2026-12-31"), null);
+});
+
+test("before the last day, the year isn't spoken of as over", () => {
+  assert.equal(wrapUp({ books, goals: {} }, "2026", "2026-12-30").over, false);
 });
