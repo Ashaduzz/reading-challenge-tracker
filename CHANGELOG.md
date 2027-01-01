@@ -7,7 +7,7 @@ the commit history has every one.
 ## 2027-01-01
 
 - A year’s wrap-up is out for one week only, 31 December to 6 January, instead
-  of staying for good.
+  of staying for good. ([#30])
 
 ## 2026-12-31
 
@@ -108,3 +108,4 @@ the commit history has every one.
 [#27]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/27
 [#28]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/28
 [#29]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/29
+[#30]: https://github.com/Ashaduzz/reading-challenge-tracker/pull/30
