@@ -466,7 +466,7 @@ export function setupWrap({ data, today, onClose }) {
       return dialog.open;
     },
     close: () => dialog.close(),
-    // False when that year has no wrap-up (yet).
+    // False when that year has no wrap-up out.
     show(wanted) {
       if (dialog.open && year === wanted) return true;
       const story = wrapUp(data, wanted, today);

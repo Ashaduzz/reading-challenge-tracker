@@ -29,10 +29,11 @@ test("how often a book was read, in words", () => {
   assert.equal(timesRead(3), "Read 3 times");
 });
 
-test("a year's wrap-up comes out on 31 December and stays out", () => {
+test("a year's wrap-up is out from 31 December to 6 January", () => {
   assert.equal(wrapIsOut("2026", "2026-12-30"), false);
   assert.equal(wrapIsOut("2026", "2026-12-31"), true);
-  assert.equal(wrapIsOut("2026", "2030-06-01"), true);
+  assert.equal(wrapIsOut("2026", "2027-01-06"), true);
+  assert.equal(wrapIsOut("2026", "2027-01-07"), false);
   assert.equal(wrapIsOut("2027", "2027-01-01"), false);
 });
 
@@ -53,6 +54,7 @@ test("a year with nothing finished has no wrap-up", () => {
   assert.equal(wrapUp({ books, goals: {} }, "2024", "2026-12-31"), null);
 });
 
-test("there is no wrap-up before its day", () => {
+test("there is no wrap-up outside its week", () => {
   assert.equal(wrapUp({ books, goals: {} }, "2026", "2026-12-30"), null);
+  assert.equal(wrapUp({ books, goals: {} }, "2026", "2027-01-07"), null);
 });

@@ -1032,8 +1032,8 @@ function setupWrapUp() {
   });
 }
 
-// From its last day on, a year's tab has a button for that year's wrap-up, at
-// the address #/wrapped/2026.
+// For the week its wrap-up is out, a year's tab has a button for it, at the
+// address #/wrapped/2026.
 function renderWrapButton(story) {
   const cta = clear($("#wrap-cta"));
   cta.hidden = !(story.count && wrapIsOut(story.year, today));

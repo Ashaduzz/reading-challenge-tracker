@@ -29,8 +29,8 @@ ashadsbooks.site. No server, no database, no npm dependencies.
   cut off; keep it that way from 320px wide up.
 - `site/js/wrap.js`: the year wrap-up, drawn on 1080×1920 canvases and shared
   or saved as PNGs. `wrapUp` in `books.js` works out what it says. A year's
-  wrap-up (button in its tab, and `#/wrapped/<year>`) exists from 31 December
-  of that year on (`wrapIsOut`).
+  wrap-up (button in its tab, and `#/wrapped/<year>`) is out for one week, from
+  31 December of that year to 6 January (`wrapIsOut`).
 - `scripts/build.mjs`: validates data (`site-data.mjs`), self-hosts covers,
   writes `dist/`.
 - `scripts/bookorbit-sync.mjs`: pulls read/reading books and Joy's edits

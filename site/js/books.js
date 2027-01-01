@@ -285,12 +285,13 @@ export function timelineRows(data, year, today) {
 
 // ------------------------------------------------------------ year wrap-up
 
-// A year's wrap-up comes out on its last day, by the reader's own clock, and
-// stays out from then on.
-export const wrapIsOut = (year, today) => today >= `${year}-12-31`;
+// A year's wrap-up is out for one week, by the reader's own clock: from the
+// year's last day to 6 January.
+export const wrapIsOut = (year, today) =>
+  today >= `${year}-12-31` && today <= `${Number(year) + 1}-01-06`;
 
-// Everything the year's wrap-up says, or null when it isn't out yet or nothing
-// was finished. Counts are of reads, as on the shelf, so a reread counts again; the lists
+// Everything the year's wrap-up says, or null when it isn't out or nothing was
+// finished. Counts are of reads, as on the shelf, so a reread counts again; the lists
 // of books and covers have each book once.
 export function wrapUp(data, year, today) {
   const story = yearStory(data, year, today);
