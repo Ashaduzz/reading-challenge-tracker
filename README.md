@@ -22,8 +22,8 @@ the automatic one is not what you want.
   one; pages read, average rating and days per book; then books by month, the
   longest book, quickest read and most read author, genres and a timeline.
 - **The year’s wrap-up**: story-sized pictures of the year to share or save
-  as PNGs. Its button comes out on 31 December in that year’s tab and stays
-  there (also at `ashadsbooks.site/#/wrapped/2026`).
+  as PNGs. Its button is in that year’s tab for one week, 31 December to
+  6 January (also at `ashadsbooks.site/#/wrapped/2026` that week).
 - **Reading now** and **Up next**, the books in progress and the ones marked
   “want to read” in BookOrbit.
 - **Favourites**, the books picked in the editor, and **Reviews**.

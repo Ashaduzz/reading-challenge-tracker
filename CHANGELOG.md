@@ -4,6 +4,11 @@ Changes to the site, the editor and the sync, newest first. Dates are Edmonton
 time. Changes to the books themselves (synced, edited or hidden) are not listed;
 the commit history has every one.
 
+## 2027-01-01
+
+- A year’s wrap-up is out for one week only, 31 December to 6 January, instead
+  of staying for good.
+
 ## 2026-12-31
 
 - Each year’s wrap-up button now stays: it comes out on 31 December in that
